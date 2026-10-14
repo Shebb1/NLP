@@ -1,78 +1,90 @@
-# Playbook: Textklassifikation mit dem Legal-Text-Dataset
+# Playbook: Part 2 – Data loading (Legal-Text-Classification-Dataset)
 
-Schritt-für-Schritt-Ablauf für die Modul-Aufgaben in `Start.ipynb`.
+Schritt-für-Schritt-Ablauf für die Aufgaben von Part 2, bearbeitet in `Start.ipynb`.
 Datensatz: [amohankumar/legal-text-classification-dataset](https://www.kaggle.com/datasets/amohankumar/legal-text-classification-dataset) (Kaggle).
 
-> **Hinweis:** Im Repo stehen keine konkreten Aufgabenstellungen (nur leere `Start.ipynb` und `sample.ipynb`).
-> Dieses Playbook ist daher ein generischer Ablauf für NLP-Textklassifikation. Sobald die Aufgaben vorliegen,
-> unter "Aufgabenmapping" eintragen, welcher Schritt welche Aufgabe abdeckt.
-
-## 0. Setup
-
-1. Umgebung wie in `README.md`: `conda env create -f environment.yml && conda activate nlp`, dann `mkdir data models`.
-2. Zusätzliche Pakete (nicht in `environment.yml`): `pip install "kagglehub[pandas-datasets]" scikit-learn`
-   (für Embeddings/Transformer optional `sentence-transformers` oder `transformers torch`). Danach `environment.yml`/`pyproject.toml` ergänzen.
-3. NLTK-Daten: `nltk.download("punkt_tab")`, `nltk.download("stopwords")`.
-4. Kaggle-Zugang: Der Datensatz ist öffentlich; kagglehub braucht je nach Version evtl. `KAGGLE_USERNAME`/`KAGGLE_KEY` oder `kaggle login`. Keine Zugangsdaten ins Repo committen.
-
-## 1. Daten laden
-
-```python
-import kagglehub, pandas as pd, pathlib
-path = kagglehub.dataset_download("amohankumar/legal-text-classification-dataset")
-print(path, list(pathlib.Path(path).iterdir()))   # Dateinamen prüfen
-df = pd.read_csv(pathlib.Path(path) / "<datei>.csv")  # Dateiname aus der Ausgabe einsetzen
-df.head()
-```
-
-Alternativ `kagglehub.load_dataset(KaggleDatasetAdapter.PANDAS, "amohankumar/legal-text-classification-dataset", "<datei>.csv")`.
-Daten landen im kagglehub-Cache; Kopien nur nach `data/` (ist in `.gitignore`).
-**Offen, beim ersten Lauf prüfen:** Dateiname, Spaltennamen (Text- und Label-Spalte), Encoding.
-
-## 2. Explorative Datenanalyse (EDA)
-
-- `df.shape`, `df.info()`, `df.isna().sum()`, Duplikate (`df.duplicated().sum()`).
-- Klassenverteilung (`value_counts`, Balkendiagramm) und Klassenungleichgewicht bewerten.
-- Textlängen (Zeichen/Wörter) pro Klasse, Histogramm/Boxplot.
-- Häufigste Wörter/Bigramme pro Klasse; je Klasse 3 Beispieltexte lesen.
-- Auffälligkeiten dokumentieren (Leerstrings, Sonderzeichen, extrem lange Texte).
-
-## 3. Preprocessing
-
-- Bereinigen: NaN/Duplikate entfernen, Whitespace normalisieren, Kleinschreibung.
-- Tokenisierung, Stopwörter (NLTK), Lemmatisierung (spaCy `en_core_web_sm`, Daten sind englisch).
-- Als Funktion kapseln und auf eine neue Spalte `text_clean` anwenden. Rohtext behalten, um Varianten (mit/ohne Stopwörter) zu vergleichen.
-- Split **vor** dem Fitten von Vektorisierern: `train_test_split(..., stratify=y, random_state=42)`, ggf. zusätzlich Validation-Set.
-
-## 4. Baseline
-
-- `DummyClassifier(strategy="most_frequent")` als Untergrenze.
-- TF-IDF (`TfidfVectorizer`, uni-/bigramme) + Logistic Regression oder Naive Bayes in einer `Pipeline`.
-- Metriken: Accuracy, Macro-F1, Precision/Recall pro Klasse, Confusion Matrix.
-
-## 5. Weitere Modelle
-
-- Lineare Modelle: LinearSVC, Logistic Regression (Hyperparameter per `GridSearchCV`/Cross-Validation).
-- Baumbasiert: Random Forest (auf TF-IDF, ggf. mit `max_features`).
-- Optional: Sentence-Embeddings (z. B. `all-MiniLM-L6-v2`) + Logistic Regression; Fine-Tuning eines kleinen Transformers (z. B. `distilbert-base-uncased`, `legal-bert`) falls Rechenzeit vorhanden.
-- Bei Klassenungleichgewicht: `class_weight="balanced"` oder Resampling, Macro-F1 als Leitmetrik.
-
-## 6. Evaluation und Fehleranalyse
-
-- Alle Modelle auf demselben Testset vergleichen (Tabelle: Modell, Accuracy, Macro-F1, Trainingszeit).
-- Confusion Matrix des besten Modells; häufig verwechselte Klassen benennen.
-- 10–20 Fehlklassifikationen manuell lesen, Ursachen notieren (mehrdeutige Texte, Label-Rauschen, Länge).
-- Wichtigste Features pro Klasse (Koeffizienten) für Interpretierbarkeit.
-- Testset nur einmal am Ende für die finale Bewertung benutzen.
-
-## 7. Ergebnisse sichern
-
-- Bestes Modell in `models/` speichern (`joblib.dump`), nicht committen.
-- Notebook von oben nach unten neu ausführen (Restart & Run All), `random_state` überall fixieren.
-- Kurzes Fazit: Vorgehen, Ergebnisse, Grenzen, nächste Schritte.
-
-## Aufgabenmapping (noch auszufüllen)
+## Aufgaben und Abschnitte
 
 | Aufgabe | Abschnitt | Status |
 |---|---|---|
-| _(Aufgabentext eintragen)_ | | offen |
+| Install pandas, NLTK, SpaCy | 1 | offen |
+| Load your dataset into a notebook with pandas and explore it | 2, 3 | offen |
+| Calculate statistics on your data with pandas | 4 | offen |
+| Filter it down to text only | 5 | offen |
+| Write re-usable loading and filtering functions | 6 | offen |
+
+## 1. Installation
+
+Das Repo bringt pandas, NLTK und spaCy schon mit (`environment.yml`, `pyproject.toml`).
+
+```
+conda env create -f environment.yml      # oder: conda env update -f environment.yml --prune
+conda activate nlp
+pip install "kagglehub[pandas-datasets]"  # für den Download; danach in environment.yml/pyproject.toml ergänzen
+mkdir data models
+```
+
+In der ersten Notebook-Zelle prüfen:
+
+```python
+import pandas as pd, nltk, spacy
+print(pd.__version__, nltk.__version__, spacy.__version__)
+spacy.load("en_core_web_sm")          # englisches Modell vorhanden?
+nltk.download("punkt_tab"); nltk.download("stopwords")
+```
+
+Kaggle-Zugang: Der Datensatz ist öffentlich. Falls kagglehub nach Zugangsdaten fragt, `KAGGLE_USERNAME`/`KAGGLE_KEY` setzen oder `kagglehub.login()` nutzen. Keine Zugangsdaten committen.
+
+## 2. Datensatz laden
+
+```python
+import kagglehub, pathlib
+path = pathlib.Path(kagglehub.dataset_download("amohankumar/legal-text-classification-dataset"))
+print(path, [p.name for p in path.iterdir()])   # Dateinamen ablesen
+df = pd.read_csv(path / "<datei>.csv")           # Dateiname einsetzen; bei Fehlern encoding="latin-1" probieren
+```
+
+Alternative: `kagglehub.load_dataset(KaggleDatasetAdapter.PANDAS, "amohankumar/legal-text-classification-dataset", "<datei>.csv")`.
+Offen, beim ersten Lauf zu prüfen: Dateiname(n), Spaltennamen (Text vs. Label vs. IDs), Encoding.
+
+## 3. Erste Exploration
+
+- `df.head()`, `df.sample(5)`, `df.shape`, `df.dtypes`, `df.info()`
+- `df.isna().sum()`, `df.duplicated().sum()`
+- Pro Spalte: Rolle bestimmen (Text, Label, Metadaten). Ein paar Texte komplett lesen.
+
+## 4. Statistiken (was ist interessant?)
+
+- Fehlende Werte und Duplikate (ganze Zeilen und nur im Text).
+- Label-Verteilung: `value_counts()`, `normalize=True`, Balkendiagramm; Klassenungleichgewicht benennen.
+- Textlänge in Zeichen und Wörtern: `describe()`, Histogramm, Boxplot pro Label (`groupby`).
+- Extreme: kürzeste und längste Texte, leere oder fast leere Texte.
+- Vokabular: Anzahl unterschiedlicher Wörter (`str.split`), häufigste Wörter, Anteil Stopwörter.
+- Auffälligkeiten (Sonderzeichen, Zeilenumbrüche, Nummern, Großschreibung) festhalten; sie bestimmen später das Preprocessing.
+
+## 5. Auf Text reduzieren
+
+- Nur die Text-Spalte behalten (plus Label, falls später klassifiziert wird, getrennt halten): `texts = df["<textspalte>"]`.
+- Typ erzwingen: `astype("string")`, `dropna()`, leere Strings (`str.strip() == ""`) entfernen, optional Duplikate entfernen.
+- Vorher/nachher Zeilenzahl ausgeben, damit nachvollziehbar bleibt, was entfernt wurde.
+
+## 6. Wiederverwendbare Funktionen
+
+Funktionen mit Docstring, ohne versteckte globale Variablen, zuerst im Notebook, danach optional nach `src/nlp_utils.py` auslagern (`from nlp_utils import ...`).
+
+```python
+def load_dataset(file_name: str, dataset: str = "amohankumar/legal-text-classification-dataset", **read_kwargs) -> pd.DataFrame:
+    """Lädt den Kaggle-Datensatz (gecacht durch kagglehub) als DataFrame."""
+
+def describe_dataset(df, text_col, label_col=None) -> None:
+    """Gibt Shape, NaN, Duplikate, Label-Verteilung und Textlängen-Statistik aus."""
+
+def filter_text(df, text_col, drop_duplicates=True, min_chars=1) -> pd.Series:
+    """Gibt nur die bereinigte Textspalte zurück (kein NaN, keine leeren Texte)."""
+```
+
+Kurz testen (z. B. `assert filter_text(df, col).notna().all()`) und mit Restart & Run All prüfen, dass das Notebook von oben nach unten läuft.
+
+## Ausblick (spätere Parts, falls Klassifikation folgt)
+
+Tokenisierung, Stopwörter, Lemmatisierung (spaCy), Train/Test-Split mit `stratify`, TF-IDF-Baseline, weitere Modelle, Evaluation (Macro-F1, Confusion Matrix). Das braucht zusätzlich `scikit-learn`.
