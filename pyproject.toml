@@ -8,4 +8,5 @@ dependencies = [
     "pandas>=3.0.6",
     "nltk",
     "spacy",
+    "kagglehub[pandas-datasets]",
 ]
