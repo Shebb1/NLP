@@ -1,0 +1,11 @@
+name: nlp
+channels:
+  - conda-forge
+dependencies:
+  - python=3.12
+  - jupyterlab>=4.6.4
+  - matplotlib>=3.11.2
+  - pandas>=3.0.6
+  - nltk
+  - spacy
+  - spacy-model-en_core_web_sm

@@ -1,9 +1,11 @@
 [project]
 name = "nlp"
 version = "0.1.0"
-requires-python = ">=3.14"
+requires-python = ">=3.12"
 dependencies = [
     "jupyterlab>=4.6.4",
     "matplotlib>=3.11.2",
     "pandas>=3.0.6",
+    "nltk",
+    "spacy",
 ]
