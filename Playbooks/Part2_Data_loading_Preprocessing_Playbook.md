@@ -1,6 +1,6 @@
 # Playbook: Part 2 – Data loading und Preprocessing (Legal-Text-Classification-Dataset)
 
-Schritt-für-Schritt-Ablauf für die Aufgaben von Part 2 (Data loading, Preprocessing), bearbeitet im Notebook `results/Part2_Data_loading_Preprocessing.ipynb` (Gerüst mit Code- und Ergebniszellen).
+Schritt-für-Schritt-Ablauf für die Aufgaben von Part 2 (Data loading, Preprocessing), bearbeitet im Notebook `../results/Part2_Data_loading_Preprocessing.ipynb` (Gerüst mit Code- und Ergebniszellen).
 Datensatz: [amohankumar/legal-text-classification-dataset](https://www.kaggle.com/datasets/amohankumar/legal-text-classification-dataset) (Kaggle).
 
 ## Aufgaben und Abschnitte
@@ -20,7 +20,7 @@ Datensatz: [amohankumar/legal-text-classification-dataset](https://www.kaggle.co
 
 ## 1. Installation
 
-Das Repo bringt pandas, NLTK und spaCy schon mit (`environment.yml`, `pyproject.toml`).
+Das Repo bringt pandas, NLTK und spaCy schon mit (`../environment.yml`, `pyproject.toml`).
 
 ```
 conda env create -f environment.yml      # oder: conda env update -f environment.yml --prune
@@ -147,4 +147,4 @@ Tokenisierung, Stopwörter, Lemmatisierung (spaCy), Train/Test-Split mit `strati
 
 ## Ablage von Ergebnis-Notebooks
 
-Notebooks mit Ergebnissen (ausgeführte Zellen, Ausgaben, Interpretationen) gehören künftig in den Ordner `results/`. `Start.ipynb` und Beispiel-Notebooks (`sample.ipynb`) bleiben im Projektstamm. Notebooks in `results/` laufen mit `results/` als Arbeitsverzeichnis: Datenpfade daher als `../data/...` angeben und die Projektwurzel für `nlp_utils` über `sys.path.insert(0, "..")` einbinden (oder einmalig `pip install -e .`).
+Notebooks mit Ergebnissen (ausgeführte Zellen, Ausgaben, Interpretationen) gehören künftig in den Ordner `../results`. `Start.ipynb` und Beispiel-Notebooks (`sample.ipynb`) bleiben im Projektstamm. Notebooks in `results/` laufen mit `results/` als Arbeitsverzeichnis: Datenpfade daher als `../data/...` angeben und die Projektwurzel für `nlp_utils` über `sys.path.insert(0, "..")` einbinden (oder einmalig `pip install -e .`).

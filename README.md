@@ -68,7 +68,6 @@ nltk.download("stopwords")
 
 | Pfad | Inhalt |
 |---|---|
-| `Start.ipynb`, `sample.ipynb` | Start- und Beispiel-Notebooks |
 | `results/` | Notebooks mit Ergebnissen (z. B. `Part2_Data_loading_Preprocessing.ipynb`) |
 | `environment.yml` | Conda-Umgebung |
 | `pyproject.toml` | Python-Abhängigkeiten (pip) |
