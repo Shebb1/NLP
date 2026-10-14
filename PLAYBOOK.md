@@ -7,16 +7,16 @@ Datensatz: [amohankumar/legal-text-classification-dataset](https://www.kaggle.co
 
 | Aufgabe | Abschnitt | Status |
 |---|---|---|
-| Install pandas, NLTK, SpaCy | 1 | offen |
-| Load your dataset into a notebook with pandas and explore it | 2, 3 | offen |
-| Calculate statistics on your data with pandas | 4 | offen |
-| Filter it down to text only | 5 | offen |
-| Write re-usable loading and filtering functions | 6 | offen |
-| Recap the preprocessing methods from the lecture | 7 | offen |
-| Look for them in NLTK/SpaCy and apply them step by step | 8 | offen |
-| Consider how the order affects results | 9 | offen |
-| Analyze results; where useful, where detrimental | 10 | offen |
-| Write a preprocessing method to re-use in future labs | 11 | offen |
+| Install pandas, NLTK, SpaCy | 1 | erledigt |
+| Load your dataset into a notebook with pandas and explore it | 2, 3 | erledigt |
+| Calculate statistics on your data with pandas | 4 | erledigt (ohne Diagramme und Vokabular-Statistik in Abschnitt 4) |
+| Filter it down to text only | 5 | erledigt |
+| Write re-usable loading and filtering functions | 6 | erledigt |
+| Recap the preprocessing methods from the lecture | 7 | erledigt |
+| Look for them in NLTK/SpaCy and apply them step by step | 8 | erledigt |
+| Consider how the order affects results | 9 | erledigt |
+| Analyze results; where useful, where detrimental | 10 | erledigt |
+| Write a preprocessing method to re-use in future labs | 11 | erledigt |
 
 ## 1. Installation
 
