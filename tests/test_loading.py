@@ -20,3 +20,11 @@ def test_filter_text_with_label_keeps_alignment():
 def test_describe_runs(capsys):
     describe_dataset(_df(), "t", "l")
     assert "Shape" in capsys.readouterr().out
+
+
+def test_load_local_dir(tmp_path):
+    from nlp_utils import list_files, load_dataset
+
+    _df().to_csv(tmp_path / "x.csv", index=False)
+    assert list_files(data_dir=tmp_path) == ["x.csv"]
+    assert load_dataset("x.csv", data_dir=tmp_path).shape == (5, 2)

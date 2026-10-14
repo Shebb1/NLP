@@ -8,22 +8,28 @@ import pandas as pd
 DATASET = "amohankumar/legal-text-classification-dataset"
 
 
-def list_files(dataset: str = DATASET) -> list[str]:
-    """Lädt (bzw. nimmt aus dem kagglehub-Cache) den Datensatz und gibt die Dateinamen zurück."""
+def _data_path(dataset: str, data_dir: str | pathlib.Path | None) -> pathlib.Path:
+    """Lokaler Ordner, falls angegeben, sonst kagglehub-Download (gecacht)."""
+    if data_dir is not None:
+        return pathlib.Path(data_dir)
     import kagglehub
 
-    return sorted(p.name for p in pathlib.Path(kagglehub.dataset_download(dataset)).iterdir())
+    return pathlib.Path(kagglehub.dataset_download(dataset))
 
 
-def load_dataset(file_name: str, dataset: str = DATASET, **read_kwargs) -> pd.DataFrame:
-    """Lädt eine CSV-Datei des Kaggle-Datensatzes (gecacht durch kagglehub) als DataFrame.
+def list_files(dataset: str = DATASET, data_dir: str | pathlib.Path | None = None) -> list[str]:
+    """Gibt die Dateinamen des Datensatzes zurück (lokal via ``data_dir`` oder kagglehub-Cache)."""
+    return sorted(p.name for p in _data_path(dataset, data_dir).iterdir())
+
+
+def load_dataset(
+    file_name: str, dataset: str = DATASET, data_dir: str | pathlib.Path | None = None, **read_kwargs
+) -> pd.DataFrame:
+    """Lädt eine CSV-Datei des Kaggle-Datensatzes als DataFrame (lokal via ``data_dir`` oder kagglehub-Cache).
 
     Bei Encoding-Fehlern ``encoding="latin-1"`` über ``read_kwargs`` übergeben.
     """
-    import kagglehub
-
-    path = pathlib.Path(kagglehub.dataset_download(dataset))
-    return pd.read_csv(path / file_name, **read_kwargs)
+    return pd.read_csv(_data_path(dataset, data_dir) / file_name, **read_kwargs)
 
 
 def describe_dataset(df: pd.DataFrame, text_col: str, label_col: str | None = None) -> None:
