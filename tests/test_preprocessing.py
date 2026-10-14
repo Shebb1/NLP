@@ -36,3 +36,7 @@ def test_series_matches_single_and_keeps_index():
     assert list(out.index) == [10, 20]
     assert out[10] == preprocess(TEXT)
     assert vocab_stats(out)["tokens"] == sum(map(len, out))
+
+
+def test_section_reference_stays_balanced():
+    assert "12(b)" in preprocess("Costs under s 12(b) of the Act.")

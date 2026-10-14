@@ -59,7 +59,9 @@ def _tokens_from_doc(doc, *, lower, remove_punct, remove_numbers, remove_stopwor
         if remove_stopwords and (t.is_stop or doc.vocab[low_lemma].is_stop):
             if not (keep_negations and (t.lower_ in NEGATIONS or low_lemma in NEGATIONS)):
                 continue
-        if lemmatize:
+        if t.text.count("(") > t.text.count(")") and t.i + 1 < len(doc) and doc[t.i + 1].text == ")":
+            w = t.text + ")"  # spaCy trennt "12(b)" in "12(b" + ")": Verweis wieder zusammensetzen
+        elif lemmatize:
             w = t.lemma_
         elif stem:
             w = _stemmer().stem(t.text)
