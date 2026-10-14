@@ -1,6 +1,6 @@
 # Playbook: Part 2 – Data loading und Preprocessing (Legal-Text-Classification-Dataset)
 
-Schritt-für-Schritt-Ablauf für die Aufgaben von Part 2 (Data loading, Preprocessing), bearbeitet in `Start.ipynb`.
+Schritt-für-Schritt-Ablauf für die Aufgaben von Part 2 (Data loading, Preprocessing), bearbeitet im Notebook `Part2_Data_loading_Preprocessing.ipynb` (Gerüst mit Code- und Ergebniszellen).
 Datensatz: [amohankumar/legal-text-classification-dataset](https://www.kaggle.com/datasets/amohankumar/legal-text-classification-dataset) (Kaggle).
 
 ## Aufgaben und Abschnitte
