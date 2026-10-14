@@ -1,6 +1,6 @@
-# Playbook: Part 2 – Data loading (Legal-Text-Classification-Dataset)
+# Playbook: Part 2 – Data loading und Preprocessing (Legal-Text-Classification-Dataset)
 
-Schritt-für-Schritt-Ablauf für die Aufgaben von Part 2, bearbeitet in `Start.ipynb`.
+Schritt-für-Schritt-Ablauf für die Aufgaben von Part 2 (Data loading, Preprocessing), bearbeitet in `Start.ipynb`.
 Datensatz: [amohankumar/legal-text-classification-dataset](https://www.kaggle.com/datasets/amohankumar/legal-text-classification-dataset) (Kaggle).
 
 ## Aufgaben und Abschnitte
@@ -12,6 +12,11 @@ Datensatz: [amohankumar/legal-text-classification-dataset](https://www.kaggle.co
 | Calculate statistics on your data with pandas | 4 | offen |
 | Filter it down to text only | 5 | offen |
 | Write re-usable loading and filtering functions | 6 | offen |
+| Recap the preprocessing methods from the lecture | 7 | offen |
+| Look for them in NLTK/SpaCy and apply them step by step | 8 | offen |
+| Consider how the order affects results | 9 | offen |
+| Analyze results; where useful, where detrimental | 10 | offen |
+| Write a preprocessing method to re-use in future labs | 11 | offen |
 
 ## 1. Installation
 
@@ -84,6 +89,57 @@ def filter_text(df, text_col, drop_duplicates=True, min_chars=1) -> pd.Series:
 ```
 
 Kurz testen (z. B. `assert filter_text(df, col).notna().all()`) und mit Restart & Run All prüfen, dass das Notebook von oben nach unten läuft.
+
+## 7. Preprocessing: Methoden aus der Vorlesung zusammenfassen
+
+Die Vorlesungsfolien sind nicht im Repo; die Liste unten ist ein Standardkatalog und muss gegen die Folien abgeglichen werden. Je Methode in einer Markdown-Zelle notieren: Ziel, Funktionsweise, Beispiel.
+
+Typisch: Kleinschreibung, Entfernen von Satzzeichen/Zahlen/Sonderzeichen, Whitespace-Normalisierung, Tokenisierung (Wort/Satz), Stopwort-Entfernung, Stemming, Lemmatisierung, ggf. POS-Tagging und Named Entities als Filter.
+
+## 8. Methoden in NLTK/spaCy finden und Schritt für Schritt anwenden
+
+| Methode | NLTK | spaCy |
+|---|---|---|
+| Tokenisierung | `word_tokenize`, `sent_tokenize` | `nlp(text)` (Tokens), `doc.sents` |
+| Stopwörter | `stopwords.words("english")` | `token.is_stop` |
+| Satzzeichen/Zahlen | `str.isalpha`, Regex | `token.is_punct`, `token.like_num`, `token.is_alpha` |
+| Stemming | `PorterStemmer`, `SnowballStemmer` | (nicht vorhanden) |
+| Lemmatisierung | `WordNetLemmatizer` (braucht `wordnet`) | `token.lemma_` |
+| POS / NER | `pos_tag` | `token.pos_`, `doc.ents` |
+
+Vorgehen: eine kleine Stichprobe (z. B. 5 Texte) wählen und die Schritte einzeln anwenden. Nach jedem Schritt Beispieltext, Tokenzahl und Vokabulargröße über den ganzen Datensatz ausgeben (Tabelle "Schritt → Tokens → Vokabular"). `nlp.pipe(texts, disable=["parser", "ner"])` beschleunigt spaCy auf dem ganzen Datensatz.
+
+## 9. Reihenfolge testen
+
+Mindestens zwei Reihenfolgen vergleichen und die Unterschiede an konkreten Texten zeigen:
+
+- Kleinschreibung vor/nach Tokenisierung und NER/POS (Großschreibung hilft Eigennamen und Satzanfängen).
+- Satzzeichen entfernen vor Tokenisierung zerstört Satzgrenzen und Kürzel (`U.S.`, `Art. 5`, `§`).
+- Stopwörter vor/nach Lemmatisierung (Formen wie `was`, `has` werden erst durch Lemma zu `be`, `have`).
+- Stemming vs. Lemmatisierung (gleiches Ergebnis nicht garantiert, z. B. `studies` → `studi` / `study`).
+- Zahlen und Paragraphen entfernen, bevor Muster wie `Section 12(b)` erkannt wurden.
+
+## 10. Ergebnisse analysieren: nützlich oder schädlich?
+
+Pro Methode kurz begründen, mit Beispielen aus dem Datensatz:
+
+- Vorher/nachher: Tokenzahl, Vokabulargröße, häufigste Wörter, Textlängen.
+- Nützlich: kleineres Vokabular und weniger Rauschen für Bag-of-Words/TF-IDF, Themenanalyse.
+- Schädlich: Stopwort-Entfernung bei Negation (`not`, `no`), Satzzeichen/Zahlen entfernen bei juristischen Verweisen, Stemming bei Lesbarkeit, Kleinschreibung bei Eigennamen/Abkürzungen; bei Transformer-Modellen meist gar nicht vorverarbeiten.
+- Fazit als kurze Tabelle "Methode | nützlich für | schädlich für".
+
+## 11. Wiederverwendbare Preprocessing-Funktion
+
+```python
+def preprocess(text: str, *, lower=True, remove_punct=True, remove_numbers=False,
+               remove_stopwords=True, lemmatize=True, nlp=None) -> list[str]:
+    """Konfigurierbare Pipeline; feste, dokumentierte Reihenfolge; gibt Tokens zurück."""
+
+def preprocess_series(texts: pd.Series, **kwargs) -> pd.Series:
+    """Wendet preprocess effizient (nlp.pipe) auf eine Textspalte an."""
+```
+
+Optionen als Parameter statt hartkodiert, spaCy-Modell nur einmal laden, Docstring mit Reihenfolge, ein paar Tests (`assert`), und nach `src/nlp_utils.py` auslagern, damit künftige Labs es importieren können.
 
 ## Ausblick (spätere Parts, falls Klassifikation folgt)
 
