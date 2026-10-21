@@ -17,7 +17,7 @@ Baut auf Part 2 auf: Laden mit `nlp_utils/loading.py`, Tokenisierung/Preprocessi
 
 | # | Entscheidung | Vorläufiger Default | Status |
 |---|---|---|---|
-| E1 | Glättung für unbekannte N-Gramme (Abschnitt 5) | Add-k mit k=1 als Basis, kleinere k im Vergleich | offen |
+| E1 | Glättung für unbekannte N-Gramme (Abschnitt 5) | Lineare Interpolation Uni+Bigram (Unigram mit Add-k, λ auf Held-out gewählt) | entschieden |
 | E2 | Satzgrenzen `<s>`/`</s>`: pro Text oder pro Satz (Abschnitt 2) | pro Satz (`sent_tokenize`), Split trotzdem nach Texten | offen |
 | E3 | Preprocessing fürs LM (Abschnitt 2) | lower + ohne Satzzeichen, Stopwörter und Wortformen bleiben | offen |
 | E4 | OOV/Vokabular: `MIN_COUNT` für `<UNK>` (Abschnitt 4) | `MIN_COUNT = 2` | offen |
@@ -95,7 +95,9 @@ Prüfpunkt: OOV-Rate im Test ausgeben (Anteil `<UNK>`).
 ## 5. Modelle implementieren
 
 Wahrscheinlichkeiten immer als **log** (natürlicher Log oder log2, einheitlich!) speichern und summieren, nie multiplizieren (Underflow).
-Unbekannte N-Gramme: **Add-k/Laplace-Smoothing** (k=1, optional kleiner, z. B. 0.1, testen). Bekannte Wörter in unbekannten Bigrammen bekommen so eine Wahrscheinlichkeit > 0; unbekannte Wörter laufen über `<UNK>`.
+Unbekannte N-Gramme (Entscheidung E1): **lineare Interpolation**. Das Unigram-Modell bekommt Add-k (k=1), damit jedes Wort (inkl. `<UNK>`) P > 0 hat. Das Bigram-Modell selbst ist ungeglättet (MLE); ungesehene Bigramme fallen über die Interpolation auf das Unigram zurück:
+
+P_interp(w | v) = λ · P_MLE(w | v) + (1 − λ) · P_uni(w)
 
 ```python
 class UnigramLM:
@@ -110,22 +112,31 @@ class UnigramLM:
         return math.log((self.counts[w] + self.k) / (self.N + self.k * self.V))
 
 class BigramLM:
-    def __init__(self, k=1.0): self.k = k
     def fit(self, sents, vocab):
         self.vocab, self.V = vocab, len(vocab)
         self.uni = collections.Counter(w for s in sents for w in s[:-1])   # Kontextzählungen
         self.bi  = collections.Counter((a, b) for s in sents for a, b in zip(s, s[1:]))
         return self
     def logprob(self, w, context):
-        """log P(w | context) mit Add-k."""
-        return math.log((self.bi[(context, w)] + self.k) / (self.uni[context] + self.k * self.V))
+        """log P(w | context) als MLE; -inf bei ungesehenem Bigramm (nur innerhalb der Interpolation nutzen)."""
+        c = self.bi[(context, w)]
+        return math.log(c / self.uni[context]) if c else -math.inf
+
+class InterpolatedLM:
+    """λ · P_bigram + (1-λ) · P_unigram; nie -inf, weil P_unigram > 0."""
+    def __init__(self, uni, bi, lam=0.7): self.uni, self.bi, self.lam = uni, bi, lam
+    def logprob(self, w, context):
+        p_bi = math.exp(self.bi.logprob(w, context))   # 0 bei ungesehenem Bigramm
+        p_uni = math.exp(self.uni.logprob(w))
+        return math.log(self.lam * p_bi + (1 - self.lam) * p_uni)
 ```
 
 numpy-Variante (optional, für Abschnitt 7 praktisch): Wort→Index-Mapping, Unigramme als Vektor, `np.log(...)`. Eine volle V×V-Bigrammmatrix ist bei großem Vokabular zu groß; dann `scipy.sparse` oder beim Counter bleiben.
 
 Prüfpunkte:
 - Unigram: `sum(exp(logprob(w)) for w in vocab - {"<s>"}) ≈ 1`.
-- Bigram: für einige Kontexte `sum(exp(logprob(w, c)) for w in vocab) ≈ 1` (bei Add-k muss das aufgehen).
+- Interpoliert: für einige Kontexte `sum(exp(interp.logprob(w, c)) for w in vocab - {"<s>"}) ≈ 1`.
+- Reines Bigram liefert für ungesehene Bigramme `-inf`; deshalb wird es für die Perplexität nur interpoliert verwendet (Abschnitt 8).
 - `logprob` liefert für ein nie gesehenes Bigramm einen endlichen Wert (kein `-inf`, kein `ZeroDivisionError`).
 
 ## 6. Training
@@ -134,7 +145,12 @@ Prüfpunkte:
 vocab = build_vocab(train, min_count=2)
 train_u, test_u = replace_oov(train, vocab), replace_oov(test, vocab)
 uni = UnigramLM(k=1).fit(train_u, vocab)
-bi  = BigramLM(k=1).fit(train_u, vocab)
+bi  = BigramLM().fit(train_u, vocab)
+
+# λ wählen: 10 % des Trainings als Held-out abtrennen, Modelle auf dem Rest fitten,
+# λ ∈ {0.1, 0.2, …, 0.9} durchprobieren, das λ mit kleinster Held-out-Perplexität nehmen,
+# dann Modelle auf dem ganzen Training neu fitten. Die 20 % Test dafür NICHT benutzen.
+interp = InterpolatedLM(uni, bi, lam=BEST_LAMBDA)
 print("V =", len(vocab), "Train-Tokens =", uni.N, "Bigramm-Typen =", len(bi.bi))
 ```
 
@@ -161,7 +177,7 @@ def perplexity(model, sents):
     return math.exp(-logp / n)
 
 print("Unigram PP:", perplexity(uni, test_u))
-print("Bigram  PP:", perplexity(bi,  test_u))
+print("Bigram (interpoliert) PP:", perplexity(interp, test_u))
 ```
 
 Prüfpunkte:
@@ -171,9 +187,10 @@ Prüfpunkte:
 
 ## 9. Vergleich und Diskussion
 
-- Tabelle: Modell × k (z. B. 1, 0.1, 0.01) × Train-PP × Test-PP.
-- Erwartung: Bigram deutlich besser als Unigram. Laplace mit k=1 bestraft das Bigram-Modell stark (zu viel Masse auf ungesehene Bigramme); kleineres k verbessert es meist.
-- Diskussion: Einfluss von `MIN_COUNT`/OOV-Rate (mehr `<UNK>` senkt PP künstlich, Vergleich nur bei gleichem Vokabular fair), Einfluss des Preprocessings, Datenmenge. Optional: Interpolation von Uni- und Bigram (λ auf einem Teil des Trainings wählen) als Ausblick.
+- Tabelle: Unigram, interpoliertes Bigram (bestes λ) × Train-PP × Test-PP; dazu Kurve Held-out-PP über λ.
+- Erwartung: interpoliertes Bigram deutlich besser als Unigram. λ=0 entspricht genau dem Unigram-Modell (gute Kontrolle).
+- Optional als Vergleich: Bigram mit Laplace (Add-1), um zu zeigen, wie stark Add-1 das Bigram bestraft.
+- Diskussion: Einfluss von `MIN_COUNT`/OOV-Rate (mehr `<UNK>` senkt PP künstlich, Vergleich nur bei gleichem Vokabular fair), Einfluss des Preprocessings, Datenmenge.
 - Fazit in einer Markdown-Zelle: „Welches Modell ist besser?“ mit Zahlen beantworten.
 
 ## 10. Optional: Sanity Check mit `nltk.lm`
@@ -191,7 +208,7 @@ test_bigrams = [bg for s in test for bg in bigrams(["<s>"] + s[1:-1] + ["</s>"])
 print("NLTK Bigram PP:", lm.perplexity(test_bigrams))
 ```
 
-- Hinweise: `nltk.lm` nutzt log2 und eigene Padding-Symbole; Vokabular über `nltk.lm.Vocabulary(..., unk_cutoff=2)` angleichen. Kleine Abweichungen sind normal, die Größenordnung muss passen. Unigram analog mit `Laplace(1)`.
+- Hinweise: `nltk.lm` nutzt log2 und eigene Padding-Symbole; Vokabular über `nltk.lm.Vocabulary(..., unk_cutoff=2)` angleichen. Für den Vergleich mit der Interpolation eignet sich `nltk.lm.InterpolatedLanguageModel`/`WittenBellInterpolated`, ein exakter Abgleich gelingt eher für das Unigram (`Laplace(1)`). Kleine Abweichungen sind normal, die Größenordnung muss passen. Unigram analog mit `Laplace(1)`.
 - `nltk.lm` ist langsam; auf einer Stichprobe vergleichen.
 - Abweichungen dokumentieren und erklären (Padding, Vokabulargröße, `<s>` im Nenner).
 
