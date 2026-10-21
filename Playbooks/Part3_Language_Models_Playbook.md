@@ -18,7 +18,7 @@ Baut auf Part 2 auf: Laden mit `nlp_utils/loading.py`, Tokenisierung/Preprocessi
 | # | Entscheidung | Vorläufiger Default | Status |
 |---|---|---|---|
 | E1 | Glättung für unbekannte N-Gramme (Abschnitt 5) | Lineare Interpolation Uni+Bigram (Unigram mit Add-k, λ auf Held-out gewählt) | entschieden |
-| E2 | Satzgrenzen `<s>`/`</s>`: pro Text oder pro Satz (Abschnitt 2) | pro Satz (`sent_tokenize`), Split trotzdem nach Texten | offen |
+| E2 | Satzgrenzen `<s>`/`</s>`: pro Text oder pro Satz (Abschnitt 2) | pro Satz (`sent_tokenize`), Split trotzdem nach Texten | entschieden |
 | E3 | Preprocessing fürs LM (Abschnitt 2) | lower + ohne Satzzeichen, Stopwörter und Wortformen bleiben | offen |
 | E4 | OOV/Vokabular: `MIN_COUNT` für `<UNK>` (Abschnitt 4) | `MIN_COUNT = 2` | offen |
 
@@ -49,30 +49,34 @@ LM_OPTS = dict(lower=True, remove_punct=True, remove_numbers=False,
                remove_stopwords=False, lemmatize=False, stem=False)
 ```
 
-- Satzgrenzen: Jeden Text (oder jeden Satz) mit `<s>` … `</s>` umschließen. Einfachste Variante: pro Text. Bessere Variante: Sätze mit `nltk.sent_tokenize` trennen und pro Satz preprocessen.
+- Satzgrenzen (Entscheidung E2): **pro Satz**. Jeden Text mit `nltk.sent_tokenize` in Sätze trennen (auf dem Originaltext, *vor* dem Entfernen der Satzzeichen), jeden Satz preprocessen und mit `<s>` … `</s>` umschließen. Die Sätze bleiben pro Text gruppiert, damit der Split in Abschnitt 3 nach ganzen Texten erfolgt.
+- Stichprobe prüfen: Abkürzungen wie `s.`, `v.`, `U.S.` können falsche Satzgrenzen erzeugen; im Notebook ein paar Beispiele zeigen und kommentieren.
 - Laufzeit: spaCy auf allen Texten dauert. Zum Entwickeln mit einer Stichprobe arbeiten (`texts.sample(2000, random_state=42)`), am Ende alles. Tokenlisten ggf. als Pickle in `../data/` cachen.
 - Im Notebook kurz begründen, warum Stopwörter hier bleiben (Unterschied zu Part 2, Abschnitt 10).
 
 ```python
-tokens = preprocess_series(texts, **LM_OPTS, batch_size=64)
-sents = [["<s>"] + t + ["</s>"] for t in tokens if t]
+from nltk.tokenize import sent_tokenize
+sent_df = texts.map(sent_tokenize).explode().rename("sent").to_frame()   # Index = Text-ID
+sent_df["tokens"] = preprocess_series(sent_df["sent"].reset_index(drop=True), **LM_OPTS, batch_size=256).values
+sent_df = sent_df[sent_df["tokens"].str.len() > 0]
+docs = {doc_id: [["<s>"] + t + ["</s>"] for t in g["tokens"]] for doc_id, g in sent_df.groupby(level=0)}
 ```
 
-Prüfpunkt: `sents[0][:20]` ansehen; keine leeren Listen; Stopwörter vorhanden.
+Prüfpunkt: Anzahl Texte und Sätze, Ø Sätze pro Text ausgeben; einen Text mit seinen Sätzen ansehen; keine leeren Sätze; Stopwörter vorhanden.
 
 ## 3. 80/20-Split
 
-Auf Dokumentebene splitten (nicht mitten im Text), reproduzierbar:
+Nach ganzen Texten splitten (alle Sätze eines Textes landen auf derselben Seite), reproduzierbar:
 
 ```python
 rng = np.random.default_rng(42)
-idx = rng.permutation(len(sents))
-cut = int(0.8 * len(sents))
-train = [sents[i] for i in idx[:cut]]
-test  = [sents[i] for i in idx[cut:]]
+doc_ids = rng.permutation(list(docs))
+cut = int(0.8 * len(doc_ids))
+train = [s for d in doc_ids[:cut] for s in docs[d]]
+test  = [s for d in doc_ids[cut:] for s in docs[d]]
 ```
 
-Prüfpunkt: `len(train) / len(sents) ≈ 0.8`, Token-Anzahl beider Teile ausgeben.
+Prüfpunkt: 80 % der Texte im Training; Anteil der Tokens ausgeben (kann leicht von 80 % abweichen); keine Text-ID in beiden Teilen.
 
 ## 4. Vokabular und unbekannte Wörter
 
