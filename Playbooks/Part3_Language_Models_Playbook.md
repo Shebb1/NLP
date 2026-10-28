@@ -23,12 +23,12 @@ Grundlage: 3.000 Texte aus `case_text`, 80/20-Split über ganze Texte (2.400/600
 | Bigram MLE (ohne Glättung) | ∞ |
 | Bigram Add-1 | 964,5 |
 | Bigram Add-0,01 | 219,7 |
-| **Bigram interpoliert, λ = 0,8** | **156,4** |
+| **Bigram interpoliert, λ = 0,7 (auf Held-out gewählt)** | **157,9** |
 
 | # | Entscheidung | Festlegung | Begründung aus den Ergebnissen |
 |---|---|---|---|
-| E1 | Glättung für unbekannte N-Gramme (Abschnitt 5) | Lineare Interpolation: λ · P_MLE(w\|v) + (1 − λ) · P_Add-1(w), λ = 0,8 als Startwert | Ohne Glättung ist die Perplexität ∞, weil 15,4 % der Test-Bigramme ungesehen sind. Add-1 ist mit 964,5 sogar schlechter als das Unigram (721,7), weil bei V = 16.014 zu viel Masse auf ungesehene Bigramme geht. Add-0,01 (219,7) hilft, die Interpolation ist mit 156,4 am besten. λ-Kurve: 0,5 → 175,3, 0,7 → 158,4, 0,8 → 156,4, 0,9 → 164,0, 0,95 → 177,5. Im Notebook wurde λ auf dem Testteil gewählt; im Playbook wird λ sauber auf einem Held-out aus dem Training gewählt, 0,8 dient als Erwartungswert. |
-| E2 | Satzmarker `<s>`/`</s>` (Abschnitt 2) | Ein Marker-Paar pro Text; Satzsegmentierung mit `sent_tokenize` nur optional | Mit Markern 156,9, ohne 156,4 (Unigram 720,9 vs. 721,7): der Effekt ist vernachlässigbar, weil ein Text im Schnitt ca. 450 Tokens hat und die Grenzen kaum ins Gewicht fallen. Satzweise Marker brauchen einen zusätzlichen Schritt auf dem Originaltext und stolpern über Abkürzungen (`s.`, `v.`, `U.S.`); ein Nutzen ist nicht belegt. Die ursprüngliche Wahl „pro Satz“ ist damit zurückgestuft auf eine optionale Erweiterung. |
+| E1 | Glättung für unbekannte N-Gramme (Abschnitt 5) | Lineare Interpolation: λ · P_MLE(w\|v) + (1 − λ) · P_Add-1(w), λ = 0,7 (auf einem Held-out aus dem Training gewählt) | Ohne Glättung ist die Perplexität ∞, weil 15,4 % der Test-Bigramme ungesehen sind. Add-1 ist mit 964,5 sogar schlechter als das Unigram (721,7), weil bei V = 16.014 zu viel Masse auf ungesehene Bigramme geht. Add-0,01 (219,7) hilft, die Interpolation ist mit 157,9 am besten. Held-out-Kurve (ohne Marker): 0,5 → 198,7, 0,6 → 188,0, 0,7 → 182,4, 0,8 → 182,8, 0,9 → 194,7, 0,95 → 214,7. λ wird auf einem Held-out aus dem Training gewählt (0,7), der Test-Teil bleibt unberührt. |
+| E2 | Satzmarker `<s>`/`</s>` (Abschnitt 2) | Ein Marker-Paar pro Text; Satzsegmentierung mit `sent_tokenize` nur optional | Mit Markern 158,4, ohne 157,9 (Unigram 720,9 vs. 721,7): der Effekt ist vernachlässigbar, weil ein Text im Schnitt ca. 450 Tokens hat und die Grenzen kaum ins Gewicht fallen. Satzweise Marker brauchen einen zusätzlichen Schritt auf dem Originaltext und stolpern über Abkürzungen (`s.`, `v.`, `U.S.`); ein Nutzen ist nicht belegt. Die ursprüngliche Wahl „pro Satz“ ist damit zurückgestuft auf eine optionale Erweiterung. |
 | E3 | Preprocessing fürs LM (Abschnitt 2) | `lower=True, remove_punct=True, remove_stopwords=False, lemmatize=False` | Im Notebook so verwendet: Top-Unigramme sind Funktionswörter (`the` 0,082, `of` 0,042), sichere Bigramme sind feste Wendungen (`pursuant to` 1,00, `accordance with` 1,00). Ohne Stopwörter gäbe es diese Wendungen nicht, und die Perplexität wäre nicht mit Standardwerten vergleichbar. |
 | E4 | OOV/Vokabular (Abschnitt 4) | `MIN_COUNT = 2` (Wörter mit Häufigkeit 1 → `<UNK>`) | Ergibt V = 16.014 bei nur 2,37 % `<UNK>` im Test. Ein höherer Wert würde die Perplexität durch mehr `<UNK>` künstlich senken; bei 2,37 % ist dieser Effekt klein und für beide Modelle gleich. |
 
@@ -59,7 +59,7 @@ LM_OPTS = dict(lower=True, remove_punct=True, remove_numbers=False,
                remove_stopwords=False, lemmatize=False, stem=False)
 ```
 
-- Satzmarker (E2): **ein Paar `<s>` … `</s>` pro Text**. Im Notebook bringt das nur 156,4 → 156,9 Unterschied, satzweise Marker lohnen den Zusatzaufwand nicht.
+- Satzmarker (E2): **ein Paar `<s>` … `</s>` pro Text**. Im Notebook bringt das nur 157,9 → 158,4 Unterschied, satzweise Marker lohnen den Zusatzaufwand nicht.
 - Optional: satzweise Marker mit `nltk.sent_tokenize` auf dem Originaltext (*vor* dem Entfernen der Satzzeichen); dabei Abkürzungen wie `s.`, `v.`, `U.S.` prüfen.
 - Laufzeit: spaCy auf allen Texten dauert. Zum Entwickeln mit einer Stichprobe arbeiten (`texts.sample(2000, random_state=42)`), am Ende alles. Tokenlisten ggf. als Pickle in `../data/` cachen.
 - Im Notebook kurz begründen, warum Stopwörter hier bleiben (Unterschied zu Part 2, Abschnitt 10).
@@ -159,7 +159,7 @@ uni = UnigramLM(k=1).fit(train_u, vocab)
 bi  = BigramLM().fit(train_u, vocab)
 
 # λ wählen: 10 % des Trainings als Held-out abtrennen, Modelle auf dem Rest fitten,
-# λ ∈ {0.5, 0.6, …, 0.95} durchprobieren (Notebook: Optimum bei ≈ 0.8), das λ mit kleinster Held-out-Perplexität nehmen,
+# λ ∈ {0.5, 0.6, …, 0.95} durchprobieren (Notebook: Optimum bei 0.7), das λ mit kleinster Held-out-Perplexität nehmen,
 # dann Modelle auf dem ganzen Training neu fitten. Die 20 % Test dafür NICHT benutzen.
 interp = InterpolatedLM(uni, bi, lam=BEST_LAMBDA)
 print("V =", len(vocab), "Train-Tokens =", uni.N, "Bigramm-Typen =", len(bi.bi))
@@ -199,7 +199,7 @@ Prüfpunkte:
 ## 9. Vergleich und Diskussion
 
 - Tabelle: Unigram, interpoliertes Bigram (bestes λ) × Train-PP × Test-PP; dazu Kurve Held-out-PP über λ.
-- Erwartung (Notebook): Unigram ≈ 722, Bigram Add-1 ≈ 965, Add-0,01 ≈ 220, interpoliert ≈ 156. Das interpolierte Bigram ist klar besser als das Unigram. λ=0 entspricht genau dem Unigram-Modell (gute Kontrolle).
+- Erwartung (Notebook): Unigram ≈ 722, Bigram Add-1 ≈ 965, Add-0,01 ≈ 220, interpoliert ≈ 158. Das interpolierte Bigram ist klar besser als das Unigram. λ=0 entspricht genau dem Unigram-Modell (gute Kontrolle).
 - Optional als Vergleich: Bigram mit Laplace (Add-1), um zu zeigen, wie stark Add-1 das Bigram bestraft.
 - Diskussion: Einfluss von `MIN_COUNT`/OOV-Rate (mehr `<UNK>` senkt PP künstlich, Vergleich nur bei gleichem Vokabular fair), Einfluss des Preprocessings, Datenmenge.
 - Fazit in einer Markdown-Zelle: „Welches Modell ist besser?“ mit Zahlen beantworten.
