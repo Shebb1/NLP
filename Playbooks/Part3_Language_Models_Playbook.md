@@ -1,26 +1,36 @@
 # Playbook: Part 3 – Unigram- und Bigram-Sprachmodelle (Legal-Text-Classification-Dataset)
 
-Schritt-für-Schritt-Ablauf für die Aufgaben von Part 3, bearbeitet im (neu anzulegenden) Notebook `../results/Part3_Language_Models.ipynb`.
+Schritt-für-Schritt-Ablauf für die Aufgaben von Part 3, bearbeitet im Notebook `../results/Ngram_Perplexitaet.ipynb`.
 Baut auf Part 2 auf: Laden mit `nlp_utils/loading.py`, Tokenisierung/Preprocessing mit `nlp_utils/preprocessing.py`, Datensatz-Spalten `case_text` (Text) und `case_outcome` (Label, hier nicht gebraucht).
 
 ## Aufgaben und Abschnitte
 
 | Aufgabe | Abschnitt | Status |
 |---|---|---|
-| Unigram- und Bigram-Modell implementieren (Log-Wahrscheinlichkeiten, unbekannte N-Gramme) | 1–5 | offen |
-| Auf 80 % des Texts trainieren | 3, 6 | offen |
-| N-Gramme mit hoher und niedriger Wahrscheinlichkeit erkunden | 7 | offen |
-| Perplexität auf den restlichen 20 %, welches Modell ist besser? | 8, 9 | offen |
+| Unigram- und Bigram-Modell implementieren (Log-Wahrscheinlichkeiten, unbekannte N-Gramme) | 1–5 | erledigt |
+| Auf 80 % des Texts trainieren | 3, 6 | erledigt |
+| N-Gramme mit hoher und niedriger Wahrscheinlichkeit erkunden | 7 | erledigt |
+| Perplexität auf den restlichen 20 %, welches Modell ist besser? | 8, 9 | erledigt |
 | Optional: Vergleich mit `nltk.lm` | 10 | offen |
 
-## Offene Entscheidungen (Entwurf, Empfehlung = vorläufiger Default)
+## Entscheidungen (abgeleitet aus `../results/Ngram_Perplexitaet.ipynb`)
 
-| # | Entscheidung | Vorläufiger Default | Status |
+Grundlage: 3.000 Texte aus `case_text`, 80/20-Split über ganze Texte (2.400/600), 1,07 Mio. Trainingstokens, V = 16.014, 15,4 % der Test-Bigramme kommen im Training nicht vor.
+
+| Modell | Perplexität Test |
+|---|---|
+| Unigram MLE / Add-1 | 721,7 / 723,2 |
+| Bigram MLE (ohne Glättung) | ∞ |
+| Bigram Add-1 | 964,5 |
+| Bigram Add-0,01 | 219,7 |
+| **Bigram interpoliert, λ = 0,8** | **156,4** |
+
+| # | Entscheidung | Festlegung | Begründung aus den Ergebnissen |
 |---|---|---|---|
-| E1 | Glättung für unbekannte N-Gramme (Abschnitt 5) | Lineare Interpolation Uni+Bigram (Unigram mit Add-k, λ auf Held-out gewählt) | entschieden |
-| E2 | Satzgrenzen `<s>`/`</s>`: pro Text oder pro Satz (Abschnitt 2) | pro Satz (`sent_tokenize`), Split trotzdem nach Texten | entschieden |
-| E3 | Preprocessing fürs LM (Abschnitt 2) | lower + ohne Satzzeichen, Stopwörter und Wortformen bleiben | offen |
-| E4 | OOV/Vokabular: `MIN_COUNT` für `<UNK>` (Abschnitt 4) | `MIN_COUNT = 2` | offen |
+| E1 | Glättung für unbekannte N-Gramme (Abschnitt 5) | Lineare Interpolation: λ · P_MLE(w\|v) + (1 − λ) · P_Add-1(w), λ = 0,8 als Startwert | Ohne Glättung ist die Perplexität ∞, weil 15,4 % der Test-Bigramme ungesehen sind. Add-1 ist mit 964,5 sogar schlechter als das Unigram (721,7), weil bei V = 16.014 zu viel Masse auf ungesehene Bigramme geht. Add-0,01 (219,7) hilft, die Interpolation ist mit 156,4 am besten. λ-Kurve: 0,5 → 175,3, 0,7 → 158,4, 0,8 → 156,4, 0,9 → 164,0, 0,95 → 177,5. Im Notebook wurde λ auf dem Testteil gewählt; im Playbook wird λ sauber auf einem Held-out aus dem Training gewählt, 0,8 dient als Erwartungswert. |
+| E2 | Satzmarker `<s>`/`</s>` (Abschnitt 2) | Ein Marker-Paar pro Text; Satzsegmentierung mit `sent_tokenize` nur optional | Mit Markern 156,9, ohne 156,4 (Unigram 720,9 vs. 721,7): der Effekt ist vernachlässigbar, weil ein Text im Schnitt ca. 450 Tokens hat und die Grenzen kaum ins Gewicht fallen. Satzweise Marker brauchen einen zusätzlichen Schritt auf dem Originaltext und stolpern über Abkürzungen (`s.`, `v.`, `U.S.`); ein Nutzen ist nicht belegt. Die ursprüngliche Wahl „pro Satz“ ist damit zurückgestuft auf eine optionale Erweiterung. |
+| E3 | Preprocessing fürs LM (Abschnitt 2) | `lower=True, remove_punct=True, remove_stopwords=False, lemmatize=False` | Im Notebook so verwendet: Top-Unigramme sind Funktionswörter (`the` 0,082, `of` 0,042), sichere Bigramme sind feste Wendungen (`pursuant to` 1,00, `accordance with` 1,00). Ohne Stopwörter gäbe es diese Wendungen nicht, und die Perplexität wäre nicht mit Standardwerten vergleichbar. |
+| E4 | OOV/Vokabular (Abschnitt 4) | `MIN_COUNT = 2` (Wörter mit Häufigkeit 1 → `<UNK>`) | Ergibt V = 16.014 bei nur 2,37 % `<UNK>` im Test. Ein höherer Wert würde die Perplexität durch mehr `<UNK>` künstlich senken; bei 2,37 % ist dieser Effekt klein und für beide Modelle gleich. |
 
 ## 1. Setup und Daten laden (Wiederverwendung aus Part 2)
 
@@ -42,31 +52,28 @@ Prüfpunkt: gleiche Zeilenzahl wie in Part 2, Abschnitt 5.
 
 ## 2. Tokenisierung fürs Sprachmodell (bewusst *anders* als Part 2)
 
-Für ein Sprachmodell will man den Text möglichst vollständig modellieren. Die Part-2-Defaults (Stopwörter raus, Lemma) würden die Wortfolge zerstören und Bigramme sinnlos machen. Empfehlung:
+Für ein Sprachmodell will man den Text möglichst vollständig modellieren. Die Part-2-Defaults (Stopwörter raus, Lemma) würden die Wortfolge zerstören und Bigramme sinnlos machen. Festlegung (E3):
 
 ```python
 LM_OPTS = dict(lower=True, remove_punct=True, remove_numbers=False,
                remove_stopwords=False, lemmatize=False, stem=False)
 ```
 
-- Satzgrenzen (Entscheidung E2): **pro Satz**. Jeden Text mit `nltk.sent_tokenize` in Sätze trennen (auf dem Originaltext, *vor* dem Entfernen der Satzzeichen), jeden Satz preprocessen und mit `<s>` … `</s>` umschließen. Die Sätze bleiben pro Text gruppiert, damit der Split in Abschnitt 3 nach ganzen Texten erfolgt.
-- Stichprobe prüfen: Abkürzungen wie `s.`, `v.`, `U.S.` können falsche Satzgrenzen erzeugen; im Notebook ein paar Beispiele zeigen und kommentieren.
+- Satzmarker (E2): **ein Paar `<s>` … `</s>` pro Text**. Im Notebook bringt das nur 156,4 → 156,9 Unterschied, satzweise Marker lohnen den Zusatzaufwand nicht.
+- Optional: satzweise Marker mit `nltk.sent_tokenize` auf dem Originaltext (*vor* dem Entfernen der Satzzeichen); dabei Abkürzungen wie `s.`, `v.`, `U.S.` prüfen.
 - Laufzeit: spaCy auf allen Texten dauert. Zum Entwickeln mit einer Stichprobe arbeiten (`texts.sample(2000, random_state=42)`), am Ende alles. Tokenlisten ggf. als Pickle in `../data/` cachen.
 - Im Notebook kurz begründen, warum Stopwörter hier bleiben (Unterschied zu Part 2, Abschnitt 10).
 
 ```python
-from nltk.tokenize import sent_tokenize
-sent_df = texts.map(sent_tokenize).explode().rename("sent").to_frame()   # Index = Text-ID
-sent_df["tokens"] = preprocess_series(sent_df["sent"].reset_index(drop=True), **LM_OPTS, batch_size=256).values
-sent_df = sent_df[sent_df["tokens"].str.len() > 0]
-docs = {doc_id: [["<s>"] + t + ["</s>"] for t in g["tokens"]] for doc_id, g in sent_df.groupby(level=0)}
+tokens = preprocess_series(texts, **LM_OPTS, batch_size=64)
+docs = {doc_id: [["<s>"] + t + ["</s>"]] for doc_id, t in tokens.items() if t}   # eine Sequenz pro Text
 ```
 
-Prüfpunkt: Anzahl Texte und Sätze, Ø Sätze pro Text ausgeben; einen Text mit seinen Sätzen ansehen; keine leeren Sätze; Stopwörter vorhanden.
+Prüfpunkt: Anzahl Texte und Ø Tokens pro Text ausgeben; keine leeren Sequenzen; Stopwörter vorhanden. `docs` hat pro Text eine Liste von Sequenzen, so bleibt die optionale satzweise Variante ohne Codeänderung in Abschnitt 3 möglich.
 
 ## 3. 80/20-Split
 
-Nach ganzen Texten splitten (alle Sätze eines Textes landen auf derselben Seite), reproduzierbar:
+Nach ganzen Texten splitten, reproduzierbar:
 
 ```python
 rng = np.random.default_rng(42)
@@ -152,7 +159,7 @@ uni = UnigramLM(k=1).fit(train_u, vocab)
 bi  = BigramLM().fit(train_u, vocab)
 
 # λ wählen: 10 % des Trainings als Held-out abtrennen, Modelle auf dem Rest fitten,
-# λ ∈ {0.1, 0.2, …, 0.9} durchprobieren, das λ mit kleinster Held-out-Perplexität nehmen,
+# λ ∈ {0.5, 0.6, …, 0.95} durchprobieren (Notebook: Optimum bei ≈ 0.8), das λ mit kleinster Held-out-Perplexität nehmen,
 # dann Modelle auf dem ganzen Training neu fitten. Die 20 % Test dafür NICHT benutzen.
 interp = InterpolatedLM(uni, bi, lam=BEST_LAMBDA)
 print("V =", len(vocab), "Train-Tokens =", uni.N, "Bigramm-Typen =", len(bi.bi))
@@ -192,7 +199,7 @@ Prüfpunkte:
 ## 9. Vergleich und Diskussion
 
 - Tabelle: Unigram, interpoliertes Bigram (bestes λ) × Train-PP × Test-PP; dazu Kurve Held-out-PP über λ.
-- Erwartung: interpoliertes Bigram deutlich besser als Unigram. λ=0 entspricht genau dem Unigram-Modell (gute Kontrolle).
+- Erwartung (Notebook): Unigram ≈ 722, Bigram Add-1 ≈ 965, Add-0,01 ≈ 220, interpoliert ≈ 156. Das interpolierte Bigram ist klar besser als das Unigram. λ=0 entspricht genau dem Unigram-Modell (gute Kontrolle).
 - Optional als Vergleich: Bigram mit Laplace (Add-1), um zu zeigen, wie stark Add-1 das Bigram bestraft.
 - Diskussion: Einfluss von `MIN_COUNT`/OOV-Rate (mehr `<UNK>` senkt PP künstlich, Vergleich nur bei gleichem Vokabular fair), Einfluss des Preprocessings, Datenmenge.
 - Fazit in einer Markdown-Zelle: „Welches Modell ist besser?“ mit Zahlen beantworten.
