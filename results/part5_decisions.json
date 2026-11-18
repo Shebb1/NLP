@@ -1,0 +1,48 @@
+{
+  "vocab": "pro Klasse",
+  "hidden_layer_sizes": [
+    128,
+    64,
+    128
+  ],
+  "activation": "relu",
+  "alpha": 1.0,
+  "learning_rate_init": 0.001,
+  "max_iter": 200,
+  "solver": "adam (sklearn-Standard)",
+  "batch_size": "min(200, n) (sklearn-Standard)",
+  "seed_noise_std_val_macro_f1": 0.0145,
+  "n_seeds_final": 5,
+  "classes": [
+    "applied",
+    "cited",
+    "considered",
+    "discussed",
+    "distinguished",
+    "followed",
+    "referred to"
+  ],
+  "n_features": 1000,
+  "evidence_val_macro_f1": {
+    "V6": {
+      "relu": 0.2779,
+      "tanh": 0.2677,
+      "logistic": 0.2836
+    },
+    "V7": {
+      "lr=0.0001": 0.2662,
+      "lr=0.001": 0.2779,
+      "lr=0.01": 0.2623
+    },
+    "V8": {
+      "alpha=0.0001": 0.2779,
+      "alpha=0.01": 0.2818,
+      "alpha=0.1": 0.2959,
+      "alpha=1": 0.3005
+    },
+    "V9": {
+      "global": 0.2779,
+      "pro Klasse": 0.2948
+    }
+  }
+}
