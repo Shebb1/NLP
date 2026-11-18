@@ -8,6 +8,7 @@ dependencies:
   - pandas>=3.0.6
   - nltk
   - spacy
+  - scikit-learn
   - spacy-model-en_core_web_sm
   - pip
   - pip:
