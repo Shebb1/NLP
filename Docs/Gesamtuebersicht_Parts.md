@@ -2,13 +2,16 @@
 
 Datensatz: Kaggle *legal-text-classification-dataset* (australische Gerichtsurteile, die andere Fälle zitieren). Text: `case_text`, Label: `case_outcome` (10 Klassen, in Part 4 bis 7 auf 7 reduziert).
 
-**Quellen dieser Datei:** `Docs/Ue1`, `Ue4`, `Ue5`, `Ue6`, `Ue7` (jeweils „Erklärung“), `playbooks/Part2_…` und `Part3_…`, `results/part5_decisions.json`, `part6_decisions.json`, `part7_decisions.json` und `README.md`. Es wurde nichts neu ausgeführt, alle Zahlen stehen so in diesen Dateien.
+**Quellen dieser Datei:** `Docs/Ue1`, `Ue4`, `Ue5`, `Ue6`, `Ue7` (jeweils „Erklärung“), `playbooks/Part2_…` und `Part3_…`, `results/part5_decisions.json`, `part6_decisions.json`, `part7_decisions.json`, `README.md`, `tests/*.py` (nur die Testnamen) und die gespeicherten Markdown-Zellen und Ausgaben der Notebooks in `results/` (inkl. Vorabprüfungen). Es wurde nichts neu ausgeführt, alle Zahlen stehen so in diesen Dateien.
+
+**Folien:** Die Foliensätze (PDF) wurden nicht geöffnet. Foliennummern stammen aus den Notebook-Texten und Docs, die sie zitieren (Part 4 bis 7). Für Part 2 und Part 3 liegen keine Foliensätze vor und die Notebooks zitieren keine.
 
 **Lücken, die hier offen bleiben (nicht erfunden):**
-- Die Notebooks selbst (`results/*.ipynb`) und die Foliensätze wurden nicht gelesen. Folien erscheinen nur dort, wo die Docs sie nennen (z. B. „Folie 50“).
-- Zu Part 3 gibt es kein `Docs/…`-Dokument, nur das Playbook. Die Vorlesungsfolien zu Sprachmodellen sind dort nicht zitiert.
+- Zu Part 3 gibt es kein `Docs/…`-Dokument, nur das Playbook und das Notebook (zwei Zellen, ohne Foliennummern).
 - Eine Datei `PLAYBOOK.md` gibt es im Repo nicht, nur `playbooks/`. PR-Beschreibungen waren ohne `gh` nicht abrufbar.
 - Die Docs heißen `Ue1`, `Ue4` … (Übungsnummer). `Ue1` behandelt den Inhalt von Part 2.
+
+**Geklärt (vorher als Lücke geführt):** Die Duplikat-Zahlen 7 064 (Part 2) und 6 889 (Part 4) widersprechen sich nicht, siehe Abschnitt 10.
 
 ---
 
@@ -88,7 +91,16 @@ Quelle: `playbooks/Part3_Language_Models_Playbook.md` (abgeleitet aus `results/N
 Unigram- und Bigram-Modell mit Log-Wahrscheinlichkeiten und Behandlung unbekannter N-Gramme implementieren, auf 80 % trainieren, hoch und niedrig wahrscheinliche N-Gramme erkunden, Perplexität auf den restlichen 20 % berechnen, bestes Modell benennen. Optional: Vergleich mit `nltk.lm` (laut Playbook **offen**).
 
 ### Vorlesungskonzepte
-Im Playbook nicht mit Folien verknüpft. Genutzt werden: Log-Raum statt Produkt (Underflow), Glättung (Add-k, lineare Interpolation), Perplexität `PP = exp(−1/N · Σ log P)`, OOV über `<UNK>`. *Lücke: Folienbezug nicht dokumentiert.*
+Weder Playbook noch Notebook nennen Folien, und der Foliensatz zu Sprachmodellen liegt nicht vor. Genutzt werden: Log-Raum statt Produkt (Underflow), Glättung (Add-k, lineare Interpolation), Perplexität `PP = exp(−1/N · Σ log P)`, OOV über `<UNK>`. Wo im Notebook was eingesetzt wird: Zählen und Vokabular (Zelle 1, Teil „Vokabular“), Glättungsvarianten und Perplexität (Zelle 1, Modell-Dict `models`), λ-Wahl (Held-out-Schleife), Top-/Seltene-N-Gramme (letzter Ausgabeblock). *Lücke: Folienbezug nicht dokumentiert.*
+
+### Was das Notebook tatsächlich tut (Abweichungen vom Playbook)
+- Das Notebook besteht aus **einer** Code-Zelle plus Einleitung. Die Bausteine des Playbooks (Klassen `UnigramLM` usw., Summe-gleich-1-Prüfungen, Train-Perplexität) sind dort **nicht** umgesetzt. Das Notebook nutzt Lambdas und `Counter`.
+- Stichprobe: `filter_text(...).sample(3000, random_state=42)`, dann die **ersten 80 %** als Train (2 400) und die letzten 20 % als Test (600). Das Playbook beschreibt stattdessen eine Permutation mit `default_rng(42)`. Beides ist ein Zufallssplit über ganze Texte.
+- Tokenisierung: spaCy mit abgeschaltetem Parser, NER und Lemmatizer, `remove_stopwords=False`, `lemmatize=False`.
+- Vokabular: Wörter mit Häufigkeit über 1 plus `<UNK>` und `</s>`. 2,37 % `<UNK>` im Test.
+- Beide Varianten (mit und ohne `<s>`/`</s>`) wurden komplett gerechnet. λ-Wahl auf den letzten 10 % der Trainingstexte, mit Markern ebenfalls λ = 0,7 (Held-out-PPL 183,0).
+- Ergebnisse der Erkundung (Abschnitt 7 des Playbooks): Top-Unigramme `the` 0,082, `of` 0,042, `to` 0,032, `in` 0,025, `that` 0,020. Seltene Unigramme (Häufigkeit 2): `1255`, `ideals`, `ventures`, `wmc`, `extinguishes`. Sichere Bigramme (Kontext mindestens 200 Vorkommen): `pursuant to` 1,00, `accordance with` 1,00, `relation to` 0,99, `native title` 0,99, `relating to` 0,99. Nach `the` folgen `tribunal` 0,032, `applicant` 0,026, `court` 0,025, `appellant` 0,014, `act` 0,012.
+- Tabelle mit Markern: Unigram MLE 720,9; Add-1 722,4; Bigram MLE ∞; Add-1 966,6; Add-0,01 220,6; interpoliert 158,4.
 
 ### Durchgeführte Prüfungen und Ergebnisse
 Grundlage: 3 000 Texte, 80/20-Split über ganze Texte (2 400 / 600), 1,07 Mio. Trainingstokens, V = 16 014, 15,4 % der Test-Bigramme im Training ungesehen.
@@ -117,8 +129,9 @@ Fazit: Das interpolierte Bigram ist mit 157,9 klar besser als das Unigram (721,7
 ### Bewusst nicht gemacht / offen
 - Satzweise Marker (nur optional, Nutzen nicht belegt).
 - Vergleich mit `nltk.lm` (Abschnitt 10 des Playbooks, Status „offen“).
-- Auslagerung nach `nlp_utils/lm.py` mit Tests ist im Playbook nur als optionale Idee beschrieben. `nlp_utils/` enthält keine `lm.py`.
-- Nur 3 000 Texte statt des ganzen Datensatzes.
+- Auslagerung nach `nlp_utils/lm.py` mit Tests ist im Playbook nur als optionale Idee beschrieben. `nlp_utils/` enthält keine `lm.py` und `tests/` keine LM-Tests.
+- Nur 3 000 Texte statt des ganzen Datensatzes (im Notebook als Laufzeitkompromiss vermerkt).
+- Playbook-Prüfpunkte (Summe der Wahrscheinlichkeiten gleich 1, Train-PP kleiner als Test-PP) stehen nicht im Notebook. Ob sie anderswo gelaufen sind, ist aus den Quellen nicht ersichtlich.
 
 ---
 
@@ -132,7 +145,9 @@ Naive Bayes für die Klassifikation des Falltyps. Alle Entscheidungen auf der Va
 ### Vorlesungskonzepte an der Stelle
 - **Naive Bayes nach Folie 50**, von Hand umgesetzt (scikit-learn war noch nicht im Projekt): Prior `P(c) = N_c/N` → OOV verwerfen (Folie 46) → Laplace-Likelihood `(count(w,c)+1)/(Σ count + |V|)` → `argmax P(c)·Π p(w_i|c)` in Log-Form (Folie 53).
 - **Selbsttest** mit dem Beispiel Folie 44–48: `P(−)P(S|−) = 6,1e−5`, `P(+)P(S|+) = 3,2e−5`.
-- **Bewertung „Is this a good model?“** (Folie 66), Accuracy vs. Makro-F1 (Folie 61/62).
+- **Bewertung „Is this a good model?“** (Folie 66), Accuracy vs. Makro-F1 (Folie 61/62, „F measure: Better for unbalanced data!“).
+- **Bag-of-Words-Features** (`featurize` zählt Vorkommen, Folie 37/38), **Glättung** (Folie 47), **Log gegen kleine Zahlen** (Folie 53), **OOV verwerfen** (Folie 46/50, Schritt 2).
+- **Vorlesungsregel** „nur auf Train trainieren, auf Test evaluieren“ ist der Grund für P2 (Duplikate dürfen nicht in beiden Mengen liegen).
 
 ### Durchgeführte Prüfungen
 
@@ -174,6 +189,7 @@ Häufigste Wörter aus Part 4 wiederverwenden, Binärvektoren (Folie 54), `MLPCl
 ### Vorlesungskonzepte an der Stelle
 - **Binärvektoren** (Folie 54), **Softmax** und Mehrklassen-Ausgabe, **Kreuzentropie** (Beispiel Folie 30/31, `J(W) = 1,03` nachgerechnet), Vorwärtsdurchlauf von Hand gegen `predict_proba` geprüft, Parameterzahl 145 607 stimmt mit scikit-learn.
 - **Task 4 (Folie 39):** Lernrate zu klein/zu groß, Startgewichte 0 bzw. 0,1 (Symmetrie).
+- Weitere Folienbezüge aus den Notebooks: Ausgabeschicht Sigmoid bei binär, Softmax bei mehreren Klassen (Folie 21); Struktur Input – versteckte Schichten – Output (Folie 15, Aufgabe 6); Gewichts-Initialisierung (Folie 23/39, V4); Backpropagation und Mini-Batch-Gradientenabstieg (Folie 24–46, 40, V5); Aktivierungen Sigmoid/tanh/ReLU (Folie 8, 18–20, V6); Lernrate (Folie 33–39, V7); Überanpassung = hohe Varianz (Folie 59) und Gegenmaßnahmen Daten, Regularisierung, Dropout, Augmentation (Folie 60, V8).
 - Aktivierungsfunktionen, Lernrate, Regularisierung (alpha), Überanpassung.
 
 ### Durchgeführte Prüfungen
@@ -223,7 +239,8 @@ Quelle: `Docs/Ue6_Erklaerung_Representations.md`, `results/part6_decisions.json`
 gensim installieren, `word2vec-google-news-300` laden, Ähnlichkeiten testen, im Part-5-Netz die Binärvektoren durch den **Mittelwert der Wort-Embeddings** ersetzen (Eingabe 1000 → 300, 56 007 statt 145 607 Parameter), Vergleich mit Mehrheitsklasse, Naive Bayes und Part-5-Netz. Standard ist das Part-5-Netz unverändert; Abweichung nur über dem Rauschpegel (Std 0,0119) oder wenn der Standard nicht funktioniert.
 
 ### Vorlesungskonzepte an der Stelle
-- **One-hot vs. dichte Vektoren:** Die 10 häufigsten Datensatzwörter sind in One-hot orthogonal (Kosinus 0).
+- **One-hot vs. dichte Vektoren:** Die 10 häufigsten Datensatzwörter sind in One-hot orthogonal (Kosinus 0, Folie 15).
+- **Embedding-Größe** 3 Mio. × 300 (Folie 50), **Kosinus-Ähnlichkeit** (Folie 21), **Skip-Gram/CBOW** (Folie 53/62), vortrainierte statt eigene Embeddings (Vorlesungsrat, Folie 77/78), **Eingabe schrumpft von 1000 auf 300 Neuronen** unabhängig von der Vokabulargröße (Folie 61), **Klassen als Summe ihrer Dokumentvektoren** (Folie 27–28, 36–37), **statische Embeddings kennen keine OOV-Wörter** (Folie 68; V3). Alpha aus Vorlesung 5, Folie 60 (V6).
 - **Wortähnlichkeit** (`similarity`, `most_similar`), **Vektorrechnung / Analogien** (Folie 64/65), **OOV** (Folie 68), **Klassen-Mittelwerte und Kosinus** (Folie 28/37).
 - Regel: In den Aufgaben stehen nur Daten aus unserem Datensatz. Folienbeispiele zeigen nur, welche Art von Prüfung sinnvoll ist.
 
@@ -274,8 +291,8 @@ Quelle: `Docs/Ue7_Erklaerung_TopicModeling.md`, `results/part7_decisions.json`. 
 LDA mit gensim (K = 15, 20 Durchläufe, `alpha="auto"`), pyLDAvis-Karte, Topics interpretieren und mit den 7 Klassen vergleichen, verschiedene K (7, 15, 30, je 3 Seeds). Unüberwacht: Anpassung auf Train, Val als Held-out, Test unbenutzt. Rauschpegel (5 Seeds): c_v 0,0226, Val-Bound 0,0102. Eine Variante ersetzt den Standard nur, wenn sie ihn um mehr als diesen Pegel schlägt.
 
 ### Vorlesungskonzepte an der Stelle
-- **LDA** (Dirichlet-Prioren `alpha`, `eta`, Dokument-Topic- und Topic-Wort-Verteilungen), **Kohärenzmaße** (c_v, c_npmi, u_mass), **Held-out-Bound**, **NMF** als Alternative, **Visualisierung** (pyLDAvis, MDS-Verfahren). Die Zuordnung dieser Begriffe zu den Prüfungen V3–V10 ist meine Einordnung nach dem Inhalt der Docs.
-- *Lücke:* Foliennummern nennt das Doc für Part 7 nicht.
+- Folienbezüge aus den Notebooks (Vorlesung 7, Folien 1–99): Topic-Wort-Verteilung je Topic (Folie 21) und Themenverteilung je Dokument (Folie 22) in Aufgabe 1; Dirichlet-Priors `alpha`/`eta` (Folie 36–38) und „die Ziele stehen im Konflikt“ (Folie 45) in V6; Variational Inference / online Training (Folie 65) in V5; Alternativen wie NMF (Folie 68–72) in V9; Kohärenz misst, was wir lesen (Folie 92) in V7; pyLDAvis/LDAvis (Folie 93) in V10 und Aufgabe 2; „ob ein Topic gut ist, lässt sich nicht an einer Zahl ablesen“ (Folie 85) in Aufgabe 3a.
+- Weitere Begriffe: Kohärenzmaße c_v, c_npmi, u_mass, Held-out-Bound, Lift (p(w|Topic)/p(w), entspricht kleinem λ in pyLDAvis).
 
 ### Durchgeführte Prüfungen
 
@@ -297,6 +314,20 @@ LDA mit gensim (K = 15, 20 Durchläufe, `alpha="auto"`), pyLDAvis-Karte, Topics 
 - **Stabilität:** mittlerer Kosinus zugeordneter Topics zwischen Seeds 0,71–0,73, 8 von 15 Topics stabil.
 - **Klassen:** NMI 0,007 (Train) und 0,021 (Val), gemischte Klassen 0,0016 und 0,013. Logistische Regression auf Themenanteilen: Makro-F1 0,154 gegen Mehrheitsklasse 0,090.
 - **Verschiedene K:** c_v 0,437 / 0,481 / 0,492 für K=7/15/30, Held-out-Bound −7,368 / −7,481 / −7,615. Die Topics bei K=7 sind bei K=15 alle wiederzufinden, K=30 spaltet 10 der 15 weiter auf.
+
+### Ergänzende Zahlen aus den Notebooks
+- **Korpus (V1):** Train 13 306 Dokumente, 3,04 Mio. Tokens (Ø 228, Median 145, längstes 11 811). Unter den 30 häufigsten Tokens stehen Formalien (`v`, `s`, `j`, `no`, `pty`, `ltd`, `mr`, `clr`, `hca`, `fca`). Nach der Bereinigung: 5 307 Wörter, 2,18 Mio. Tokens (Ø 164), kein leeres Dokument. Wörterbuch ohne Bereinigung 6 522 Wörter.
+- **V2:** c_v-Mittel 0,456 über 5 Seeds, einzelne Seeds 0,428 bis 0,476. u_mass streut um 0,044.
+- **V4:** `no_below=5` gibt 12 366 Wörter, c_v nicht berechenbar (Ursache nicht untersucht). Übrige c_v: `nb50` 0,440, `na0.8` 0,440, Standard 0,447, `na0.3` 0,469.
+- **V5:** c_v je Durchläufen 1/3/5/10/20: 0,397 / 0,436 / 0,447 / 0,456 / 0,465; Zeit von 10 auf 20 Durchläufe 110 → 175 s. Regel schließt 5 und 10 aus (Bound 0,039 bzw. 0,014 zurück, Schwelle 0,0102).
+- **V6:** c_v symmetrisch 0,462, asymmetrisch 0,460, `auto` 0,465, `auto` mit `eta="auto"` 0,465. Topics je Dokument (Anteil über 0,1) in allen Varianten 2,6, Überlappung 0,03–0,036.
+- **V7 (Signal-Rausch):** c_v 7,7, c_npmi 5,7, u_mass 15,7, Bound 47,9. u_mass von −1,09 (K=2) auf −1,84 (K=30), Bound maximal bei K=3 bis 5.
+- **V8:** c_v K=2/3/5/7/10/15/20/30: 0,354 / 0,395 / 0,401 / 0,437 / 0,465 / 0,481 / 0,487 / 0,492. Zuwachs 15 → 30 nur +0,011.
+- **V9:** NMF 18 s, LDA 246 s (5 Durchläufe, parallele Last). Beide ohne Rauschwörter. `pyLDAvis.gensim_models` erwartet ein `LdaModel`.
+- **V10:** `mmds` 10 s, `tsne` 5 s, HTML 205 KB. Fehler bei `pcoa`: `complex128 is not JSON serializable`, Ursache nicht untersucht.
+- **Haupt-Notebook:** Held-out-Bound −7,481 ± 0,002, Topic-Überlappung (Jaccard) 0,024. Größte Topics: Migration 16 % des Korpus, Kosten/Verfahrensermessen 13 %, Vertragsauslegung 10 %; Native Title und Steuer je 3 %. Topics lesbar nach c_v: Insolvenz 0,662, Migration 0,604, Beweisprivileg 0,573, Native Title 0,571, Steuer 0,566, Rechtsmittel 0,555, Marken/Patent 0,503. Schwach: Vertragsauslegung 0,35, gemischtes Strafzahlung-/Konkurs-Topic 0,40, Prozesswörter 0,41. Lift-Wörter sind teils Eigennamen (`dunstan`, `schweppes`, `yawuru`).
+- **Klassenvergleich:** In jedem dominanten Topic ist `cited` die häufigste Klasse (41–51 % gegen 45 % im Korpus). Auffällig: `discussed` im Steuer-Topic 13 % gegen 5 % (326 Dokumente), `followed` im Beweisprivileg-Topic 13 % gegen 10 %, `referred to` in zwei Verfahrens-Topics 24–25 % gegen 18 %.
+- **K-Vergleich:** u_mass −1,43 / −1,59 / −1,84 (K=7/15/30), Topic-Überlappung 0,044 / 0,024 / 0,020, Topics je Dokument 2,4 / 2,8 / 3,1, NMI (Seed 0) 0,004 / 0,007 / 0,009. K=7 liefert Verfahren 22 %, Migration 20 %, Steuer/öffentliches Recht 17 %, Wettbewerb/Marken 16 %, Vertrag/Gesellschaft 12 %, Beweis 9 %, Native Title 5 %.
 
 ### Bewusst nicht gemacht
 - Neuronale Verfahren und BERTopic nicht ausprobiert. Kohärenz nur auf einer Stichprobe von 3 000 Dokumenten. Test-Menge nicht verwendet. Topic-Namen sind Deutung.
@@ -349,13 +380,15 @@ Hinweis: Part 7 steht auf der Validierungsmenge, die anderen Zeilen auf Test. Di
 - **Neue Abhängigkeiten:** scikit-learn (Part 5), gensim (Part 6, Embedding 1,6 GB, ca. 3,6 GB Arbeitsspeicher), pyldavis (Part 7), jeweils in `environment.yml` und `pyproject.toml`.
 - **Windows-Hinweis:** MATLAB im PATH stört die MKL-Bibliothek der conda-Umgebung (Absturz bei der ersten Matrixmultiplikation). Außerhalb von PyCharm die conda-Umgebung aktivieren und MATLAB aus dem PATH nehmen.
 - **Daten** liegen unter `data/legal-text-classification/` und sind nicht im Repo.
+- **Unit-Tests in `tests/`** (nur Namen gelesen, nicht ausgeführt): `test_loading.py` (`filter_text` als Series und mit Label, `describe_dataset`, lokales Laden); `test_preprocessing.py` (Standard lemmatisiert, klein und behält Negation; alles aus = reine Tokenisierung; Zahlen entfernen und Stemming; `lemmatize` und `stem` schließen sich aus; Series gleich Einzelaufruf mit Index; Paragraphenverweis `12(b)` bleibt zusammen); `test_classification.py` (Binärmatrix und OOV, Top-Wörter nach Häufigkeit, Naive-Bayes-Vorlesungsbeispiel, Makro/Mikro-Auswertung); `test_embeddings.py` (Dokumentvektor als Mittelwert, OOV übersprungen, leeres Dokument gleich Nullvektor; Pro-Klasse-Wortliste im Wechsel); `test_topics.py` (Fundstellen-Kürzel nur über Schwelle, Token-Varianten, Korpusaufbau mit Wörterbuch-Wiederverwendung, LDA trennt zwei Wortgruppen und Dokumentzeilen summieren zu 1). Zu Part 3 gibt es keinen Test.
 
 ---
 
 ## 10. Offene Punkte und Inkonsistenzen
 
-- **Unterschiedliche Duplikat-Zahlen:** Part 2 nennt 7 064 mehrfach vorkommende Texte und ca. 1 000 mit verschiedenen Labels (17 920 eindeutige Texte). Part 4 nennt 6 889 doppelte Texte und 1 014 Widersprüche (16 906 Texte). Die Quellen erklären den Unterschied nicht. Hier nicht aufgelöst.
-- **Part 3** hat kein Docs-Dokument und keinen Vorab-Teil. Der `nltk.lm`-Vergleich ist offen.
-- **Folienbezug** fehlt für Part 2, 3 und 7 in den Quellen.
+- **Duplikat-Zahlen (geklärt, kein Widerspruch):** Part 4 (Zelle P2) zählt nach dem Entfernen der NaN-Zeilen: 24 809 Texte, davon 6 889 Duplikate, also 24 809 − 6 889 = 17 920 eindeutige Texte. Part 2 nennt 7 064 (`describe_dataset`, vor dem NaN-Entfernen). Die Differenz 7 064 − 6 889 = 175 entspricht den 176 NaN-Zeilen, von denen 175 als Duplikat „des“ NaN-Werts zählen. Das ist meine Rechnung, das Part-2-Notebook sagt es nicht ausdrücklich. Die 17 920 eindeutigen Texte stimmen in beiden Parts überein. Part 4 entfernt zusätzlich die 1 014 Texte mit mehr als einem Label (Part 2 nannte „rund 1 000“): 17 920 − 1 014 = 16 906.
+- **Part 3** hat kein Docs-Dokument und keinen Vorab-Teil. Der `nltk.lm`-Vergleich ist offen, im Notebook fehlt er.
+- **Folienbezug** fehlt für Part 2 und 3 (keine Foliensätze im Repo oder in den Uploads).
+- **PDF-Folien** der Parts 4 bis 7 liegen als Uploads vor, wurden aber nicht selbst gelesen. Die genannten Foliennummern stammen aus den Notebook-Texten und wurden nicht gegen die PDFs geprüft.
 - **Part-7-Vergleich zu den Klassifikatoren** nutzt Val statt Test (siehe Tabelle in Abschnitt 8).
 - **Randwerte:** Part 5 alpha = 1,0 liegt am Rand des geprüften Bereichs; Part 6 V8 (Vorsprung 0,0147 bei Rauschen 0,0119) und Part 5 V9 sind knappe Entscheidungen.
