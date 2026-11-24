@@ -14,3 +14,4 @@ dependencies:
   - pip:
       - "kagglehub[pandas-datasets]"
       - gensim
+      - pyldavis
