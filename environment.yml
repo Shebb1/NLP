@@ -13,3 +13,4 @@ dependencies:
   - pip
   - pip:
       - "kagglehub[pandas-datasets]"
+      - gensim

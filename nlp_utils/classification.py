@@ -55,6 +55,20 @@ def top_words(token_lists, n: int = N_FEATURES) -> list[str]:
     return [w for w, _ in Counter(w for t in token_lists for w in t).most_common(n)]
 
 
+def per_class_top_words(token_lists, labels, classes, n: int = N_FEATURES, depth: int = 5000) -> list[str]:
+    """Pro-Klasse-Wortliste aus Part 5 (V9): reihum je Klasse das nächsthäufigste neue Wort, bis ``n`` Wörter."""
+    labels = np.asarray(labels)
+    lists = list(token_lists)
+    rank = {c: top_words([t for t, l in zip(lists, labels) if l == c], depth) for c in classes}
+    out, seen, r = [], set(), 0
+    while len(out) < n and any(r < len(rank[c]) for c in classes):
+        for c in classes:
+            if r < len(rank[c]) and rank[c][r] not in seen and len(out) < n:
+                out.append(rank[c][r]); seen.add(rank[c][r])
+        r += 1
+    return out
+
+
 def count_matrix(token_lists, vocab) -> np.ndarray:
     """Dokument-Term-Zählmatrix (Bag-of-Words); OOV-Wörter werden verworfen (P6)."""
     idx = {w: i for i, w in enumerate(vocab)}

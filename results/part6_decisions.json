@@ -1,0 +1,42 @@
+{
+  "embedding": "word2vec-google-news-300",
+  "dim": 300,
+  "doc_vector": "Mittelwert der Wort-Embeddings, OOV übersprungen",
+  "token_source": "Originalformen (lemmatize=False, lower=False)",
+  "token_source_key": "B",
+  "hidden_layer_sizes": [
+    128,
+    64,
+    128
+  ],
+  "activation": "relu",
+  "alpha": 0.0001,
+  "learning_rate_init": 0.001,
+  "max_iter": 200,
+  "seed_noise_std_val_macro_f1": 0.0119,
+  "n_seeds_final": 5,
+  "classes": [
+    "applied",
+    "cited",
+    "considered",
+    "discussed",
+    "distinguished",
+    "followed",
+    "referred to"
+  ],
+  "part5_alpha_collapses": true,
+  "evidence_val_macro_f1": {
+    "V5": 0.0905,
+    "V6": {
+      "alpha=0.0001": 0.2595,
+      "alpha=0.01": 0.2588,
+      "alpha=0.1": 0.2512,
+      "alpha=1": 0.0905
+    },
+    "V7": 0.2592,
+    "V8": {
+      "A": 0.2595,
+      "B": 0.2742
+    }
+  }
+}
