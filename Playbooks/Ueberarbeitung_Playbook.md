@@ -27,7 +27,7 @@ Start erst, wenn der User im Thread **"go"** schreibt.
 Gemeinsamer Code: `nlp_utils/` (loading, preprocessing, classification, embeddings, topics) mit Tests in `tests/`.
 Gesamtdokumente: `Docs/Gesamtuebersicht_Parts.md`, `results/Abschlusspraesentation_1F.pptx` (17 Folien, 20 min, 3 Vortragende, gebaut von `Playbooks/praesentation/build_pptx.py`), `Docs/Pruefungsfragen_Praesentation.md`.
 
-**Offener Punkt Folien:** Die Foliensätze der Professorin liegen weder im Repo noch in der Projektbibliothek. Schritt P1.0 sucht sie auf dem PC (z. B. Downloads, Uni-Ordner, `*.pdf` mit „Part“/„Lab“ im Namen). Findet er keine, gelten als Quelle die Aufgabentexte, die bereits in `Playbooks/Part2_…`, `Playbooks/Part3_…`, den Docs und Notebook-Kopfzellen zitiert sind; jede Folienaussage ohne Quelle wird im Prüfbericht als „Quelle unbestätigt“ markiert.
+**Quelle Folien (vom User genannt):** `C:\Users\Shebb\OneDrive\Shazaib\Hochschule München\07 - WS2627\NLP - Natural Language Processing`. Je Part: Vorlesung, `_Lab.pdf` (Aufgaben) und `_Summary.pdf`. Zuordnung: 01 Intro/Preproc → Part 2, 02 Language modeling → Part 3, 03 NB → Part 4, 04 NN → Part 5, 05 Representations → Part 6, 06 Topic Modeling → Part 7. Nur lesen, nie ins Repo kopieren.
 
 ## 2. Abhängigkeitskette der Parts
 
