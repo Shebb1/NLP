@@ -10,4 +10,5 @@ dependencies = [
     "spacy",
     "scikit-learn",
     "kagglehub[pandas-datasets]",
+    "gensim",
 ]
