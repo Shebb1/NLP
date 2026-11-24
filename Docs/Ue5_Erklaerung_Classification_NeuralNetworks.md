@@ -1,6 +1,6 @@
 # Part 5 erklärt: Classification II – Neuronale Netze
 
-Notebooks: `results/Part5_Vorabpruefung.ipynb` (Prüfungen V1–V9) und `results/Part5_Classification_NeuralNetworks.ipynb` (Aufgaben) · Entscheidungen maschinenlesbar in `results/part5_decisions.json` · Wiederverwendet: `nlp_utils.classification` (Splits, Top-Wörter, Binärvektoren, Naive Bayes, Evaluation)
+Notebooks: `results/Part5_Vorabpruefung.ipynb` (Prüfungen V1–V9) und `results/Part5_Classification_NeuralNetworks.ipynb` (Aufgaben) · Entscheidungen maschinenlesbar in `results/files/part5_decisions.json` · Wiederverwendet: `nlp_utils.classification` (Splits, Top-Wörter, Binärvektoren, Naive Bayes, Evaluation)
 Grundlage, sonst nichts: Vorlesung *5. Classification II: Neural Networks*, Zusammenfassung *Neuronale Netze*, Lab-Folie *Tasks for today*.
 
 > Alle Entscheidungen fallen auf der **Validierungsmenge**, jede Variante als Mittel über mehrere Seeds. Eine Abweichung vom Lab-Standard wird nur übernommen, wenn sie den Seed-Rauschpegel (Std 0,0145 Makro-F1, V4) übersteigt. Die Testmenge wird nur für die Endergebnisse benutzt. Maß ist Makro-F1 (unbalancierte Klassen, wie in Part 4).
@@ -58,5 +58,5 @@ Grenze: V6–V9 wurden einzeln entschieden. Alpha 1,0 und die Pro-Klasse-Liste z
 
 ## Technische Hinweise
 - `scikit-learn` ist neu in `environment.yml` und `pyproject.toml`.
-- Die Notebooks erwarten die Daten unter `data/legal-text-classification/` (nicht im Repo). Das Haupt-Notebook liest `results/part5_decisions.json`, das das Vorab-Notebook schreibt.
+- Die Notebooks erwarten die Daten unter `data/legal-text-classification/` (nicht im Repo). Das Haupt-Notebook liest `results/files/part5_decisions.json`, das das Vorab-Notebook schreibt.
 - Auf diesem Rechner stört MATLAB im PATH die MKL-Bibliothek der conda-Umgebung (Absturz bei der ersten Matrixmultiplikation). Wer die Notebooks außerhalb von PyCharm startet, nimmt MATLAB aus dem PATH.

@@ -1,6 +1,6 @@
 # Part 7 erklärt: Topic Modeling mit LDA
 
-Notebooks: `results/Part7_Vorabpruefung.ipynb` (Prüfungen V1–V10) und `results/Part7_TopicModeling.ipynb` (Aufgaben) · Entscheidungen maschinenlesbar in `results/part7_decisions.json` · Interaktive Karten: `results/Part7_pyLDAvis_K7.html`, `_K15.html`, `_K30.html` · Neu: `nlp_utils/topics.py` (Korpus bauen, LDA trainieren, Topics und Dokument-Topic-Verteilungen auswerten), `tests/test_topics.py`, Abhängigkeit `pyldavis` in `environment.yml` und `pyproject.toml`
+Notebooks: `results/Part7_Vorabpruefung.ipynb` (Prüfungen V1–V10) und `results/Part7_TopicModeling.ipynb` (Aufgaben) · Entscheidungen maschinenlesbar in `results/files/part7_decisions.json` · Interaktive Karten: `results/files/Part7_pyLDAvis_K7.html`, `_K15.html`, `_K30.html` · Neu: `nlp_utils/topics.py` (Korpus bauen, LDA trainieren, Topics und Dokument-Topic-Verteilungen auswerten), `tests/test_topics.py`, Abhängigkeit `pyldavis` in `environment.yml` und `pyproject.toml`
 Grundlage, sonst nichts: Vorlesung *7. Topic modeling*, Zusammenfassung *Topic Modeling und Latent Dirichlet Allocation (LDA)*, Lab-Folie *Tasks for today*. Als Daten dient nur unser Datensatz (`case_text`).
 
 > Topic Modeling ist unüberwacht: Das Modell sieht keine Labels. Es wird auf Train angepasst, Val ist die Held-out-Menge, Test wird nicht benutzt. Entschieden wird mit dem Seed-Rauschpegel (Std über 5 Seeds: c_v 0,0226, Val-Bound 0,0102). Eine Variante ersetzt den Standard nur, wenn sie ihn um mehr als diesen Pegel schlägt.
@@ -40,5 +40,5 @@ Grundlage, sonst nichts: Vorlesung *7. Topic modeling*, Zusammenfassung *Topic M
 - **Grenzen:** Bag of Words, Kohärenz auf Stichprobe von 3000 Dokumenten, grobe Seed-Streuung, Topic-Namen sind Deutung. Neuronale Verfahren und BERTopic wurden nicht ausprobiert.
 
 ## Bedienung
-- Reihenfolge: erst `Part7_Vorabpruefung.ipynb` (ca. 1 Stunde, schreibt `part7_decisions.json`), dann `Part7_TopicModeling.ipynb` (ca. 15 Minuten).
+- Reihenfolge: erst `Part7_Vorabpruefung.ipynb` (ca. 1 Stunde, schreibt `results/files/part7_decisions.json`), dann `Part7_TopicModeling.ipynb` (ca. 15 Minuten).
 - Die `.html`-Karten lassen sich ohne Python im Browser öffnen (lädt d3 aus dem Netz).

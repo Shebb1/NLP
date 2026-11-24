@@ -68,7 +68,8 @@ nltk.download("stopwords")
 
 | Pfad | Inhalt |
 |---|---|
-| `results/` | Notebooks mit Ergebnissen (z. B. `Part2_Data_loading_Preprocessing.ipynb`) |
+| `results/` | Ergebnis-Notebooks (z. B. `Part2_Data_loading_Preprocessing.ipynb`) |
+| `results/files/` | Von den Notebooks erzeugte Dateien (JSON-Entscheidungen, HTML-Karten) |
 | `environment.yml` | Conda-Umgebung |
 | `pyproject.toml` | Python-Abhängigkeiten (pip) |
 | `data/`, `models/` | lokal, nicht in Git |

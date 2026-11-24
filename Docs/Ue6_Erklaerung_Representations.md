@@ -1,6 +1,6 @@
 # Part 6 erklärt: Representations – word2vec-Embeddings
 
-Notebooks: `results/Part6_Vorabpruefung.ipynb` (Prüfungen V1–V8) und `results/Part6_Representations.ipynb` (Aufgaben) · Entscheidungen maschinenlesbar in `results/part6_decisions.json` · Neu: `nlp_utils.embeddings.doc_vectors` (Mittelwert der Wort-Embeddings), `nlp_utils.classification.per_class_top_words` (Pro-Klasse-Liste aus Part 5, vorher nur im Notebook)
+Notebooks: `results/Part6_Vorabpruefung.ipynb` (Prüfungen V1–V8) und `results/Part6_Representations.ipynb` (Aufgaben) · Entscheidungen maschinenlesbar in `results/files/part6_decisions.json` · Neu: `nlp_utils.embeddings.doc_vectors` (Mittelwert der Wort-Embeddings), `nlp_utils.classification.per_class_top_words` (Pro-Klasse-Liste aus Part 5, vorher nur im Notebook)
 Grundlage, sonst nichts: Vorlesung *6. Representations*, Zusammenfassung *Repräsentationen und Embeddings für Textdaten*, Lab-Folie *Tasks for today*.
 
 > Alle Entscheidungen fallen auf der **Validierungsmenge**, jede Variante als Mittel über mehrere Seeds. Standard ist das Netz aus Part 5 unverändert („Re-using your model from last week“). Eine Abweichung wird nur übernommen, wenn sie den Seed-Rauschpegel übersteigt (Std 0,0119 Makro-F1, V7) oder wenn der Standard nicht funktioniert (V5). Die Testmenge wird nur für die Endergebnisse benutzt. Maß ist Makro-F1.
@@ -54,6 +54,6 @@ Regel: In den Aufgaben stehen **nur Daten aus unserem Datensatz**. Die Beispiele
 ## Technische Hinweise
 - `gensim` ist neu in `environment.yml` und `pyproject.toml`. Das Embedding wird beim ersten Lauf heruntergeladen (1,6 GB, ca. 3,6 GB im Arbeitsspeicher).
 - Die Originalform-Tokens werden beim ersten Lauf erzeugt (ca. 5 min) und in `data/legal-text-classification/tokens_part6_orig.pkl` gecacht (nicht im Repo).
-- Das Haupt-Notebook liest `results/part6_decisions.json`, das das Vorab-Notebook schreibt.
+- Das Haupt-Notebook liest `results/files/part6_decisions.json`, das das Vorab-Notebook schreibt.
 - Laufzeit: Vorab-Notebook ca. 2,5 h, Haupt-Notebook ca. 45 min.
 - Wer die Notebooks außerhalb von PyCharm startet, aktiviert die conda-Umgebung (sonst stürzt MKL bei der ersten Matrixmultiplikation ab) und nimmt MATLAB aus dem PATH.
