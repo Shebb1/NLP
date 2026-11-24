@@ -10,7 +10,7 @@ Start erst, wenn der User im Thread **"go"** schreibt.
 3. Inhaltliche Grundlage: nur Aufgaben, Informationen und Konzepte der Professorin (Foliensätze/Lab-Aufgaben der Parts). Was nicht aus den Folien kommt, wird entfernt oder als „eigene Ergänzung, begründet durch Ergebnis X“ markiert.
 4. Notebooks laufen mit dem conda-PATH-Fix gegen den MKL-Absturz und der Daten-Junction. Kein `gh`.
 5. Ein Commit pro abgeschlossenem Schritt, Push nach jedem Part (`git push -u origin Überarbeitung`).
-6. Rollen: **Opus 5.5** plant, **Sonnet 5.5** führt aus (Subagenten), **Fable 5.2** (`claude-fable-5-2`) prüft gegen. Kein Schritt gilt als fertig ohne Fable-Freigabe.
+6. Rollen-Reihenfolge je Schritt (Vorgabe User): erst **Sonnet 5.5** führt aus, dann **Opus 5.5** überarbeitet, zum Schluss **Fable 5.2** (`claude-fable-5-2`) prüft und ergänzt. Fable plant das Phase-2-Playbook; dort gilt dieselbe Reihenfolge. Kein Schritt gilt als fertig ohne Fable-Freigabe.
 7. Entscheidungen hat der User delegiert: eigene Tests fahren, nach Ergebnissen entscheiden, Begründung in `results/files/partX_decisions.json` und im Doc festhalten.
 
 ## 1. Ausgangslage (Inventar)
