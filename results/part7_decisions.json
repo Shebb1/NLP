@@ -1,0 +1,125 @@
+{
+  "token_source": "wie B, ohne Fundstellen-Kürzel aus dem Datensatz",
+  "token_source_key": "C",
+  "citation_abbr_min_count": 100,
+  "citation_abbr": [
+    "aar",
+    "aata",
+    "ac",
+    "aclc",
+    "acsr",
+    "ald",
+    "aljr",
+    "alr",
+    "atpr",
+    "atr",
+    "ch",
+    "clr",
+    "fca",
+    "fcafc",
+    "fcr",
+    "flr",
+    "fmca",
+    "hca",
+    "ipr",
+    "ir",
+    "kb",
+    "nswca",
+    "nswlr",
+    "nswsc",
+    "qb",
+    "rpc",
+    "sasr",
+    "ukhl",
+    "vr",
+    "vsc",
+    "vsca",
+    "wlr"
+  ],
+  "no_below": 20,
+  "no_above": 0.5,
+  "passes": 20,
+  "iterations": 50,
+  "chunksize": 2000,
+  "alpha": "auto",
+  "eta": null,
+  "model": "LDA",
+  "k_main": 15,
+  "k_compare": [
+    7,
+    30
+  ],
+  "coherence_main": "c_v",
+  "coherence_sample": 3000,
+  "seed_noise_c_v": 0.0226,
+  "seed_noise_bound": 0.0102,
+  "mds": "mmds",
+  "n_seeds_final": 3,
+  "classes": [
+    "applied",
+    "cited",
+    "considered",
+    "discussed",
+    "distinguished",
+    "followed",
+    "referred to"
+  ],
+  "evidence": {
+    "V3_c_v": {
+      "A K=10": 0.4453,
+      "B K=10": 0.4502,
+      "C K=10": 0.4472
+    },
+    "V3_noise": {
+      "A K=10": 0.1367,
+      "B K=10": 0.0667,
+      "C K=10": 0.0
+    },
+    "V4_c_v": {
+      "nb5/na0.5": NaN,
+      "nb20/na0.5": 0.4472,
+      "nb50/na0.5": 0.4404,
+      "nb20/na0.3": 0.4685,
+      "nb20/na0.8": 0.4397
+    },
+    "V5_bound": {
+      "passes=1": -7.5655,
+      "passes=3": -7.4551,
+      "passes=5": -7.4244,
+      "passes=10": -7.3987,
+      "passes=20": -7.3849
+    },
+    "V6_c_v": {
+      "alpha=symmetric": 0.4616,
+      "alpha=asymmetric": 0.4598,
+      "alpha=auto": 0.4647,
+      "alpha=auto, eta=auto": 0.4647
+    },
+    "V8_c_v": {
+      "K=2": 0.354,
+      "K=3": 0.3952,
+      "K=5": 0.4014,
+      "K=7": 0.4369,
+      "K=10": 0.4647,
+      "K=15": 0.4805,
+      "K=20": 0.4867,
+      "K=30": 0.4924
+    },
+    "V7_snr": {
+      "c_v": 7.7,
+      "c_npmi": 5.7,
+      "u_mass": 15.7,
+      "bound_va": 47.9
+    },
+    "V9": {
+      "c_v": {
+        "LDA": 0.4805,
+        "NMF": 0.4719
+      },
+      "noise": {
+        "LDA": 0.0,
+        "NMF": 0.0
+      }
+    }
+  }
+}
