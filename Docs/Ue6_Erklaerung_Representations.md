@@ -39,10 +39,12 @@ Grenzen: Die Seeds waren 3 je Variante, die Unterschiede in V6 und V8 sind klein
 - Überanpassung wie in Part 5: Train-Accuracy 0,97.
 
 ## Wortähnlichkeiten (Aufgabe 2)
-- *movie/film* 0,87 statt 0 bei One-hot, *movie/very* 0,07. *cat/dog* 0,76.
-- *king − man + woman* → *queen*. *man : computer_programmer :: woman* → *homemaker* (Bias, Folie 67).
-- *wampimuk* → `KeyError` (statische Embeddings, Folie 68).
-- `most_similar` zeigt Plural, Großschreibung und Tippfehler als Nachbarn (`movies`, `Court`, `moive`).
+Regel: In den Aufgaben stehen **nur Daten aus unserem Datensatz**. Die Beispiele aus den Folien (Wortpaare, Analogien, Fantasiewörter) zeigen nur, *welche Art* von Prüfung sinnvoll ist. Die Wörter werden automatisch aus der Trainingsmenge abgeleitet.
+- Die 10 häufigsten Datensatz-Wörter sind in One-hot alle orthogonal (Kosinus 0). In word2vec: *Court/Tribunal* 0,66, *applicant/application* 0,56, *case/evidence* 0,42.
+- Vektorrechnung (Folie 64/65) mit Singular/Plural-Paaren aus dem Datensatz: 5 von 6 Treffern auf Platz 1 (z. B. *cases − case + Tribunal → Tribunals*).
+- OOV (Folie 68): Fundstellen-Kürzel (`NSWLR`, `ATPR`), Fallnamen (`GPEL`) und britische Schreibweisen (`favour`, `offence`) haben keinen Vektor.
+- `most_similar` zeigt Plural, Großschreibung, Tippfehler (`decison`) und Begriffe aus fremden Rechtsgebieten (`habeas_corpus_proceeding`) als Nachbarn.
+- Auch in V2 (Vorab) wurde die handverlesene Wortliste durch die 12 häufigsten Datensatz-Tokens ersetzt.
 
 ## Manuelle Analyse
 - Die Wörter, die dem Dokumentvektor am nächsten liegen, sind beliebige seltene Google-News-Einträge. Der Mittelwert über rund 100 Wörter verwischt die Bedeutung.
