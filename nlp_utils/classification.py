@@ -1,7 +1,7 @@
 """Gemeinsamer Projektstand für die Klassifikations-Notebooks (Part 4 Naive Bayes, Part 5 Neuronale Netze).
 
-Die Funktionen setzen die Entscheidungen P1-P9 aus ``results/Part4_Classification_NaiveBayes.ipynb`` um,
-damit Part 5 exakt dieselben Splits und Klassen nutzt und die Ergebnisse vergleichbar bleiben.
+Die Funktionen bilden Split, Klassenfilter, Features und Naive Bayes aus
+``results/Part4_Classification_NaiveBayes.ipynb`` nach (dort per Gegenprobe geprüft), damit Part 5 exakt dieselben Splits und Klassen nutzt und die Ergebnisse vergleichbar bleiben.
 """
 from __future__ import annotations
 
