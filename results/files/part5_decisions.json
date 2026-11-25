@@ -1,48 +1,175 @@
 {
-  "vocab": "pro Klasse",
-  "hidden_layer_sizes": [
-    128,
-    64,
-    128
-  ],
-  "activation": "relu",
-  "alpha": 1.0,
-  "learning_rate_init": 0.001,
-  "max_iter": 200,
-  "solver": "adam (sklearn-Standard)",
-  "batch_size": "min(200, n) (sklearn-Standard)",
-  "seed_noise_std_val_macro_f1": 0.0145,
-  "n_seeds_final": 5,
-  "classes": [
-    "applied",
-    "cited",
-    "considered",
-    "discussed",
-    "distinguished",
-    "followed",
-    "referred to"
-  ],
-  "n_features": 1000,
-  "evidence_val_macro_f1": {
-    "V6": {
-      "relu": 0.2779,
-      "tanh": 0.2677,
-      "logistic": 0.2836
-    },
-    "V7": {
-      "lr=0.0001": 0.2662,
-      "lr=0.001": 0.2779,
-      "lr=0.01": 0.2623
-    },
-    "V8": {
-      "alpha=0.0001": 0.2779,
-      "alpha=0.01": 0.2818,
-      "alpha=0.1": 0.2959,
-      "alpha=1": 0.3005
-    },
-    "V9": {
-      "global": 0.2779,
-      "pro Klasse": 0.2948
-    }
+ "vocab": "pro Klasse",
+ "hidden_layer_sizes": [
+  128,
+  64,
+  128
+ ],
+ "activation": "relu",
+ "alpha": 1.0,
+ "learning_rate_init": 0.001,
+ "max_iter": 200,
+ "solver": "adam (sklearn-Standard)",
+ "batch_size": "min(200, n) (sklearn-Standard)",
+ "seed_noise_std_val_macro_f1": 0.0145,
+ "n_seeds_final": 5,
+ "classes": [
+  "applied",
+  "cited",
+  "considered",
+  "discussed",
+  "distinguished",
+  "followed",
+  "referred to"
+ ],
+ "n_features": 1000,
+ "evidence_val_macro_f1": {
+  "V6": {
+   "relu": 0.2779,
+   "tanh": 0.2677,
+   "logistic": 0.2836
+  },
+  "V7": {
+   "lr=0.0001": 0.2662,
+   "lr=0.001": 0.2779,
+   "lr=0.01": 0.2623
+  },
+  "V8": {
+   "alpha=0.0001": 0.2779,
+   "alpha=0.01": 0.2818,
+   "alpha=0.1": 0.2959,
+   "alpha=1": 0.3005
+  },
+  "V9": {
+   "global": 0.2779,
+   "pro Klasse": 0.2948
   }
+ },
+ "results": {
+  "ones_share": 0.07896287739276886,
+  "ones_share_global_list": 0.08103284239768982,
+  "vocab_overlap_global": 916,
+  "n_params": 145607,
+  "train_acc": {
+   "seed42": 0.9981963024199609,
+   "mean_5seeds": 0.9978505937171201
+  },
+  "val_mean_5seeds": {
+   "accuracy": 0.41977094635322476,
+   "macro_f1": 0.2981750034405839,
+   "macro_f1_std": 0.020620065149604242
+  },
+  "test_seed42": {
+   "accuracy": 0.4156156156156156,
+   "macro_p": 0.30440673439522953,
+   "macro_r": 0.27283171557886726,
+   "macro_f1": 0.2797469799296172,
+   "micro_f1": 0.4156156156156156
+  },
+  "test_mean_5seeds": {
+   "accuracy": 0.40576576576576573,
+   "macro_p": 0.2928337908364347,
+   "macro_r": 0.27048907328545335,
+   "macro_f1": 0.2772565312032068
+  },
+  "test_std_5seeds": {
+   "accuracy": 0.010956640721673402,
+   "macro_p": 0.015157810140618228,
+   "macro_r": 0.013697112541574625,
+   "macro_f1": 0.013930215518437645
+  },
+  "test_per_class_seed42": {
+   "applied": {
+    "precision": 0.21982758620689655,
+    "recall": 0.26288659793814434,
+    "f1": 0.23943661971830987,
+    "support": 194.0
+   },
+   "cited": {
+    "precision": 0.5717791411042945,
+    "recall": 0.625503355704698,
+    "f1": 0.5974358974358974,
+    "support": 745.0
+   },
+   "considered": {
+    "precision": 0.2391304347826087,
+    "recall": 0.2462686567164179,
+    "f1": 0.2426470588235294,
+    "support": 134.0
+   },
+   "discussed": {
+    "precision": 0.22413793103448276,
+    "recall": 0.15294117647058825,
+    "f1": 0.18181818181818185,
+    "support": 85.0
+   },
+   "distinguished": {
+    "precision": 0.29411764705882354,
+    "recall": 0.09803921568627451,
+    "f1": 0.14705882352941177,
+    "support": 51.0
+   },
+   "followed": {
+    "precision": 0.22727272727272727,
+    "recall": 0.23333333333333334,
+    "f1": 0.23026315789473686,
+    "support": 150.0
+   },
+   "referred to": {
+    "precision": 0.3545816733067729,
+    "recall": 0.2908496732026144,
+    "f1": 0.3195691202872532,
+    "support": 306.0
+   }
+  },
+  "sizes_val": {
+   "32": {
+    "val_macro_f1": 0.28735077234349693,
+    "val_acc": 0.4605183845690175,
+    "train_acc": 0.7978731399368706,
+    "epochen": 178.5,
+    "sek": 98.79086136817932,
+    "parameter": 32263.0
+   },
+   "128/64": {
+    "val_macro_f1": 0.31246542751607403,
+    "val_acc": 0.43881856540084385,
+    "train_acc": 0.9943634450623778,
+    "epochen": 84.0,
+    "sek": 290.3169755935669,
+    "parameter": 136839.0
+   },
+   "128/64/128": {
+    "val_macro_f1": 0.28377313199867915,
+    "val_acc": 0.4168173598553345,
+    "train_acc": 0.9981587253870434,
+    "epochen": null,
+    "sek": null,
+    "parameter": 145607.0
+   },
+   "256/128/256": {
+    "val_macro_f1": 0.29784456304821505,
+    "val_acc": 0.4496684749849307,
+    "train_acc": 0.997181722531189,
+    "epochen": 67.5,
+    "sek": 341.9838945865631,
+    "parameter": 323975.0
+   }
+  },
+  "chosen_size": "128/64",
+  "test_128_64": {
+   "accuracy_mean": 0.4333933933933934,
+   "accuracy_std": 0.010019415001149196,
+   "macro_f1_mean": 0.2952514093929189,
+   "macro_f1_std": 0.010425779361500829
+  },
+  "nb_per_class_vocab_test": {
+   "accuracy": 0.31771771771771773,
+   "macro_p": 0.2288268732023949,
+   "macro_r": 0.24271391994862584,
+   "macro_f1": 0.2283090950974593,
+   "micro_f1": 0.31771771771771773
+  },
+  "begruendung": "Lab-Netz 128/64/128, ReLU, alpha 1.0, Pro-Klasse-Liste (V9, offen eingeordnet). Test-Mittel über 5 Seeds: Accuracy 0.406, Makro-F1 0.277; Naive Bayes (Part 4): 0.312 / 0.223. Größenstudie auf Val: 128/64 knapp über dem Rauschen besser als das Lab-Netz; das Lab-Netz bleibt Referenz und Übergabe an Part 6. Entschieden nur auf Val."
+ }
 }
