@@ -1,6 +1,8 @@
 """Wiederverwendbare Lade- und Filterfunktionen für das Legal-Text-Classification-Dataset (Part 2, Abschnitte 5-6)."""
 from __future__ import annotations
 
+import json
+import math
 import pathlib
 
 import pandas as pd
@@ -67,3 +69,22 @@ def filter_text(
     if label_col is None:
         return s
     return pd.concat([s, df.loc[s.index, label_col]], axis=1)
+
+
+def _nan_to_none(x):
+    if isinstance(x, float) and math.isnan(x):
+        return None
+    if isinstance(x, dict):
+        return {k: _nan_to_none(v) for k, v in x.items()}
+    if isinstance(x, (list, tuple)):
+        return [_nan_to_none(v) for v in x]
+    return x
+
+
+def update_decisions(path: str | pathlib.Path, **entries) -> dict:
+    """Ergänzt/ersetzt Schlüssel in einer ``partX_decisions.json`` (vorhandene Schlüssel bleiben); ``NaN`` wird ``null``."""
+    path = pathlib.Path(path)
+    data = json.loads(path.read_text(encoding="utf-8")) if path.exists() else {}
+    data = _nan_to_none({**data, **entries})   # auch ein altes NaN in vorhandenen Schlüsseln wird null
+    path.write_text(json.dumps(data, ensure_ascii=False, indent=1, allow_nan=False), encoding="utf-8")
+    return data

@@ -14,13 +14,15 @@ def test_top_words_by_frequency():
     assert top_words([["a", "b", "b"], ["b", "c", "a"]], 2) == ["b", "a"]
 
 
-def test_naive_bayes_lecture_example():
-    """Folie 44-48: 'predictable with no fun' ist negativ (6.1e-5 vs 3.2e-5)."""
-    train = [("just plain boring", "-"), ("entirely predictable and lacks energy", "-"),
-             ("no surprises and very few laughs", "-"), ("very powerful", "+"), ("the most fun film of the summer", "+")]
-    vocab = sorted({w for t, _ in train for w in t.split()})
-    m = train_nb(count_matrix([t.split() for t, _ in train], vocab), [c for _, c in train])
-    assert predict_nb(m, count_matrix(["predictable with no fun".split()], vocab)).tolist() == ["-"]
+def test_naive_bayes_hand_example():
+    """Eigenes Mini-Beispiel, von Hand gerechnet (Folie 50: Prior, Laplace-Likelihood)."""
+    train = [(["a", "a", "b"], "x"), (["b", "c"], "y")]
+    vocab = ["a", "b", "c"]
+    m = train_nb(count_matrix([t for t, _ in train], vocab), [c for _, c in train])
+    assert m["classes"].tolist() == ["x", "y"] and np.allclose(m["prior"], [0.5, 0.5])
+    assert np.allclose(m["lik"][0], [3 / 6, 2 / 6, 1 / 6]) and np.allclose(m["lik"][1], [1 / 5, 2 / 5, 2 / 5])
+    # x: 0.5 * 3/6 * 2/6 = 0.0833, y: 0.5 * 1/5 * 2/5 = 0.04
+    assert predict_nb(m, count_matrix([["a", "b"]], vocab)).tolist() == ["x"]
 
 
 def test_evaluate_macro_and_micro():

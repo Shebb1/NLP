@@ -1,45 +1,57 @@
 # Mögliche Fragen der Professorin zur Abschlusspräsentation (Gruppe 1F)
 
-Sortiert von leicht nach schwer. Zahlen aus `Docs/Gesamtuebersicht_Parts.md`. Foliennummern beziehen sich auf `results/Abschlusspraesentation_1F.pptx`.
+Sortiert von leicht nach schwer. Zahlen aus `results/files/part2_decisions.json` bis `part7_decisions.json` und `Docs/Gesamtuebersicht_Parts.md`. Foliennummern beziehen sich auf `results/Abschlusspraesentation_1F.pptx`, Vorlesungsfolien auf die Foliensätze der Professorin („Vorlesung n“ = Nummer auf der Titelfolie: 2 = Preprocessing in `12-IntroductionPreproc`, 3 = Language Modeling, 4 = Classification I, 5 = Classification II, 6 = Representations, 7 = Topic Modeling).
 
 ---
 
 ### 1. Was ist das Label in eurem Datensatz, und wie viele Klassen gibt es? (leicht)
 **Antwort:** Das Label ist `case_outcome`: wie ein australisches Gerichtsurteil einen anderen Fall zitiert (z. B. `cited`, `referred to`, `applied`, `followed`). Ursprünglich 10 Klassen. Ab Part 4 haben wir 7 behalten, weil `affirmed`, `approved` und `related` nur 14, 9 und 8 Validierungsbeispiele haben (Precision 0,05 bis 0,16). Text ist `case_text`.
-**Verweis:** Folie 2 und 3, Part 2 und Part 4 (P4).
+**Verweis:** Folie 2 und 3, Part 2 und Part 4 (P4); Lab-Folie „Tasks for today“ (Vorlesung 4): „feel free to only use part of them“.
 
 ### 2. Warum meldet ihr Makro-F1 statt Accuracy? (leicht)
 **Antwort:** Die Klassen sind stark unbalanciert: `cited` ca. 49 % der Rohdaten, nach der Bereinigung erreicht „immer `cited`“ schon Accuracy 0,447. Dieses Modell erkennt aber keine andere Klasse (Makro-F1 0,088). Makro-F1 mittelt F1 über alle Klassen gleich gewichtet, kleine Klassen zählen also mit (Vorlesung 4, Folie 61/62).
 **Verweis:** Folie 8 und 11, Part 4.
 
 ### 3. Was macht ihr mit Duplikaten, und warum ist das wichtig? (leicht bis mittel)
-**Antwort:** 6 889 Texte kommen doppelt vor, 1 014 davon mit verschiedenen Labels. Wir entfernen die Widersprüche und behalten von den übrigen Duplikaten ein Exemplar: 24 985 → 17 920 → 16 906 Texte. Sonst könnte derselbe Text in Train und Test liegen (Leakage), und das Testergebnis wäre geschönt. Die Vorlesungsregel „nur auf Train trainieren, auf Test evaluieren“ wäre verletzt.
-**Verweis:** Folie 3, Part 2 und Part 4 (P2).
+**Antwort:** Zwei verschiedene Einheiten. Von den 24 809 Zeilen mit Text sind 6 889 überzählige Zeilen (Wiederholungen), es bleiben 17 920 verschiedene Texte. (Part 2 nennt 7 064, weil dort die überzähligen NaN-Zeilen mitzählen.) Davon tragen 1 014 *verschiedene Texte* mehr als ein Label; diese Widersprüche entfernen wir komplett. Ergebnis: 24 985 Zeilen → 17 920 → 16 906 Texte. Sonst könnte derselbe Text in Train und Test liegen (Leakage), und das Testergebnis wäre geschönt. Das verletzte die Vorlesungsregel „nur auf Train trainieren, auf Test evaluieren“ (Vorlesung 4).
+**Verweis:** Folie 3, Part 2 (Zelle 10) und Part 4 (P2).
 
 ### 4. Warum ist die Reihenfolge der Preprocessing-Schritte nicht egal? Nennt ein Beispiel. (mittel)
-**Antwort:** Fünf Experimente in Part 2: Satzzeichen vor der Tokenisierung entfernen macht aus `s. 12(b)` `12b` und aus `U.S.` `us`. Kleinschreibung vor NER kostet die Entität `Court`. Zahlen vorher entfernen löscht alle Paragraphenverweise (2,1 → 0,0 pro Text). Daher feste Reihenfolge: Whitespace → spaCy-Tokenisierung → Filter → Lemma → zuletzt lower. Negationen (`not`) bleiben bewusst drin.
-**Verweis:** Folie 5, Part 2 (B3).
+**Antwort:** Fünf Experimente in Part 2, jedes an einer Textstelle aus `case_text`: Satzzeichen vor der Tokenisierung entfernen macht aus `p.` das Token `p`, aus `A.B.C.` `abc` und aus 2 Sätzen 1 (Text 17031). Kleinschreibung vor NER lässt spaCy in einem Satz nur 3 statt 5 Entitäten finden, `Goldberg J` und `Guidelines` gehen verloren (Text 17412). Stoppwörter nach dem Lemma entfernen löscht 2 632 Tokens mehr. Zahlen vorher entfernen löscht alle Paragraphenverweise (2,1 → 0,0 pro Text), das ist per Konstruktion so und dient als Kontrolle. Daher feste Reihenfolge: Whitespace → spaCy-Tokenisierung → Filter → Lemma → zuletzt lower. Negationen (`not`) bleiben bewusst drin.
+**Verweis:** Folie 5, Part 2 (Aufgabe 8, Zellen 26 bis 30); Vorlesung 2, Folien 74 bis 78.
 
 ### 5. Was ist Perplexität, und warum hat das Bigram ohne Glättung Perplexität unendlich? (mittel)
-**Antwort:** Perplexität `PP = exp(−1/N · Σ log P)` misst, wie „überrascht“ das Modell im Mittel von ungesehenem Text ist: kleiner ist besser. 15,4 % der Test-Bigramme kamen im Training nicht vor. Ohne Glättung haben sie Wahrscheinlichkeit 0, log 0 = −∞, also PP = ∞. Add-1 hilft kaum (964,5, schlechter als das Unigram mit 721,7), weil bei V = 16 014 zu viel Masse an Ungesehenes geht. Die lineare Interpolation mit λ = 0,7 (auf Held-out aus dem Training gewählt) erreicht 157,9.
-**Verweis:** Folie 6, Part 3.
+**Antwort:** Perplexität `PP = exp(−1/N · Σ log P)` misst, wie „überrascht“ das Modell im Mittel von ungesehenem Text ist: kleiner ist besser (Vorlesung 3, Folien 56 bis 58, 60). 15,4 % der Test-Bigramme kamen im Training nicht vor. Ohne Glättung haben sie Wahrscheinlichkeit 0, log 0 = −∞, also PP = ∞. Laplace/Add-1 (Folie 47) hilft nicht: 966,6, schlechter als das Unigram mit 720,9, weil bei V = 16 014 zu viel Masse an Ungesehenes geht. Die lineare Interpolation mit λ = 0,8 (auf Held-out aus dem Training gewählt, Headline mit Satzmarkern) erreicht 156,9.
+**Verweis:** Folie 6, Part 3 (Zellen 7 bis 9).
 
 ### 6. Warum rechnet Naive Bayes im Log-Raum, und warum braucht ihr Laplace-Glättung? (mittel)
-**Antwort:** Das Produkt vieler kleiner Wahrscheinlichkeiten läuft in den Underflow: bei uns waren 42,7 % der Dokumente für alle Klassen 0, Makro-F1 fiel auf 0,183 statt 0,245 (Vorlesung 4, Folie 53). Ohne Glättung hat jedes Dokument bei mindestens einer Klasse −∞, weil ein Wort in dieser Klasse nie gesehen wurde: Makro-F1 nur 0,091. Laplace `(count+1)/(Σcount+|V|)` verhindert Nullen.
-**Verweis:** Folie 7 und 8, Part 4 (P8, P9).
+**Antwort:** Das Produkt vieler kleiner Wahrscheinlichkeiten läuft in den Underflow: bei uns waren 42,7 % der Dokumente für alle Klassen 0, Makro-F1 fiel auf 0,183 statt 0,245 (Vorlesung 4, Folie 53). Ohne Glättung hat jedes Dokument bei mindestens einer Klasse −∞, weil ein Wort in dieser Klasse nie gesehen wurde: Makro-F1 nur 0,090. Laplace `(count+1)/(Σcount+|V|)` verhindert Nullen (Folie 47).
+**Verweis:** Folie 7, Part 4 (P8, P9).
 
 ### 7. Euer Netz hat Train-Accuracy 0,998, Test 0,41. Was bedeutet das, und was habt ihr dagegen getan? (mittel bis schwer)
-**Antwort:** Starke Überanpassung (hohe Varianz, Vorlesung 5, Folie 59): Der Validierungsverlust ist ab Epoche 2 am niedrigsten und steigt danach (1,48 → 4,77). Gegenmaßnahme war L2-Regularisierung: alpha 1,0 hob Val-Makro-F1 von 0,278 auf 0,300, mehr als das Seed-Rauschen (Std 0,0145). Die Lücke blieb trotzdem. Early Stopping haben wir nicht eingesetzt, weil es nicht in den Unterlagen vorkam. Ehrlich: alpha 1,0 liegt am Rand des geprüften Bereichs.
+**Antwort:** Starke Überanpassung (hohe Varianz, Vorlesung 5, Folie 59): Der Validierungsverlust war in der Vorabprüfung ab Epoche 2 am niedrigsten und stieg danach (1,48 → 4,77). Gegenmaßnahme war L2-Regularisierung: alpha 1,0 hob Val-Makro-F1 von 0,278 auf 0,300, mehr als das Seed-Rauschen (Std 0,0145). Die Lücke blieb trotzdem. Dropout und Datenaugmentation (Folie 60) gibt es in scikit-learn nicht, Early Stopping steht nicht in den Unterlagen. Ehrlich: alpha 1,0 liegt am Rand des geprüften Bereichs.
 **Verweis:** Folie 9 und 10, Part 5 (V5, V8).
 
 ### 8. Warum funktioniert alpha = 1,0 in Part 5, aber in Part 6 nicht? (schwer)
-**Antwort:** Die Eingaben sind verschieden. In Part 5 sind es 1 000 Binärwerte (8,1 % Einsen), in Part 6 300 gemittelte word2vec-Werte im Bereich etwa −0,3 bis +0,3, ohne Skalierung. Mit alpha 1,0 sagt das word2vec-Netz nur noch `cited` vorher (Makro-F1 0,090, alle Seeds). Deshalb wurde alpha neu gewählt (0,0001: 0,260). Lehre: Hyperparameter hängen von der Repräsentation ab und lassen sich nicht ungeprüft übertragen. (Dass die kleine Skala der Grund ist, ist unsere Deutung, nicht separat getestet.)
-**Verweis:** Folie 12 und 13, Part 5 (V8) und Part 6 (V5, V6).
+**Antwort:** Die Eingaben sind verschieden. In Part 5 sind es 1 000 Binärwerte (7,9 % Einsen im trainierten Netz), in Part 6 dagegen 300 gemittelte word2vec-Werte im Bereich etwa −0,3 bis +0,3, ohne Skalierung. Mit alpha 1,0 sagt das word2vec-Netz nur noch `cited` vorher (Makro-F1 0,090, alle Seeds). Deshalb wurde alpha neu gewählt (0,0001: 0,260). Lehre: Hyperparameter hängen von der Repräsentation ab und lassen sich nicht ungeprüft übertragen. (Dass die kleine Skala der Grund ist, ist unsere Deutung, nicht separat getestet.)
+**Verweis:** Folie 12 und 13, Part 5 (V8) und Part 6 (V5, V6); Vorlesung 5, Folie 60.
 
 ### 9. Warum ist word2vec schlechter als einfache Binärvektoren, obwohl Embeddings „mehr Bedeutung“ tragen? (schwer)
-**Antwort:** Drei Gründe aus unseren Analysen. (1) Der Mittelwert über ca. 100 Wörter verwischt die Bedeutung, die Klassen-Mittelwerte sind fast identisch (Kosinus > 0,99). (2) Embeddings erfassen das Thema (Rechtsgebiet), nicht die Zitierart. (3) Statische Embeddings kennen keine OOV-Wörter (Vorlesung 6, Folie 68); es fehlen gerade Zahlen, Paragraphen, Fundstellen-Kürzel und Fallnamen, also die zitatspezifischen Teile. Test: 0,259 gegen 0,277 Makro-F1. Die Netze irren aber verschieden (247 Beispiele löst nur word2vec, 351 nur das Part-5-Netz).
+**Antwort:** Drei Beobachtungen aus Part 6 und eine Deutung. (1) Der Mittelwert über im Median 127 Wörter verwischt die Bedeutung, die Klassen-Mittelwerte sind fast identisch (Kosinus über 0,99). (2) Statische Embeddings kennen keine OOV-Wörter (Vorlesung 6, Folie 68); es fehlen Zahlen, Paragraphen, Fundstellen-Kürzel und Fallnamen, also die zitatspezifischen Teile. (3) Das Part-5-Netz ist stärker getunt. **Hypothese:** Die Embeddings erfassen das Thema (Rechtsgebiet), nicht die Zitierart; Part 7 stützt sie, denn Topics hängen kaum mit den Klassen zusammen (NMI 0,007 bzw. 0,021). Test: 0,259 gegen 0,277 Makro-F1. Die Netze irren verschieden (mit Seed 42 löst nur word2vec 247, nur das Part-5-Netz 351). Alternativen, die wir nicht getestet haben: fastText gegen OOV (Folie 72), doc2vec statt Mittelwert (Folie 73).
 **Verweis:** Folie 13, Part 6.
 
 ### 10. Wie habt ihr K beim LDA gewählt, und warum bilden die Topics die Klassen nicht ab? (schwer)
-**Antwort:** Kohärenz c_v steigt von 0,354 (K=2) bis 0,492 (K=30). K=15 bis 30 liegen im Seed-Rauschband (0,0226); wir nehmen das kleinste K im Band, K=15 (c_v 0,481, Zuwachs bis 30 nur +0,011). u_mass und Held-out-Bound bevorzugen kleine K, deshalb c_v als Hauptmaß und die anderen als Gegenprobe. Ob ein Topic gut ist, zeigt keine Zahl allein (Vorlesung 7, Folie 85), daher haben wir die Topics auch gelesen. Klassen: NMI nur 0,007 (Train) und 0,021 (Val); logistische Regression auf den Themenanteilen Makro-F1 0,154 (Val, Mehrheitsklasse 0,090). Die Topics sind Rechtsgebiete (Insolvenz, Migration, Steuer), das Label beschreibt die Zitierrolle. Das ist der rote Faden der ganzen Reihe.
-**Verweis:** Folie 14 bis 16, Part 7 (V7, V8) und Gesamtfazit.
+**Antwort:** Kohärenz c_v (sie misst, ob die Top-Wörter eines Topics gemeinsam in denselben Dokumenten vorkommen) steigt von 0,354 (K=2) bis 0,492 (K=30). K=15 bis 30 liegen im Seed-Rauschband (0,0226); wir nehmen das kleinste K im Band, K=15 (c_v 0,481, Zuwachs bis 30 nur +0,011). u_mass und Held-out-Bound bevorzugen kleine K (Bound: Maximum bei K = 3 bis 5, bis K = 7 im Rauschen, ab K = 10 fallend), deshalb c_v als Hauptmaß und die anderen als Gegenprobe. Ob ein Topic gut ist, zeigt keine Zahl allein (Vorlesung 7, Folie 85 stellt die Frage „What makes a topic (model) good?“), daher haben wir die Topics auch gelesen. Zur Bereinigung: Zahlen, Kurztokens und Fundstellen-Kürzel fliegen raus, die Rauschwort-Kennzahl 0 % gilt per Konstruktion; echte Reste wie `amp` und `pty` bleiben. Klassen: NMI (0 = Topic verrät nichts über die Klasse) nur 0,007 (Train) und 0,021 (Val); logistische Regression auf den Themenanteilen Makro-F1 0,154 (Val, Mehrheitsklasse 0,090). Die Topics sind Rechtsgebiete (Insolvenz, Migration, Steuer), das Label beschreibt die Zitierrolle. Das ist der rote Faden der ganzen Reihe.
+**Verweis:** Folie 14 bis 16, Part 7 (V3, V7, V8) und Gesamtfazit.
+
+### 11. Warum habt ihr Interpolation statt Backoff genommen, und warum kein `nltk.lm`? (mittel)
+**Antwort:** Backoff (Vorlesung 3, Folie 48) weicht bei einem ungesehenen Bigram auf das Unigram aus. Die lineare Interpolation löst dasselbe Problem mit einem einzigen Parameter λ, den wir auf Held-out wählen, und ist leichter zu prüfen: Die Wahrscheinlichkeiten summieren sich zu 1, und λ = 0 ergibt exakt Unigram Add-1. Interpolation und Add-k sind unsere Ergänzung zu Laplace (Folie 47) und als solche im Notebook markiert. `nltk.lm` ist im Lab optional und nicht umgesetzt; unsere Rechnung ist über die Kontrollen in Zelle 9 geprüft.
+**Verweis:** Folie 6, Part 3 (Zelle 0 und 9).
+
+### 12. Warum nur 3 000 Texte in Part 3? (leicht bis mittel)
+**Antwort:** Die spaCy-Laufzeit. Von den 17 920 eindeutigen Texten ziehen wir 3 000 (Seed 42), 2 400 Train und 600 Test. Die Lab-Folie 9 (`12-IntroductionPreproc_Lab`) erlaubt eine dokumentierte Reduktion; die Begründung steht im Notebook und in `part3_decisions.json`. Das Vokabular hat 16 014 Wörter, im Test sind 2,37 % unbekannt. Ein Lauf mit allen Texten ist nicht gemacht, die Zahlen gelten für die 3 000.
+**Verweis:** Folie 6, Part 3 (Zelle 2).
+
+### 13. Warum bleibt das Lab-Netz 128/64/128 das Hauptmodell, obwohl 128/64 höher liegt? Warum die Pro-Klasse-Liste? (schwer)
+**Antwort:** Die Lab-Aufgabe verlangt 128/64/128, und Part 6 übernimmt dieses Netz („Re-using your model from last week“). Das Netz 128/64 hat den höchsten Test-Makro-F1 (0,295 gegen 0,277), aber der Abstand liegt im Rauschen: Val-Vorsprung 0,029 bei einer Standardabweichung von 0,021 über 5 Seeds, Test-Streuung ca. 0,01. Beide werden genannt. Die Pro-Klasse-Liste wurde im Vorab-Notebook bei alpha 0,0001 gewählt (0,2948 gegen 0,2779). Bei alpha 1,0 ist kein Vorteil messbar (0,2982 gegen 0,3005 für global). Wir haben sie beibehalten, weil das Lab sie erlaubt, Part 6 darauf aufbaut und eine Neuentscheidung über 5 Stunden Rechenzeit für einen Unterschied im Rauschen kostet. Naive Bayes auf der Pro-Klasse-Liste liegt bei 0,228, also kaum anders als auf der globalen (0,223).
+**Verweis:** Folie 10 und 11, Part 5 (Notebook-Aufgaben 5 und 6, im Doc `Ue5` Aufgabe 4 und 5; Zellen 17, 21).

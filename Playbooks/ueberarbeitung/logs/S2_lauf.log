@@ -1,0 +1,9 @@
+[NbConvertApp] Converting notebook Ngram_Perplexitaet.ipynb to notebook
+C:\Users\Shebb\anaconda3\envs\nlp\Lib\site-packages\zmq\_future.py:718: RuntimeWarning: Proactor event loop does not implement add_reader family of methods required for zmq. Registering an additional selector thread for add_reader support via tornado. Use `asyncio.set_event_loop_policy(WindowsSelectorEventLoopPolicy())` to avoid this warning.
+  self._get_loop()
+[IPKernelApp] WARNING | Kernel is running over TCP without encryption. All communication (including code and outputs) is sent in plain text and is susceptible to eavesdropping. Use IPC transport or launch with kernel manager-provisioned CurveZMQ keys to enable transport encryption.
+[NbConvertApp] Writing 22017 bytes to Ngram_Perplexitaet.ipynb
+
+real	1m16.161s
+user	0m0.000s
+sys	0m0.000s

@@ -66,15 +66,15 @@ def charts():
     # G1 (Abschn. 2 A4, 4 P2, 10)
     hbar("G1", ["Rohdaten", "nach Filter/Duplikaten", "ohne Label-Widersprüche"],
          [24985, 17920, 16906], {2}, "Anzahl Texte", d=0, xmax=31000)
-    # G2 (Abschn. 2 B2, Stichprobe 1 000 Texte)
-    hbar("G2", ["roh", "ohne Satzzeichen", "ohne Zahlen", "ohne Stoppwörter", "spaCy + Lemma"],
-         [549143, 476547, 447792, 233639, 217185], {4}, "Tokens (Stichprobe 1 000 Texte)", d=0, xmax=700000)
-    # G3 (Abschn. 3, ohne Marker; Bigram MLE = unendlich, nicht darstellbar)
+    # G2 (part2_decisions.json sample.nltk, Stichprobe 1 000 Texte; nur die NLTK-Kette, spaCy steht im Folientext)
+    hbar("G2", ["roh", "ohne Satzzeichen", "ohne Zahlen", "ohne Stoppwörter"],
+         [549143, 476547, 447792, 233639], {3}, "Tokens, NLTK-Kette (Stichprobe 1 000 Texte)", d=0, xmax=700000)
+    # G3 (part3_decisions.json ppl, Variante mit Satzmarkern; Bigram MLE = unendlich, nicht darstellbar)
     hbar("G3", ["Unigram MLE", "Bigram Add-1", "Bigram Add-0,01", "Bigram interpoliert"],
-         [721.7, 964.5, 219.7, 157.9], {3}, "Perplexität Test (kleiner = besser)", d=1, xmax=1180)
+         [720.9, 966.6, 220.6, 156.9], {3}, "Perplexität Test (kleiner = besser)", d=1, xmax=1180)
     # G4 (Abschn. 4 P8/P9, Makro-F1 Validierung)
     hbar("G4", ["Log + Laplace (gewählt)", "Produkt statt Log", "ohne Glättung"],
-         [0.245, 0.183, 0.091], {0}, "Makro-F1 Validierung", xmax=0.31)
+         [0.245, 0.183, 0.090], {0}, "Makro-F1 Validierung", xmax=0.31)
     # G5 (Abschn. 8, Test, 7 Klassen)
     names = ["immer\n'cited'", "Naive\nBayes", "Netz binär\n128/64/128", "Netz binär\n128/64", "Netz\nword2vec"]
     acc = [0.447, 0.312, 0.406, 0.433, 0.383]

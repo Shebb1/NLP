@@ -28,3 +28,24 @@ def test_load_local_dir(tmp_path):
     _df().to_csv(tmp_path / "x.csv", index=False)
     assert list_files(data_dir=tmp_path) == ["x.csv"]
     assert load_dataset("x.csv", data_dir=tmp_path).shape == (5, 2)
+
+
+def test_update_decisions(tmp_path):
+    import json
+
+    from nlp_utils import update_decisions
+
+    f = tmp_path / "d.json"
+    update_decisions(f, a=1)
+    update_decisions(f, b=float("nan"), c={"x": float("nan")})
+    out = update_decisions(f, a=2)
+    assert out == {"a": 2, "b": None, "c": {"x": None}}
+    assert json.loads(f.read_text(encoding="utf-8")) == out
+
+
+def test_update_decisions_old_nan(tmp_path):
+    from nlp_utils import update_decisions
+
+    f = tmp_path / "d.json"
+    f.write_text('{"old": {"v": NaN}}', encoding="utf-8")   # Altlast aus früheren Läufen
+    assert update_decisions(f, new=1) == {"old": {"v": None}, "new": 1}

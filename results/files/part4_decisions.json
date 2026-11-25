@@ -1,0 +1,163 @@
+{
+ "classes": [
+  "applied",
+  "cited",
+  "considered",
+  "discussed",
+  "distinguished",
+  "followed",
+  "referred to"
+ ],
+ "min_val_support": 30,
+ "split_sizes": {
+  "vor_klassenfilter": [
+   13524,
+   1690,
+   1692
+  ],
+  "nach_klassenfilter": [
+   13306,
+   1659,
+   1665
+  ]
+ },
+ "vocab": "global",
+ "val": {
+  "macro_f1_global": 0.2453,
+  "macro_f1_pro_klasse": 0.2405,
+  "P6": {
+   "drop": 0.2453,
+   "unk": 0.2416
+  },
+  "P8": {
+   "Produkt": 0.1826,
+   "log": 0.2453
+  },
+  "P9": {
+   "+1": 0.2453,
+   "+0": 0.0905
+  }
+ },
+ "test": {
+  "accuracy": 0.3117117117117117,
+  "macro_p": 0.2238178665793628,
+  "macro_r": 0.24019376353317254,
+  "macro_f1": 0.22341864507359496,
+  "micro_f1": 0.3117117117117117
+ },
+ "test_per_class": {
+  "applied": {
+   "precision": 0.20297029702970298,
+   "recall": 0.211340206185567,
+   "f1": 0.2070707070707071,
+   "support": 194.0
+  },
+  "cited": {
+   "precision": 0.5898876404494382,
+   "recall": 0.4228187919463087,
+   "f1": 0.4925723221266615,
+   "support": 745.0
+  },
+  "considered": {
+   "precision": 0.17164179104477612,
+   "recall": 0.17164179104477612,
+   "f1": 0.17164179104477612,
+   "support": 134.0
+  },
+  "discussed": {
+   "precision": 0.08280254777070063,
+   "recall": 0.15294117647058825,
+   "f1": 0.10743801652892562,
+   "support": 85.0
+  },
+  "distinguished": {
+   "precision": 0.10317460317460317,
+   "recall": 0.2549019607843137,
+   "f1": 0.14689265536723164,
+   "support": 51.0
+  },
+  "followed": {
+   "precision": 0.13793103448275862,
+   "recall": 0.18666666666666668,
+   "f1": 0.15864022662889518,
+   "support": 150.0
+  },
+  "referred to": {
+   "precision": 0.2783171521035599,
+   "recall": 0.28104575163398693,
+   "f1": 0.2796747967479675,
+   "support": 306.0
+  }
+ },
+ "confusion": {
+  "applied": {
+   "applied": 41,
+   "cited": 50,
+   "considered": 15,
+   "discussed": 17,
+   "distinguished": 10,
+   "followed": 31,
+   "referred to": 30
+  },
+  "cited": {
+   "applied": 83,
+   "cited": 315,
+   "considered": 43,
+   "discussed": 65,
+   "distinguished": 45,
+   "followed": 70,
+   "referred to": 124
+  },
+  "considered": {
+   "applied": 21,
+   "cited": 25,
+   "considered": 23,
+   "discussed": 19,
+   "distinguished": 11,
+   "followed": 15,
+   "referred to": 20
+  },
+  "discussed": {
+   "applied": 4,
+   "cited": 14,
+   "considered": 10,
+   "discussed": 13,
+   "distinguished": 12,
+   "followed": 14,
+   "referred to": 18
+  },
+  "distinguished": {
+   "applied": 4,
+   "cited": 8,
+   "considered": 5,
+   "discussed": 6,
+   "distinguished": 13,
+   "followed": 5,
+   "referred to": 10
+  },
+  "followed": {
+   "applied": 16,
+   "cited": 39,
+   "considered": 16,
+   "discussed": 14,
+   "distinguished": 16,
+   "followed": 28,
+   "referred to": 21
+  },
+  "referred to": {
+   "applied": 33,
+   "cited": 83,
+   "considered": 22,
+   "discussed": 23,
+   "distinguished": 19,
+   "followed": 40,
+   "referred to": 86
+  }
+ },
+ "majority": {
+  "klasse": "cited",
+  "accuracy": 0.44744744744744747,
+  "macro_f1": 0.08832246591582692
+ },
+ "begruendung": "Split 80/10/10 Seed 42; Widerspruchstexte entfernt, Duplikate auf ein Exemplar (P2). Klassen mit weniger als 30 Val-Beispielen entfallen (P4, 7 Klassen). Globale Top-1000 (Val-Makro-F1 0.2453 gegen 0.2405 pro Klasse), OOV verwerfen, Log-Wahrscheinlichkeiten, Laplace +1. Entschieden nur auf Val, Test einmal am Ende."
+}
