@@ -38,5 +38,5 @@
   "lineare Interpolation (λ auf Held-out)",
   "Backoff (Folie 48) nicht umgesetzt"
  ],
- "begruendung": "Variante lm aus Part 2 (Vollformen, Stoppwörter bleiben), weil ein Sprachmodell den Satzbau modelliert. Mit Satzmarkern <s> und </s> (Vorlesung), Headline ist die Marker-Variante. 3 000 von 17 920 eindeutigen Texten wegen der spaCy-Laufzeit, Lab-Folie 9 erlaubt eine dokumentierte Reduktion. MIN_COUNT 2 (Wörter mit Häufigkeit 1 werden <UNK>). Interpolation ist unsere Ergänzung zu Laplace (Folie 47), λ auf 10 % Held-out der Trainingstexte gewählt, nicht auf dem Testteil."
+ "begruendung": "Variante lm aus Part 2 (Vollformen, Stoppwörter bleiben), weil ein Sprachmodell den Satzbau modelliert. Mit Satzmarkern <s> und </s> (Vorlesung), Headline ist die Marker-Variante. 3 000 von 17 920 eindeutigen Texten wegen der spaCy-Laufzeit, Folie 9 von 12-IntroductionPreproc_Lab erlaubt eine dokumentierte Reduktion. MIN_COUNT 2 (Wörter mit Häufigkeit 1 werden <UNK>). Interpolation ist unsere Ergänzung zu Laplace (Folie 47), λ auf 10 % Held-out der Trainingstexte gewählt, nicht auf dem Testteil."
 }

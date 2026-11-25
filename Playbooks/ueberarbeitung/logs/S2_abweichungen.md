@@ -13,3 +13,14 @@ Ursache: Korrektur in interp (bei ungesehenem Kontext volles Gewicht auf Unigram
 | Held-out-PPL bei lambda 0,7 (nein) | 182,4 | 180,5 |
 
 Folgen: Folie 6 und Gesamtuebersicht (158,4 / 720,9) auf 156,9 / 720,9 aendern (S9, S10).
+
+## Schlussprüfung (Fable): Ursache der Abweichung bei Akzeptanz 4 nachgerechnet
+
+Kontrolllauf in einer Wegwerf-Kopie des Notebooks (nicht im Notebook selbst, damit λ nicht auf dem Testteil verglichen wird): Test-Perplexität der korrigierten `interp` bei festem λ.
+
+| Marker | λ = 0,7 (alte Wahl) | λ = 0,8 (neue Wahl) | Stand fd3d3bb |
+|---|---|---|---|
+| nein | 157,94 | 156,40 | 157,9 |
+| ja | 158,44 | 156,94 | 158,4 |
+
+Bei gleichem λ ändert die korrigierte Zeile den Testwert also nicht in der ersten Nachkommastelle. Die 1,5 Punkte kommen allein daher, dass die Held-out-Auswahl jetzt λ = 0,8 statt 0,7 trifft (180,2 gegen 180,5).
