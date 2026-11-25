@@ -1,0 +1,41 @@
+# S1 Zuordnung Part 2: alt (Stand fd3d3bb) -> neu
+
+| neu | alt | Name |
+|---|---|---|
+| 0 | 0 | head |
+| 1 | 1 | h1 |
+| 2 | 2 | imports |
+| 3 | 3 | h2 |
+| 4 | 4 | load |
+| 5 | 5 | h3 |
+| 6 | 6 | explore |
+| 7 | - | enc |
+| 8 | 7 | res_load |
+| 9 | 8 | h4 |
+| 10 | 9 | stats |
+| 11 | 10 | res_stats |
+| 12 | 11 | viz |
+| 13 | 12 | res_viz |
+| 14 | 13 | h5 |
+| 15 | 14 | filter |
+| 16 | - | warn |
+| 17 | 15 | methods |
+| 18 | 16 | h8 |
+| 19 | 17 | sample |
+| 20 | 18 | steps |
+| 21 | 19 | top |
+| 22 | 20 | spacy |
+| 23 | 21 | pos |
+| 24 | 22 | res_sample |
+| 25 | 23 | h9 |
+| 26 | 24 | ord_a |
+| 27 | 25 | ord_b |
+| 28 | 26 | ord_c |
+| 29 | 27 | ord_d |
+| 30 | 28 | res_ord |
+| 31 | 29 | h10 |
+| 32 | 30 | h11 |
+| 33 | 31 | prep |
+| 34 | 32 | res_prep |
+| 35 | - | h12 |
+| 36 | - | decisions |
