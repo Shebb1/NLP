@@ -72,7 +72,7 @@
 - **Task 4 der Vorlesung (Folie 39, Zellen 23 bis 24):** Zu kleine Lernrate: 143 statt 35 Epochen, die F1-Unterschiede (0,266 / 0,278 / 0,262) liegen im Seed-Rauschen. Alle Startgewichte 0: Das Netz sagt nur `cited` voraus (Val-Makro-F1 0,090). Alle Startgewichte 0,1: Die Neuronen einer Schicht bleiben identisch (Symmetrie). Darum werden Gewichte zufällig gestartet.
 
 ## Aufgabe 5 (L5, optional): Andere Netzgrößen
-**Lösungsmöglichkeiten:** kleiner (32), zwei Schichten (128/64), größer (256/128/256).
+**Lösungsmöglichkeiten aus der Vorlesung:** (keine feste Vorgabe der Folien, eigene Auswahl) kleiner (32), zwei Schichten (128/64), größer (256/128/256).
 **Was das bedeutet:** Mehr Parameter heißt mehr Kapazität, aber auch mehr Auswendiglernen.
 **Unsere Wahl und Ergebnis (Zellen 19 bis 21, 2 Seeds, Val):** 32 → 0,287 (Train-Accuracy 0,80), **128/64 → 0,312**, Lab 128/64/128 → 0,284, 256/128/256 → 0,298. 128/64 schlägt das Lab-Netz um 0,029 (> 0,0145), Test (5 Seeds): Makro-F1 0,295 gegen 0,277, Accuracy 0,433 gegen 0,406. Der Vorsprung ist nur knapp mehr als eine Standardabweichung (0,021 in Aufgabe 4), die Tendenz bestätigt sich auf Test, ist aber klein.
 **Entscheidung:** Das **Lab-Netz 128/64/128 bleibt das Referenzmodell** für Aufgabe 4 und für Part 6 (die Aufgabe verlangt es, und Part 6 übernimmt das Netz); 128/64 wird zusätzlich genannt. Das 128/64-Netz hat den höchsten Makro-F1 der Reihe, aber der Abstand liegt im Rauschen.

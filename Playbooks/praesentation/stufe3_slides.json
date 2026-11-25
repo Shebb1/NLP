@@ -38,7 +38,7 @@
     ],
     "chart": "G1",
     "notes": "[1:45-2:45] Der Rohdatensatz hat 24 985 Zeilen. 176 Texte fehlen, von den übrigen 24 809 Zeilen sind 6 889 überzählige Zeilen, also Wiederholungen. Es bleiben 17 920 verschiedene Texte. In Part 2 steht dafür die Zahl 7 064, denn dort zählen die überzähligen NaN-Zeilen mit, in Part 4 ohne NaN sind es 6 889. Dann der wichtige Schritt aus Part 4: 1 014 verschiedene Texte tragen mehr als ein Label. Das sind Texte, nicht Zeilen. Diese Widersprüche entfernen wir komplett, sonst könnte derselbe Text in Training und Test liegen. Übrig bleiben 16 906 Texte. Der Zufallssplit 80/10/10 mit Seed 42 gilt unverändert in den Parts 4 bis 7. Wie wir daraus Tokens machen, zeigt das Preprocessing.",
-    "source": "Notebook Part 2, Zelle 10, 15; Part 4, Zelle 5 (P2), 7 (P3); Vorlesung 4, Folie 59"
+    "source": "Notebook Part 2, Zelle 10, 15; Part 4, Zelle 5 (P2), 7 (P3)"
   },
   {
     "nr": 4,
@@ -65,7 +65,7 @@
       "Fest: Whitespace, Tokenisierung, Filter, Lemma, zuletzt lower"
     ],
     "chart": null,
-    "notes": "[3:45-5:00] Wir haben fünf Reihenfolge-Experimente gemacht, jeweils an einer Stelle aus unseren Texten. Drei davon hier. Entfernt man Satzzeichen vor der Tokenisierung, wird aus p. das Token p, aus A.B.C. wird abc, und aus zwei Sätzen wird einer. Setzt man die Kleinschreibung vor die Entitätenerkennung, findet spaCy in einem Satz nur 3 statt 5 Entitäten, Goldberg J und Guidelines gehen verloren. Und filtert man Stoppwörter erst nach dem Lemma, fallen 2 632 Tokens mehr heraus. Beim Experiment zu den Zahlen ist der Wert 0,0 per Konstruktion, das ist nur eine Kontrolle. Daraus folgt unsere feste Reihenfolge: Whitespace, spaCy-Tokenisierung, Filter, Lemma, ganz zuletzt Kleinschreibung. Diese Funktion nutzen alle späteren Parts. Part 3 mit den Vollformen, Part 6 mit den Originalformen und Part 7 mit zusätzlicher Bereinigung weichen bewusst ab.",
+    "notes": "[3:45-5:00] Wir haben fünf Reihenfolge-Experimente gemacht, jeweils an einer Stelle aus unseren Texten. Drei davon hier. Entfernt man Satzzeichen vor der Tokenisierung, wird aus p. das Token p, aus A.B.C. wird abc, und aus zwei Sätzen wird einer. Setzt man die Kleinschreibung vor die Entitätenerkennung, findet spaCy in einem Satz nur 3 statt 5 Entitäten, Goldberg J und Guidelines gehen verloren. Und filtert man Stoppwörter erst nach dem Lemma, fallen 2 632 Tokens mehr heraus. Daraus folgt unsere feste Reihenfolge: Whitespace, spaCy-Tokenisierung, Filter, Lemma, ganz zuletzt Kleinschreibung. Diese Funktion nutzen alle späteren Parts. Part 3 mit den Vollformen, Part 6 mit den Originalformen und Part 7 mit zusätzlicher Bereinigung weichen bewusst ab.",
     "source": "Notebook Part 2, Zellen 26 bis 30 (Aufgabe 8); Vorlesung 1, Folien 74 bis 78"
   },
   {
@@ -198,7 +198,7 @@
       "Themenanteile: Makro-F1 0,154, „immer cited“ 0,090 (Val)"
     ],
     "chart": "G9",
-    "notes": "[17:00-18:30] Das Diagramm zeigt zehn der 15 Topics, die Balken sind Seed 0, der Mittelwert c_v 0,481 über drei Seeds. Gut lesbar sind Insolvenz mit c_v 0,662 und Migration mit 0,604, dazu Beweisprivileg, Native Title und Steuer. Schwach ist die Vertragsauslegung mit 0,35. Die Namen sind unsere Deutung. Entscheidend: Die Topics hängen kaum mit den Klassen zusammen. NMI misst, wie viel ein Topic über die Klasse verrät, 0 heißt nichts: 0,007 auf Train und 0,021 auf Val. Eine logistische Regression auf den Themenanteilen erreicht Makro-F1 0,154 gegen 0,090 für immer cited. Wichtig: Das ist Validierung, nicht Test, also nicht direkt mit Folie 11 vergleichbar. Es bestätigt aber Part 6. Unsere Entscheidung: LDA zum Erkunden, nicht zur Vorhersage der Zitierrolle. Damit zum Gesamtfazit.",
+    "notes": "[17:00-18:30] Das Diagramm zeigt zehn der 15 Topics, die Balken sind Seed 0, der Mittelwert c_v 0,481 über drei Seeds. Gut lesbar sind Insolvenz mit c_v 0,662 und Migration mit 0,604, dazu Beweisprivileg, Native Title und Steuer. Schwach ist die Vertragsauslegung mit 0,35. Die Namen sind unsere Deutung. Die Topics hängen kaum mit den Klassen zusammen: NMI misst, wie viel ein Topic über die Klasse verrät, 0 heißt nichts: 0,007 auf Train und 0,021 auf Val. Eine logistische Regression auf den Themenanteilen erreicht Makro-F1 0,154 gegen 0,090 für immer cited. Das ist Validierung, nicht Test, also nicht direkt mit Folie 11 vergleichbar. Unsere Entscheidung: LDA zum Erkunden, nicht zur Vorhersage der Zitierrolle. Damit zum Gesamtfazit.",
     "source": "Notebook Part 7, Zellen 4, 7, 16 bis 19; Vorlesung 7, Folien 84/85, 93"
   },
   {

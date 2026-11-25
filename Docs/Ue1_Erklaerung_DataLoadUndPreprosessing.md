@@ -36,7 +36,7 @@
 Encoding-Sichtprüfung (Zelle 7, Schlüssel `counts`): Die CSV lässt sich als UTF-8 ohne Fehler lesen, **kein Ersatzzeichen** (U+FFFD, 0 Texte). Aber **5 772 Zeilen** (**3 713** der eindeutigen Texte) enthalten `&amp;` und 1 152 (858 eindeutige) ein `&#`: HTML-Reste, die später als Token `amp` ins Vokabular geraten (Part 7 benennt das).
 
 ### Aufgabe 3 (L3): Statistiken berechnen („consider what would be interesting“)
-**Lösungsmöglichkeiten:** Die Lab-Folie lässt offen, was interessant ist. Naheliegend: Label-Verteilung (`value_counts(normalize=True)`), Textlängen (`str.len`, `str.split`, `describe`), Länge je Label (`groupby`), Vokabular (`collections.Counter`), kürzeste und leere Texte.
+**Lösungsmöglichkeiten aus der Vorlesung:** (keine feste Vorgabe der Folien, eigene Auswahl) Die Lab-Folie lässt offen, was interessant ist. Naheliegend: Label-Verteilung (`value_counts(normalize=True)`), Textlängen (`str.len`, `str.split`, `describe`), Länge je Label (`groupby`), Vokabular (`collections.Counter`), kürzeste und leere Texte.
 **Was das bedeutet:** Jede dieser Zahlen steuert eine spätere Entscheidung: Die Label-Verteilung bestimmt das Maß (Makro-F1), die Länge die Frage nach dem Kürzen, die Duplikate den Split.
 **Unsere Wahl und Ergebnis (Zellen 10 und 12, Diagramme in Zelle 12):**
 - **Stark unbalanciert:** `cited` 48,9 %, `referred to` 17,5 %, `applied` 9,8 %, `followed` 9,0 %; `related`, `affirmed`, `approved` je unter 0,5 % (108 bis 113 Beispiele). „Immer `cited`“ hätte schon 49 % Accuracy (Anteil richtiger Vorhersagen).
@@ -46,12 +46,12 @@ Encoding-Sichtprüfung (Zelle 7, Schlüssel `counts`): Die CSV lässt sich als U
 - Zählweise: `describe_dataset` meldet 7 064 „doppelte Texte“. Das sind überzählige *Zeilen* inklusive der 175 überzähligen NaN-Zeilen. Ohne NaN sind es 6 889 überzählige Zeilen (24 809 − 17 920). Die 1 014 sind dagegen *verschiedene Texte* mit Label-Konflikt. Die Einheiten dürfen nicht vermischt werden.
 
 ### Aufgabe 4 (L4): Auf Text reduzieren
-**Lösungsmöglichkeiten:** Spalten wegwerfen und nur den Text behalten; dabei NaN, Leerzeichen, zu kurze Texte und Duplikate entfernen oder behalten.
+**Lösungsmöglichkeiten aus der Vorlesung:** (keine feste Vorgabe der Folien, eigene Auswahl) Spalten wegwerfen und nur den Text behalten; dabei NaN, Leerzeichen, zu kurze Texte und Duplikate entfernen oder behalten.
 **Was das bedeutet:** Für Sprachmodelle und Themenmodelle will man jeden Text einmal. Für Klassifikation braucht man Text *und* Label zeilengleich.
 **Unsere Wahl und Ergebnis (Zelle 15):** `filter_text(df, "case_text")` führt `dropna`, `strip`, Mindestlänge und `drop_duplicates` aus: **24 985 → 17 920** Texte, der Index bleibt erhalten (Rückweg zur Tabelle). Für Klassifikation `filter_text(df, TEXT_COL, drop_duplicates=False, label_col=LABEL_COL)`: **24 985 → 24 809** Zeilen mit zwei Spalten. Warnung (Zelle 16): Der Default wirft Duplikate weg und liefert kein Label, bei Texten mit mehreren Labels bliebe zufällig das erste. Part 4 bereinigt deshalb selbst.
 
 ### Aufgabe 5 (L5): Wiederverwendbare Lade- und Filterfunktionen
-**Lösungsmöglichkeiten:** Code in jedem Notebook kopieren oder in ein Modul auslagern.
+**Lösungsmöglichkeiten aus der Vorlesung:** (keine feste Vorgabe der Folien, eigene Auswahl) Code in jedem Notebook kopieren oder in ein Modul auslagern.
 **Was das bedeutet:** Ein Modul wird einmal getestet und überall importiert, Kopien driften auseinander.
 **Unsere Wahl und Ergebnis (Zelle 15, `print(inspect.getsource(filter_text))` zeigt den Funktionskörper):** `nlp_utils/loading.py` mit `list_files`, `load_dataset`, `describe_dataset`, `filter_text` und `update_decisions`. Tests in `tests/test_loading.py`. Spätere Labs schreiben `from nlp_utils import load_dataset, filter_text`.
 
@@ -69,7 +69,7 @@ Encoding-Sichtprüfung (Zelle 7, Schlüssel `counts`): Die CSV lässt sich als U
 **Eigene Ergänzungen** (nicht auf den Folien, in Zelle 17 so markiert): Whitespace-Normalisierung (begründet durch viele Umbrüche in den Urteilen), Negationen behalten (`not`, `no`, `without`, `neither`; begründet durch Ergebnis (c) in Zelle 30), `12(b)` zusammensetzen (Ergebnis (a) und (e)), Snowball neben Porter.
 
 ### Aufgabe 7 (L7): In NLTK und spaCy finden und Schritt für Schritt anwenden
-**Lösungsmöglichkeiten:** NLTK: `word_tokenize`, `stopwords`, `PorterStemmer`, `WordNetLemmatizer`. spaCy: ein Aufruf `nlp(text)` mit Attributen `is_punct`, `like_num`, `is_stop`, `lemma_`, `pos_`, `ents`.
+**Lösungsmöglichkeiten aus der Vorlesung:** (keine feste Vorgabe der Folien, eigene Auswahl) NLTK: `word_tokenize`, `stopwords`, `PorterStemmer`, `WordNetLemmatizer`. spaCy: ein Aufruf `nlp(text)` mit Attributen `is_punct`, `like_num`, `is_stop`, `lemma_`, `pos_`, `ents`.
 **Was das bedeutet:** NLTK-Schritte lassen sich einzeln aufrufen und messen. spaCy bringt mehr in einem Modell mit, auch die Wortart, die für das Lemma wichtig ist.
 **Unsere Wahl und Ergebnis (Zellen 19 bis 24, Stichprobe von 1 000 der 17 920 Texte, Seed 42; spaCy auf allen Texten wäre zu langsam):**
 
@@ -87,7 +87,7 @@ spaCy-Kette: roh 549 280 / 18 016, ohne Satzzeichen 476 888, ohne Zahlen 448 718
 Was man sieht: Zahlen sind viele seltene Typen (Vokabular −21 % in Schritt 4). Stoppwörter halbieren die Tokenzahl (−48 %), das Vokabular kaum, weil es nur ca. 130 Typen sind. Stemming verkleinert am stärksten. WordNet ohne Wortart behandelt alles als Nomen und ist schwächer als spaCy. Die Tabellen sind nur grob vergleichbar: andere Stoppwortliste (**NLTK 198, spaCy 326 Wörter**) und andere Tokenisierung. NER macht Fehler auf Rechtstext: `AC` und `ALR` als ORG, `LJ` als PERSON, weil das Modell auf Nachrichten trainiert ist.
 
 ### Aufgabe 8 (L8): Wie die Reihenfolge das Ergebnis beeinflusst
-**Lösungsmöglichkeiten:** Jeder Schritt kann vor oder nach einem anderen stehen. Wir testen fünf Paare, jedes an einer Stelle aus `case_text` (Zellen 26 bis 29, Auswertung Zelle 30). Das Beispiel ist jeweils der erste Satz der Stichprobe, an dem der Effekt wirklich auftritt.
+**Lösungsmöglichkeiten aus der Vorlesung:** (keine feste Vorgabe der Folien, eigene Auswahl) Jeder Schritt kann vor oder nach einem anderen stehen. Wir testen fünf Paare, jedes an einer Stelle aus `case_text` (Zellen 26 bis 29, Auswertung Zelle 30). Das Beispiel ist jeweils der erste Satz der Stichprobe, an dem der Effekt wirklich auftritt.
 **Was das bedeutet:** Die Reihenfolge ist keine Geschmacksfrage: Wer zu früh löscht, zerstört, was ein späterer Schritt braucht.
 **Unsere Wahl und Ergebnis:**
 - **(a) Satzzeichen vor oder nach der Tokenisierung** (Text 17031): Vorher entfernt werden aus `p.` das Token `p`, aus `A.B.C.` `abc`, aus `K.B.` `kb`; danach entfernt bleiben `p.`, `a.b.c`, `k.b` als Einheit. Außerdem werden aus 2 Sätzen 1, weil die Satzgrenze fehlt.
@@ -103,7 +103,7 @@ Was man sieht: Zahlen sind viele seltene Typen (Vokabular −21 % in Schritt 4).
 **Unsere Wahl und Ergebnis (Tabelle in Zelle 31):** Whitespace-Normalisierung hilft immer. Kleinschreibung, Satzzeichen- und Zahlenentfernung helfen bei Bag-of-Words (Wortzählungen ohne Reihenfolge) und TF-IDF, schaden aber bei NER, Abkürzungen und Zitaten. Stoppwörter weg hilft bei TF-IDF und Themenmodellen, schadet bei Negation (`not entitled`), deshalb bleiben Negationen. Stemming ist schnell, aber unlesbar; Lemmatisierung lesbar, aber langsamer. Transformer-Modelle (z. B. BERT) bekommen den Rohtext und nur eine Whitespace-Normalisierung.
 
 ### Aufgabe 10 (L10): Wiederverwendbare Preprocessing-Methode
-**Lösungsmöglichkeiten:** Eine feste Pipeline oder eine konfigurierbare Funktion mit abschaltbaren Schritten.
+**Lösungsmöglichkeiten aus der Vorlesung:** (keine feste Vorgabe der Folien, eigene Auswahl) Eine feste Pipeline oder eine konfigurierbare Funktion mit abschaltbaren Schritten.
 **Was das bedeutet:** Spätere Parts brauchen unterschiedliche Varianten (Sprachmodell: Stoppwörter bleiben; Embeddings: Originalformen). Schalter statt Kopien halten das konsistent.
 **Unsere Wahl und Ergebnis (Zellen 32 bis 34, `inspect.getsource(preprocess)` zeigt die Funktion):** `preprocess` und `preprocess_series` in `nlp_utils/preprocessing.py`, jeder Schritt abschaltbar. Feste Reihenfolge nach Aufgabe 8: Whitespace → spaCy-Tokenisierung → Filter (Stoppwörter über das Lemma, Negationen bleiben) → Lemma oder Snowball-Stamm → zuletzt klein. Defaults laut `pipeline_default`: klein, ohne Satzzeichen, Zahlen behalten, ohne Stoppwörter, Negationen behalten, Lemma, kein Stemming. `lemmatize` und `stem` gleichzeitig ergibt einen `ValueError`. Tests: `tests/test_preprocessing.py`.
 Auf 200 Texten: nur Tokenisierung 105 148 Tokens / 8 309 Typen; Standard **47 272 / 6 222**; ohne Zahlen 41 653 / 5 000; Stemming statt Lemma 47 272 / 5 376.

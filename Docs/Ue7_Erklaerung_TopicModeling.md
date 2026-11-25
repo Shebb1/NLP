@@ -9,7 +9,7 @@
 
 ## Kurz erklärt: die Fachbegriffe dieses Parts
 - **Topic:** eine Verteilung über Wörter. Die wahrscheinlichsten Wörter eines Topics lesen wir als Thema (Folie 21). Jedes Dokument ist eine Mischung aus Topics (Folie 22).
-- **LDA (Latent Dirichlet Allocation):** ein Modell, das jedes Dokument als Mischung von K Topics erzeugt. Es wird per **Variational Inference** (online, Folie 65) oder Gibbs-Sampling (Folien 46 bis 64) angepasst.
+- **LDA (Latent Dirichlet Allocation):** ein Modell, das jedes Dokument als Mischung von K Topics erzeugt. Es wird per **Variational Inference** (online, Folie 65) oder Gibbs-Sampling (Folien 46 bis 65 behandeln das Training) angepasst.
 - **K:** die Zahl der Topics, vorab zu wählen. **alpha, eta:** Dirichlet-Priors, die steuern, wie gemischt Dokumente und wie breit Topics sind (Folien 36 bis 38).
 - **Coherence:** misst, ob die Top-Wörter eines Topics zusammengehören (Folie 92 nennt Coherence allgemein). **c_v** ist die Variante aus gensim: Schiebefenster über die Texte, normalisierte gemeinsame Vorkommen, Kosinus. Hoch = die Wörter gehören zusammen.
 - **Held-out-Bound:** wie gut das Modell Val-Dokumente erklärt, die es nie gesehen hat (je größer, desto besser).
@@ -76,7 +76,7 @@
 - **(c) Was sagt das Verfahren über den Datensatz, wo setzt man es ein?** Der Datensatz besteht aus Urteilsausschnitten vieler Rechtsgebiete, die LDA ohne Labels als lesbare Topics findet, während die Klassen darin kaum sichtbar sind. Einsetzen würde man es zur **Exploration** eines unbekannten Korpus, zur **Suche ähnlicher Urteile** und zur **Vorsortierung** nach Rechtsgebiet, nicht zur Vorhersage der Zitierrolle. Die Klassen beschreiben, *wie* ein Urteil verwendet wird, die Topics, *wovon* der Text handelt.
 
 ## Aufgabe 4: Verschiedene Themenzahlen K ausprobieren
-**Lösungsmöglichkeiten:** kleines K (grobe Gebiete) gegen großes K (feine Topics), Maße je K vergleichen.
+**Lösungsmöglichkeiten aus der Vorlesung:** (keine feste Vorgabe der Folien, eigene Auswahl) kleines K (grobe Gebiete) gegen großes K (feine Topics), Maße je K vergleichen.
 **Was das bedeutet:** Es gibt kein „richtiges“ K, die Maße widersprechen sich.
 **Unsere Wahl und Ergebnis (Zellen 20 bis 24, 3 Seeds je K):**
 

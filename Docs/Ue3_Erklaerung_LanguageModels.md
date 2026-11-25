@@ -35,7 +35,7 @@
 **Variante `lm`:** Stoppwörter und Vollformen bleiben, weil ein Sprachmodell den Satzbau modelliert; Wendungen wie `pursuant to` sind der Inhalt. Das weicht bewusst vom Standard-Preprocessing aus Part 2 ab.
 
 ## Aufgabe 3 (L3): N-Gramme mit hoher und niedriger Wahrscheinlichkeit
-**Lösungsmöglichkeiten:** Rangliste nach Zählung oder nach bedingter Wahrscheinlichkeit, je für Unigramme und Bigramme, und die ungesehenen Fälle getrennt betrachten.
+**Lösungsmöglichkeiten aus der Vorlesung:** (keine feste Vorgabe der Folien, eigene Auswahl) Rangliste nach Zählung oder nach bedingter Wahrscheinlichkeit, je für Unigramme und Bigramme, und die ungesehenen Fälle getrennt betrachten.
 **Was das bedeutet:** Hohe Wahrscheinlichkeit zeigt, was das Modell „sicher“ weiß, niedrige, wo es kaum Belege hat. Ungesehenes bekommt nur durch die Glättung etwas.
 **Unsere Wahl und Ergebnis (Zellen 5 und 6, Variante mit Marker):**
 - **Hoch, Unigramme:** `the` 0,082, `of` 0,042, `to` 0,032, `in` 0,025, `that` 0,020. Funktionswörter.
@@ -62,7 +62,7 @@
 **Kontrollen (Zelle 9):** Die Wahrscheinlichkeiten über das Vokabular summieren sich zu 1 (gesehener Kontext `the` und ungesehener `</s>`, Toleranz 10⁻⁶), die Train-Perplexität (64,8) liegt unter der Test-Perplexität (156,9), und λ = 0 ergibt exakt Unigram Add-1 (722,399).
 
 ## Aufgabe 5 (L5, optional): Vergleich mit `nltk.lm`
-**Lösungsmöglichkeiten:** NLTK bringt fertige Sprachmodelle mit (`nltk.lm`).
+**Lösungsmöglichkeiten aus der Vorlesung:** (keine feste Vorgabe der Folien, eigene Auswahl) NLTK bringt fertige Sprachmodelle mit (`nltk.lm`).
 **Was das bedeutet:** Es wäre eine Gegenprobe der eigenen Rechnung.
 **Unsere Wahl und Ergebnis:** **nicht umgesetzt**, weil die Aufgabe optional ist. Die eigene Rechnung ist über die Kontrollen in Aufgabe 4 geprüft.
 

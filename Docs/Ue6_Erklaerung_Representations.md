@@ -23,7 +23,7 @@
 **Unsere Wahl und Ergebnis (Zellen 2, 3):** gensim 4.4.0 (neu in `environment.yml` und `pyproject.toml`), vortrainiertes **`word2vec-google-news-300`**. `api.info` meldet **3 000 000** Einträge mit je 300 Dimensionen (die Zahl stammt aus dieser Ausgabe, nicht aus einer Folie).
 
 ## Aufgabe 2: Embedding laden und mit Wortähnlichkeiten experimentieren
-**Lösungsmöglichkeiten aus der Vorlesung:** `similarity()` (Kosinus), `most_similar()`, Vektorrechnung wie `König − Mann + Frau` (Folien 64/65), OOV (Folie 68).
+**Lösungsmöglichkeiten aus der Vorlesung:** `similarity()` (Kosinus), `most_similar()`, Vektorrechnung mit Wortvektoren (Folien 64/65), OOV (Folie 68).
 **Was das bedeutet:** Wenn die Vektoren Bedeutung tragen, stehen verwandte Wörter nah beieinander und Beziehungen lassen sich addieren und subtrahieren.
 **Unsere Wahl und Ergebnis (Zellen 5 bis 9, nur Wörter aus unserem Datensatz, aus Train abgeleitet; die Folienbeispiele zeigen nur die Art der Prüfung):**
 - One-hot: Kosinus zwischen allen verschiedenen Wörtern 0. word2vec: *Court*/*Tribunal* **0,66**, *applicant*/*application* **0,56**, *case*/*evidence* **0,42**.
@@ -32,7 +32,7 @@
 - **OOV (Folie 68):** Fundstellen-Kürzel (`NSWLR`, `ATPR`), Fallnamen (`GPEL`) und britische Schreibweisen (`favour`, `offence`) haben keinen Vektor.
 
 ## Aufgabe 3: Eingaben des Part-5-Netzes durch word2vec ersetzen, Dokumentvektor als Mittelwert (oder Matrix)
-**Lösungsmöglichkeiten:** **Mittelwert** der Wortvektoren (ein Vektor fester Länge je Dokument) oder eine **Matrix** aus allen Wortvektoren; dazu ob das Embedding danach nachtrainiert wird (Folien 75, 77/78).
+**Lösungsmöglichkeiten aus der Vorlesung:** (Folien 75, 77/78 nennen nur das Nachtrainieren; Mittelwert gegen Matrix nennt das Lab) **Mittelwert** der Wortvektoren (ein Vektor fester Länge je Dokument) oder eine **Matrix** aus allen Wortvektoren; dazu ob das Embedding danach nachtrainiert wird (Folien 75, 77/78).
 **Was das bedeutet:** Der `MLPClassifier` erwartet einen Eingabevektor fester Länge. Eine Matrix mit je Dokument anderer Zeilenzahl passt nicht hinein, und die Unterlagen zeigen kein Netz für Matrix-Eingaben.
 **Unsere Wahl und Ergebnis (Vorab-Entscheidungen und Zellen 10 bis 13):**
 

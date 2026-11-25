@@ -2,7 +2,7 @@
 
 Datensatz: Kaggle *legal-text-classification-dataset* (australische Gerichtsurteile, die andere Fälle zitieren). Text: `case_text`, Label: `case_outcome` (10 Klassen, in Part 4 bis 7 auf 7 reduziert). Einzige Datenquelle der Reihe.
 
-**Quellen dieser Datei:** `Docs/Ue1`, `Ue3`, `Ue4`, `Ue5`, `Ue6`, `Ue7` (je Part), die Entscheidungsdateien `results/files/part2_decisions.json` bis `part7_decisions.json`, die gespeicherten Notebook-Outputs in `results/` (inklusive Vorabprüfungen) und `README.md`. Die Foliensätze 01 bis 06 (Einführung/Preprocessing, Language Modeling, Naive Bayes, Neuronale Netze, Representations, Topic Modeling) mit je Vorlesung, Lab und Summary wurden gelesen; Foliennummern stehen so in den Docs.
+**Quellen dieser Datei:** `Docs/Ue1`, `Ue3`, `Ue4`, `Ue5`, `Ue6`, `Ue7` (je Part), die Entscheidungsdateien `results/files/part2_decisions.json` bis `part7_decisions.json`, die gespeicherten Notebook-Outputs in `results/` (inklusive Vorabprüfungen) und `README.md`. Grundlage sind die Foliensätze 01 bis 06 (Einführung/Preprocessing, Language Modeling, Naive Bayes, Neuronale Netze, Representations, Topic Modeling) mit je Vorlesung, Lab und Summary. Die Lab-Aufgaben wurden im Lab-PDF nachgelesen; die Foliennummern der Vorlesung stammen aus den Notebook-Texten und dem Phase-2-Playbook und sind nicht einzeln gegen die (als Bilder vorliegenden) Folien geprüft.
 
 **Aufbau jedes Parts in dieser Datei:** Aufgabe (Lab) → Lösungsmöglichkeiten aus der Vorlesung → Bedeutung → unsere Wahl mit Zahl. Die Ausführung steht im jeweiligen `UeX`-Doc, die Zellnummern im Notebook.
 
@@ -70,6 +70,18 @@ Quelle: `Docs/Ue1_…`, Lab `12-IntroductionPreproc_Lab` (Folien 2, 16, 17), Vor
 | L9 nützlich/schädlich | – | Preprocessing hängt am Zweck | Tabelle im Notebook; Transformer bekommen Rohtext |
 | L10 wiederverwendbare Funktion | feste Pipeline oder Schalter | spätere Parts brauchen Varianten | `preprocess`; 200 Texte: 105 148 → 47 272 Tokens, Vokabular 8 309 → 6 222 |
 
+**Prüfungen und Ergebnisse (Zellen 7, 10, 15, 20 bis 22, 33):**
+
+| Schritt | Was | Ergebnis |
+|---|---|---|
+| Encoding (Z7) | `&amp;`, `&#`, U+FFFD zählen | 5 772 / 1 152 / 0 Zeilen |
+| Statistik (Z10, Z12) | Labels, Längen, Vokabular | `cited` 48,9 %, `referred to` 17,5 %; Median 244 Wörter; 11,3 Mio. Tokens, 135 504 Wörter, 35 % nur einmal |
+| Filter (Z15) | `filter_text` | 24 985 → 17 920 |
+| NLTK-Kette (Z20, 1 000 Texte) | Tokens / Vokabular | roh 549 143 / 20 124; ohne Zahlen 447 792 / 14 385; ohne Stoppwörter 233 639 / 14 256; Porter 9 844; WordNet 13 003 |
+| spaCy (Z22) | Tokens / Vokabular | ohne Stoppwörter 217 185 / 15 005; mit Lemma 217 185 / 12 780 |
+| NER (Z23) | Eignung für Rechtstext | `AC`, `ALR` als ORG, `LJ` als PERSON (Modell auf Nachrichten trainiert) |
+| `preprocess` (Z33, 200 Texte) | Varianten | 105 148 / 8 309; Standard 47 272 / 6 222; ohne Zahlen 41 653 / 5 000; Stemming 47 272 / 5 376 |
+
 **Zählweise der Duplikate:** 7 064 überzählige Zeilen im Rohdatensatz (inklusive NaN-Zeilen, `describe_dataset`), 6 889 ohne NaN (24 809 − 17 920, Part 4), 1 014 *verschiedene* Texte mit Label-Konflikt. Die Einheiten sind verschieden, es gibt keinen Widerspruch.
 
 **Feste Reihenfolge der Funktion:** Whitespace → spaCy-Tokenisierung → Filter (Stoppwörter über das Lemma, `NEGATIONS` bleiben) → Lemma oder Snowball-Stamm → ganz zuletzt klein. Begründung: Aufgabe L8. `lemmatize` und `stem` zugleich → `ValueError`. Tests: `tests/test_preprocessing.py`.
@@ -107,6 +119,20 @@ Quelle: `Docs/Ue4_…`, Vorlesung *4. Classification I* (Folien 37/38, 46, 47, 5
 | A2 Top-1000-Wörter | global oder pro Klasse | Features des Bag-of-Words (37/38) | **global**: Makro-F1 0,245 gegen 0,241; 916 von 1 000 Wörtern gleich |
 | A3 Naive Bayes, OOV, leere Samples | die vier Schritte der Folie 50; verwerfen oder `<UNK>` (46); Laplace (47); Log (53) | Produkt unterläuft auf 0, ohne Glättung hat Ungesehenes −∞ | verwerfen (30,1 % OOV, 0,245 gegen 0,242); 0 leere Samples (Prior `cited` vorgeführt); Log (Produkt 0,183, 42,7 % Underflow); Laplace +1 (ohne: 0,090) |
 | A4 Test, Maße, Analyse | Accuracy, Precision, Recall, F1, Makro/Mikro (59 bis 64), „Is this a good model?“ (66) | Accuracy täuscht bei Unbalance | Accuracy 0,312, **Makro-F1 0,223**; „immer `cited`“ 0,447 / 0,088; Verwechslung `cited` → `referred to` 124 |
+
+**Durchgeführte Prüfungen (Val):**
+
+| Prüfung | Frage | Ergebnis | Entscheidung |
+|---|---|---|---|
+| P1 | Sind die Labels da? | `case_outcome`: 0 NaN, 10 Klassen; `case_text`: 176 NaN | Spalte direkt als Label |
+| P2 | Duplikate, Widersprüche (Leakage) | 6 889 überzählige Zeilen, 1 014 Texte mit mehr als einem Label | Widersprüche raus, Rest auf ein Exemplar → 16 906 Texte |
+| P3 | Reicht ein Zufallssplit? | größte Abweichung eines Klassenanteils 1,31 Prozentpunkte (`cited`) | Zufallssplit 80/10/10, Seed 42 |
+| P4 | Alle 10 Klassen? | `affirmed`, `approved`, `related`: 14, 9, 8 Val-Beispiele, Precision 0,05 bis 0,16 | weglassen → 7 Klassen |
+| P5 | Top-1000 global oder pro Klasse? | Makro-F1 0,245 gegen 0,241; 916 von 1 000 gleich | global |
+| P6 | Wörter außerhalb der 1 000 | 30,1 % OOV; verwerfen 0,245, `<UNK>` 0,242 | verwerfen |
+| P7 | Leere Samples | 0 in Train, Val, Test; Prior-Fall mit leerer Liste vorgeführt (`cited`) | keine Sonderbehandlung |
+| P8 | Log oder Produkt? | Produkt: 42,7 % Underflow, Makro-F1 0,183 | Log |
+| P9 | Laplace oder keine Glättung? | ohne: für alle Dokumente `cited`, Accuracy 0,464, Makro-F1 0,090 | Laplace +1 |
 
 Von Hand umgesetzt, weil Folie 50 die vier Schritte vorgibt und sie so sichtbar werden. Die Formeln prüft `tests/test_classification.py` (`test_naive_bayes_hand_example`) an einem eigenen Mini-Beispiel.
 **Manuelle Analyse:** An 8 Beispielen entscheiden Themenwörter (`fair`, `reasonable`, `bias` für `applied`); ein oft wiederholtes Wort trägt viel zur Summe bei. Die Top-Wörter sind in allen Klassen fast gleich (`not`, `v`, `court`): Das begrenzt das Ergebnis.
@@ -156,7 +182,18 @@ Quelle: `Docs/Ue6_…`, `part6_decisions.json`, Vorlesung *6. Representations* (
 | 3 Netz mit Embeddings | Mittelwert oder Matrix; nachtrainieren (75, 77/78) | feste Eingabelänge nötig | **Mittelwert**, 300 statt 1 000 Eingänge (61), **56 007** Parameter; alpha 0,0001 (alpha 1,0 → nur `cited`, 0,090); Originalformen |
 | 4 Vergleich und Beispiele | Klassen als Summe der Dokumentvektoren (27/28, 36/37) | Kosinus der Klassen-Mittelwerte | Test (5 Seeds) 0,383 ± 0,018 / **0,259 ± 0,013**; nur word2vec richtig 247, nur Part 5 richtig 351 |
 
-**Vorab-Prüfungen (Val):** V3: Abdeckung 83,5 % (A, Lemma klein) gegen 88,4 % (B, Originalformen); V4 Mittelwert statt Matrix; V5 alpha 1,0 bricht ein; V6 alpha 0,0001: 0,260, 0,01: 0,259, 0,1: 0,251, 1,0: 0,090; V7 Std 0,0119; V8 Token-Quelle A 0,260 gegen **B 0,274** (Vorsprung 0,0147, knappste Entscheidung).
+**Vorab-Prüfungen (Val):**
+
+| Prüfung | Frage | Ergebnis | Entscheidung |
+|---|---|---|---|
+| V1 | Projektstand | Part-5-Netz reproduziert (Val 0,4473 / Makro-F1 0,3159) | Splits, Klassen, Netz übernehmen |
+| V2 | Wie sieht das Embedding aus? | 3 Mio. Einträge × 300, Groß/Klein unterschieden, nicht lemmatisiert | laden wie im Lab |
+| V3 | Welche Tokens findet word2vec? | A (Lemma, klein) 83,5 %, B (Originalformen) 88,4 % der Vorkommen; es fehlen Zahlen und Kürzel (`hca`, `fca`) | Wahl in V8 |
+| V4 | Mittelwert oder Matrix? | Mittelwert: 300 Werte, etwa −0,3 bis +0,3 | Mittelwert, OOV überspringen |
+| V5 | Part-5-Netz unverändert? | mit alpha 1,0 nur `cited` (0,090) | alpha neu wählen |
+| V6 | alpha | 0,0001: 0,260 · 0,01: 0,259 · 0,1: 0,251 · 1,0: 0,090 | 0,0001 |
+| V7 | Seed-Streuung | Std 0,0119 (5 Seeds) | Schwelle für V8 |
+| V8 | Token-Quelle | A 0,260, B 0,274 (Vorsprung 0,0147) | B, knappste Entscheidung |
 **Test-Ergebnis:** word2vec liegt über Naive Bayes (0,223), aber 0,018 unter dem Part-5-Netz (0,277), mehr als eine Seed-Std. Train-Accuracy 0,97.
 **Manuelle Analyse:** Test 1108 (`applied`): der Mittelwert über viele inhaltliche Wörter trifft die Klasse, das Part-5-Netz nicht. Test 124 (`cited`): 18 Tokens, Fallnamen sind OOV, das Zitiermuster „See, for example“ geht im Mittelwert verloren. Median 127 Wörter je Dokument; Klassen-Mittelwerte Kosinus 0,995 bis 0,9995; Dokument zu eigenem Mittelwert 0,869 gegen fremdem 0,867.
 **Deutung als Hypothese:** Der Mittelwert der Wort-Embeddings erfasst vor allem das Thema, nicht die Zitierart; Part 7 prüft das (NMI). Einschränkung: Das Part-5-Netz ist stärker getunt als das word2vec-Netz. Nicht getestete Alternativen: fastText gegen OOV (72), doc2vec statt Mittelwert (73), GloVe (71).
@@ -176,7 +213,22 @@ Quelle: `Docs/Ue7_…`, `part7_decisions.json`, Vorlesung *7. Topic modeling* (F
 | 3 Interpretation | Top-Wörter lesen (85), Coherence (85 bis 92) | Lesbarkeit zählt mehr als eine Zahl | lesbar: Insolvenz 0,662, Migration 0,604; schwach: Vertragsauslegung 0,354; **NMI 0,007 / 0,021**; logistische Regression auf Themenanteilen 0,154 gegen 0,090 (Val) |
 | 4 verschiedene K | – | kein „richtiges“ K | c_v 0,437 / 0,481 / 0,492 für K = 7 / 15 / 30; Bound −7,368 / −7,481 / −7,615 |
 
-**Vorab-Prüfungen:** V1 11 % Nicht-Wörter, 10 % Kurztokens, 2 % Fundstellen-Kürzel (32); V2 Rauschpegel; V3 Variante C (c_v gleich, Rauschwörter in den Top-10 13,7 % / 6,7 % / 0 %; Wörterbuch 6 522 → 5 307); V4 `no_below=20`, `no_above=0.5` (`no_below=5` ergibt NaN); V5 `passes=20`; V6 `alpha="auto"`; V7 c_v Hauptmaß; V8 K = 15 (kleinstes im Band 15 bis 30); V9 NMF 0,472 gegen LDA 0,481 (LDA 20 Durchläufe 246 s, NMF 5 Durchläufe 18 s, nicht direkt vergleichbar); V10 `pcoa` scheitert, `mmds` läuft.
+**Vorab-Prüfungen:**
+
+| Prüfung | Frage | Ergebnis | Entscheidung |
+|---|---|---|---|
+| V1 | Was steckt in den Tokens? | 11 % Nicht-Wörter, 10 % Kurztokens, 2 % Fundstellen-Kürzel (32) | Bereinigung prüfen |
+| V2 | Rauschpegel | c_v ± 0,0226, Val-Bound ± 0,0102 | Schwellen |
+| V3 | Welche Tokens? | c_v gleich (0,445 / 0,450 / 0,447); Rauschwörter in den Top-10 13,7 % / 6,7 % / 0 %; Wörterbuch 6 522 → 5 307 | Variante C |
+| V4 | Wörterbuch-Filter | `no_above=0.3` 0,469 gegen 0,447 (im Rauschen); `no_below=5` ergibt NaN | `no_below=20`, `no_above=0.5` |
+| V5 | Durchläufe | Bound −7,566 (1) bis −7,385 (20) | `passes=20` |
+| V6 | alpha, eta | kein Vorteil über dem Rauschpegel | `alpha="auto"` |
+| V7 | Maß | c_v steigt bis K = 30, c_npmi Maximum bei K = 15 | c_v Hauptmaß |
+| V8 | K | c_v 0,354 (K = 2) bis 0,492 (K = 30), Band K = 15 bis 30 | K = 15 |
+| V9 | LDA oder NMF? | NMF 0,472, LDA 0,481 (LDA 20 Durchläufe 246 s, NMF 5 Durchläufe 18 s, nicht vergleichbar) | LDA |
+| V10 | pyLDAvis | `pcoa` scheitert, `mmds` läuft | `mmds` |
+
+**Korpus (V1, Haupt-Notebook):** nach der Bereinigung 5 307 Wörter, 2,18 Mio. Tokens (Ø 164 je Dokument), kein leeres Dokument; Topic-Überlappung (Jaccard) 0,024; Topics je Dokument 2,8; K-Tabelle: u_mass −1,43 / −1,59 / −1,84 für K = 7 / 15 / 30.
 **Rauschwörter 0 %** gilt per Konstruktion (die Bereinigung entfernt genau diese Wörter) und ist eine Kontrolle, kein Qualitätsmaß. Echte Reste in den Topics: `amp` (HTML-Rest, laut Part 2 in 3 713 Texten, Topic 8) und `pty`.
 **Stabilität:** Kosinus zugeordneter Topics zwischen Seeds 0,71 bis 0,73, 8 von 15 Topics stabil. **Klassen:** In jedem dominanten Topic ist `cited` die häufigste Klasse (41 bis 51 % gegen 45 %); `discussed` im Steuer-Topic 13 % gegen 5 %. **Karte:** Wettbewerb (6) und Marken (13) sowie Migration (1) und Beweisprivileg (10) liegen nah, Rechtsmittel (0), Schadensersatz (8) und Native Title (9) abseits.
 **K:** c_v steigt mit K, der Held-out-Bound hat sein Maximum bei K = 3 bis 5, liegt bis K = 7 im Rauschen und fällt ab K = 10 ab; K = 15 ist das kleinste K im Rauschband, K = 7 reicht für einen Überblick. Von K = 15 zu K = 30 spalten sich 10 der 15 Topics auf.
