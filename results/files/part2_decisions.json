@@ -12,7 +12,8 @@
   "texts_over_20000_chars": 249,
   "texts_with_amp": 3713,
   "texts_with_amp_rows": 5772,
-  "texts_with_html_entity_hash": 1152,
+  "texts_with_html_entity_hash": 858,
+  "texts_with_html_entity_hash_rows": 1152,
   "texts_with_replacement_char": 0
  },
  "pipeline_default": {
@@ -36,7 +37,7 @@
    "lower": false
   }
  },
- "preprocessing_sha256": "108a41c2284c6a86875d050bc2e42c5a3e50d3551dd1b4763aba9fa8b18dafe7",
+ "preprocessing_sha256": "4dabaf4245076183049e65eed428fc1d95235601deb609a654750444fab4ad8e",
  "spacy_model": {
   "name": "en_core_web_sm",
   "version": "3.8.0",
@@ -152,5 +153,6 @@
    "verweise_ohne_zahlen": 0.0
   }
  },
- "begruendung": "Seed 42 und Split bleiben in Part 4 (load_part4_splits). Part 2 liefert Zaehlungen und die Preprocessing-Defaults; preprocessing.py unveraendert, der Hash dient Part 4 als Kontrolle. Standardvariante: Lemma, Stopwoerter weg, Negation behalten, Zahlen behalten; lm: nur Satzzeichen weg; orig: Gross-/Kleinschreibung und Wortform erhalten (Part 6)."
+ "begruendung": "Seed 42 und Split bleiben in Part 4 (load_part4_splits). Part 2 liefert Zaehlungen und die Preprocessing-Defaults; preprocessing.py unveraendert, der Hash dient Part 4 als Kontrolle. Standardvariante: Lemma, Stopwoerter weg, Negation behalten, Zahlen behalten; lm: nur Satzzeichen weg; orig: Gross-/Kleinschreibung und Wortform erhalten (Part 6).",
+ "preprocessing_sha256_method": "sha256 ueber Dateibytes mit CRLF->LF normalisiert"
 }
