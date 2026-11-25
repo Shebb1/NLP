@@ -45,6 +45,10 @@
  },
  "sample": {
   "n_texts": 1000,
+  "stopwords": {
+   "nltk": 198,
+   "spacy": 326
+  },
   "nltk": {
    "1 roh (word_tokenize)": {
     "Tokens": 549143,
