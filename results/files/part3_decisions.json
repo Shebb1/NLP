@@ -1,0 +1,42 @@
+{
+ "n_texts": 3000,
+ "split": {
+  "train": 2400,
+  "test": 600,
+  "anteil_train": 0.8
+ },
+ "min_count": 2,
+ "vocab_size": 16014,
+ "oov_rate_test": 0.0237,
+ "variant": "lm",
+ "marker": true,
+ "lambda": 0.8,
+ "ppl": {
+  "Unigram MLE | Marker nein": 721.67,
+  "Unigram Add-1 | Marker nein": 723.18,
+  "Bigram MLE | Marker nein": null,
+  "Bigram Add-1 | Marker nein": 964.5,
+  "Bigram Add-0.01 | Marker nein": 219.74,
+  "Bigram Interp. λ=0.8 (Held-out) | Marker nein": 156.4,
+  "Unigram MLE | Marker ja": 720.89,
+  "Unigram Add-1 | Marker ja": 722.4,
+  "Bigram MLE | Marker ja": null,
+  "Bigram Add-1 | Marker ja": 966.59,
+  "Bigram Add-0.01 | Marker ja": 220.58,
+  "Bigram Interp. λ=0.8 (Held-out) | Marker ja": 156.94
+ },
+ "unseen_bigram_rate": {
+  "ohne_marker": 0.1536,
+  "mit_marker": 0.154
+ },
+ "headline": {
+  "Unigram": 720.9,
+  "Bigram interpoliert": 156.9
+ },
+ "eigene_ergaenzungen": [
+  "Add-k (k=0,01)",
+  "lineare Interpolation (λ auf Held-out)",
+  "Backoff (Folie 48) nicht umgesetzt"
+ ],
+ "begruendung": "Variante lm aus Part 2 (Vollformen, Stoppwörter bleiben), weil ein Sprachmodell den Satzbau modelliert. Mit Satzmarkern <s> und </s> (Vorlesung), Headline ist die Marker-Variante. 3 000 von 17 920 eindeutigen Texten wegen der spaCy-Laufzeit, Lab-Folie 9 erlaubt eine dokumentierte Reduktion. MIN_COUNT 2 (Wörter mit Häufigkeit 1 werden <UNK>). Interpolation ist unsere Ergänzung zu Laplace (Folie 47), λ auf 10 % Held-out der Trainingstexte gewählt, nicht auf dem Testteil."
+}
