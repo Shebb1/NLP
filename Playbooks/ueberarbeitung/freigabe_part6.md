@@ -28,7 +28,8 @@ Am Notebook wurde in der Schlussprüfung nichts geändert, deshalb kein Neulauf.
 
 ## Hinweise (kein Freigabe-Hindernis)
 
-- Die Foliennummern im Text (61, 68, 71 bis 73, 75, 77 u. a.) konnte ich nicht an der Vorlesungs-PDF nachlesen (kein PDF-Werkzeug für die 4-MB-Datei in dieser Umgebung). Sie stimmen mit `pruefbericht_part6.md` und `Pruefbericht_Gesamt.md` überein, deren Prüfer die Folien gelesen haben. Nur die Lab-Folie habe ich selbst gelesen.
+- Die Foliennummern im Text (61, 68, 71 bis 73, 75, 77 u. a.) konnte ich nicht an der Vorlesungs-PDF nachlesen (kein PDF-Werkzeug für die 4-MB-Datei in dieser Umgebung). Abgeglichen habe ich nur gegen andere Projektdateien: 71 bis 73 stehen so in `pruefbericht_part6.md` und `Pruefbericht_Gesamt.md`, 75 und 77 nur in `Phase2_Playbook.md`; 61 und 68 sind ungeprüft. Selbst gelesen habe ich nur die Lab-Folie. Offen für eine Sichtprüfung an der PDF.
+- Aufgabe 3 „Modell aus Part 5 wiederverwenden“: `hidden_layer_sizes`, `activation`, `learning_rate_init` und `max_iter` sind in `part6_decisions.json` und `part5_decisions.json` gleich ([128, 64, 128], relu, 0,001, 200). Nur alpha weicht ab (0,0001 statt 1,0), begründet im Vorab-Notebook (V5/V6) und in Z24 genannt.
 - Z24 formuliert „Die Klasse eines Zitats hängt an der Rolle des zitierten Urteils, nicht am Thema des Textes“ als Aussage direkt vor der markierten Hypothese. Das ist die Definition der Klassen im Datensatz und keine Messung; die eigentliche Deutung (Mittelwert erfasst das Thema) ist als Hypothese gekennzeichnet.
 - Z1 druckt `DEC` ohne `results`, weil die Datei zu Beginn dieses Laufs den Schlüssel noch nicht hatte. Bei einem weiteren Lauf wäre der Ausdruck länger, die Zahlen blieben gleich.
 - Seed 42 (Vergleich auf Einzelbeispielen) gehört nicht zu den fünf Seeds 0 bis 4 der Mittelwerte. Das Notebook weist beide Zeilen getrennt aus.
