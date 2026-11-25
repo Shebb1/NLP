@@ -16,13 +16,13 @@ Ausgangsstand war der gepushte Commit 7607260 („WIP: Pause“, drei kleine Doc
 | Folie 6 (Quellzeile); Fragen 5 und 11; Ue3-Kopf; Gesamtübersicht §3 | „Vorlesung 2“ bzw. Ordnername `02 - Language modeling` | „Vorlesung 3“ bzw. *3. Language Modeling* | Alle anderen Parts zählen nach Titelfolie und Dateiname (4 bis 7). Language Modeling ist dort Nummer 3, nur der Ordner heißt 02. Wer „Vorlesung 2, Folie 47“ nachschlägt, landet sonst im falschen Foliensatz |
 | Gesamtübersicht Kopf; Prüfungsfragen Kopf | – | Zuordnung „Vorlesung n“ ↔ PDF | macht die Zählweise einmal ausdrücklich |
 | Gesamtübersicht Kopf | „als Stichprobe … nachgeschlagen (Part 2, 4, 5, 6, 7)“ | Umfang der Prüfung und Verweis auf diese Datei | Der Satz stand schon im WIP-Commit; belegt ist er erst durch die Liste unten |
-| Ue7 Aufgabe 3 | deutscher Satz in Anführungszeichen mit „Folie 85“ | Wortlaut der Folie („What makes a topic (model) good?“) plus eigene Aussage | Das Zitat stand so nicht auf der Folie |
+| Ue7 Aufgabe 3; Frage 10 | deutscher Satz in Anführungszeichen mit „Folie 85“ | Wortlaut der Folie („What makes a topic (model) good?“) plus eigene Aussage | Das Zitat stand so nicht auf der Folie |
 
 PPTX mit dem System-Python neu gebaut (im nlp-Env fehlt `pptx`). Geändert haben sich nur drei Quellzeilen, die Grafiken sind bytegleich.
 
 ## Vorlesungsfolien nachgeschlagen (Text der PDFs, `pdftotext`)
 
-Die PDFs haben eine Textebene. Nachgeschlagen wurde jede einzeln genannte Folie, bei Bereichen Anfang, Ende und Stichproben. Keine Abweichung.
+Die PDFs haben eine Textebene. Nachgeschlagen wurde jede einzeln genannte Folie, bei Bereichen Anfang, Ende und Stichproben. Wo ein Doc eine bestimmte Aussage an eine Folie hängt, ist der ganze Folientext gelesen (Laplace-Formel 47, „common to use log“ 53, Makro/Mikro 62, „Is this a good model?“ 66, die vier Abhilfen auf 60, „all imports and setup at the top“ Lab 9). Folie 68 von `6-Representations` hat als Text nur „Embeddings are static“; als Bild zeigt sie einen `KeyError` für ein unbekanntes Wort, der OOV-Bezug stimmt also. `freigabe_part6.md` hatte diese Foliennummern noch nicht an der PDF prüfen können, das ist hiermit nachgeholt. Keine Abweichung.
 
 - `12-IntroductionPreproc`: 62, 73 bis 78, 91. Lab: 2, 9, 16, 17. `2-Preprocessing_Summary`: Abschnitte 3.2, 4.1, 4.2, 5, 6.1 bis 6.4.
 - `3-LanguageModeling`: 47 bis 49, 55, 56, 60, 62, 66. Lab: 2.
@@ -49,6 +49,7 @@ Die PDFs haben eine Textebene. Nachgeschlagen wurde jede einzeln genannte Folie,
 
 ## Hinweise (kein Freigabehindernis)
 
+- **Folie 14 ohne Vorher-Nachher-Topic (Abweichung vom Playbook, akzeptiert):** Das Playbook wollte „13,7 % → 0 %“ durch ein Vorher-Nachher-Beispiel eines Topics ersetzen. Die Varianten A, B, C aus V3 haben verschiedene Wörterbücher (`Part7_Vorabpruefung.ipynb`, Zellen 9, 13, 16), und ihre Topics sind einander nicht zugeordnet; „dasselbe Topic vorher und nachher“ gibt es deshalb nicht als Messwert. Die Folie nennt stattdessen das Wörterbuch 6 522 → 5 307 und die Reste `amp` und `pty`. Der Zweck der Vorgabe (keine Kennzahl, die per Konstruktion 0 ist) ist erfüllt.
 - **Rundung:** c_v 0,481 (JSON 0,4804967) und NMI 0,009 bei K = 30 (JSON 0,0084882) folgen dem Markdown von Part 7. Streng gerundet wären es 0,480 und 0,008. Die Korrektur gehört in Part 7, Zellen 7 und 24, und zieht dann Ue7, Gesamtübersicht, Folien 14/15 und G8 nach. Stand in `logs/S12_ausnahmen.md`.
 - **`check_zahlen.py` ist ein schwacher Test:** Eine Zahl gilt als belegt, wenn sie zu irgendeiner Quellzahl passt, auch mal 100 oder durch 100; ganze Zahlen unter 1 000 prüft es nicht. Der Fehler 0,241 lief deshalb durch. Der Handvergleich oben ersetzt das für diesen Stand.
 - **Vortragsdauer:** Die Notizen haben rund 1 700 Wörter, davon 1 630 in den 20 Minuten. Das sind etwa 82 Wörter je Minute und damit eher ruhig. Sicher zeigt es nur ein Probevortrag.
