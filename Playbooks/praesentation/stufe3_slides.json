@@ -52,7 +52,7 @@
     ],
     "chart": "G2",
     "notes": "[2:45-3:45] Part 2 ist das Preprocessing. An 1 000 Texten haben wir jeden Schritt einzeln gemessen. Das Diagramm zeigt die NLTK-Kette: Der Rohtext hat 549 143 Tokens und 20 124 Typen, ohne Satzzeichen 476 547, ohne Zahlen 447 792, ohne Stoppwörter noch 233 639 Tokens bei 14 256 Typen. spaCy ist eine eigene Kette mit anderer Stoppwortliste, 326 statt 198 Wörter: Mit Lemma kommen wir auf 217 185 Tokens und 12 780 Typen. Wir nehmen spaCy für die Funktion, weil WordNet ohne Wortart alles als Nomen behandelt. Negationen behalten wir bewusst, denn not entitled bedeutet etwas anderes als entitled. Die Funktionen liegen zentral in nlp_utils. Aber: Die Reihenfolge der Schritte ist nicht egal.",
-    "source": "Notebook Part 2, Zellen 20 bis 22; Vorlesung 1, Folien 74 bis 77"
+    "source": "Notebook Part 2, Zellen 20 bis 22; Vorlesung 2, Folien 74 bis 77"
   },
   {
     "nr": 5,
@@ -66,7 +66,7 @@
     ],
     "chart": null,
     "notes": "[3:45-5:00] Wir haben fünf Reihenfolge-Experimente gemacht, jeweils an einer Stelle aus unseren Texten. Drei davon hier. Entfernt man Satzzeichen vor der Tokenisierung, wird aus p. das Token p, aus A.B.C. wird abc, und aus zwei Sätzen wird einer. Setzt man die Kleinschreibung vor die Entitätenerkennung, findet spaCy in einem Satz nur 3 statt 5 Entitäten, Goldberg J und Guidelines gehen verloren. Und filtert man Stoppwörter erst nach dem Lemma, fallen 2 632 Tokens mehr heraus. Daraus folgt unsere feste Reihenfolge: Whitespace, spaCy-Tokenisierung, Filter, Lemma, ganz zuletzt Kleinschreibung. Diese Funktion nutzen alle späteren Parts. Part 3 mit den Vollformen, Part 6 mit den Originalformen und Part 7 mit zusätzlicher Bereinigung weichen bewusst ab.",
-    "source": "Notebook Part 2, Zellen 26 bis 30 (Aufgabe 8); Vorlesung 1, Folien 74 bis 78"
+    "source": "Notebook Part 2, Zellen 26 bis 30 (Aufgabe 8); Vorlesung 2, Folien 74 bis 78"
   },
   {
     "nr": 6,
@@ -79,7 +79,7 @@
     ],
     "chart": "G3",
     "notes": "[5:00-6:30] Part 3 sind Unigram- und Bigram-Sprachmodelle, trainiert auf 2 400 von 3 000 Texten, getestet auf 600. Hier bleiben Stoppwörter und Vollformen drin, denn Wendungen wie pursuant to sind der Inhalt. Kleinere Perplexität ist besser: Das Unigram erreicht 720,9. Das Bigram ohne Glättung ist unendlich, weil 15,4 Prozent der Test-Bigramme im Training fehlen. Add-1 ist mit 966,6 sogar schlechter als das Unigram. Die Interpolation mit lambda 0,8, gewählt auf Held-out, liefert 156,9. Die Interpolation ist unsere Ergänzung zu Laplace aus Folie 47, Backoff haben wir nicht umgesetzt. Sagen die Wörter auch das Label vorher? Damit übergebe ich an Tahir-Sukumar.",
-    "source": "Notebook Part 3, Zellen 7 bis 9; Vorlesung 2, Folien 47, 56 bis 58, 62 bis 66"
+    "source": "Notebook Part 3, Zellen 7 bis 9; Vorlesung 3, Folien 47, 56 bis 58, 62 bis 66"
   },
   {
     "nr": 7,

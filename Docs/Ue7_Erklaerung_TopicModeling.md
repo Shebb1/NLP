@@ -68,7 +68,7 @@
 **Auswertung der Karte (Näherung aus der 2D-Projektion):** Nahe beieinander liegen Wettbewerb (6) und Marken/Patent (13), Vertragsauslegung (5) und Wettbewerb (6), Migration (1) und Beweisprivileg (10), außerdem öffentliches Recht (3) und Native Title (9) sowie Steuer (11) und Zuständigkeit (12). Das sind meist Gebiete mit gemeinsamem Gesetzes- und Verfahrenswortschatz (`act`, `decision`, `applicant`), nicht inhaltliche Nachbarn. Am weitesten abseits: Rechtsmittel (0), Schadensersatz (8) und Native Title (9).
 
 ## Aufgabe 3: Topics interpretieren (Wörter, Klassen, Datensatz, Einsatz)
-**Lösungsmöglichkeiten aus der Vorlesung:** Topics anhand der Top-Wörter lesen („ob ein Topic gut ist, lässt sich nicht an einer Zahl ablesen“, Folie 85), Coherence (Folien 85 bis 92), Vergleich mit bekannten Labels.
+**Lösungsmöglichkeiten aus der Vorlesung:** Topics anhand der Top-Wörter lesen (Folie 85 fragt „What makes a topic (model) good?“; eine Zahl allein beantwortet das nicht), Coherence (Folien 85 bis 92), Vergleich mit bekannten Labels.
 **Was das bedeutet:** Kohärenz ist ein Anhaltspunkt, entscheidend bleibt, ob man das Topic benennen kann.
 **Unsere Wahl und Ergebnis (Zellen 12 bis 19):**
 - **(a) Welche Topics ergeben mehr Sinn?** Am besten lesbar sind Topics mit klarem Rechtsgebiet (Insolvenz, Migration, Beweisprivileg, Native Title, Steuer, c_v 0,57 bis 0,66). Schwach sind Topics, die Verfahrensstadien oder mehrere Gebiete mischen: Vertrags- und Gesetzesauslegung (0,35), Strafzahlung/Konkurs/Gewerkschaft (0,40), allgemeine Prozesswörter (0,41). Die „typischsten“ Wörter nach Lift sind teils Eigennamen aus einzelnen Fällen (`dunstan`, `schweppes`, `yawuru`).

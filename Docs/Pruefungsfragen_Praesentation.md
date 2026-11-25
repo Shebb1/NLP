@@ -1,6 +1,6 @@
 # Mögliche Fragen der Professorin zur Abschlusspräsentation (Gruppe 1F)
 
-Sortiert von leicht nach schwer. Zahlen aus `results/files/part2_decisions.json` bis `part7_decisions.json` und `Docs/Gesamtuebersicht_Parts.md`. Foliennummern beziehen sich auf `results/Abschlusspraesentation_1F.pptx`, Vorlesungsfolien auf die Foliensätze der Professorin.
+Sortiert von leicht nach schwer. Zahlen aus `results/files/part2_decisions.json` bis `part7_decisions.json` und `Docs/Gesamtuebersicht_Parts.md`. Foliennummern beziehen sich auf `results/Abschlusspraesentation_1F.pptx`, Vorlesungsfolien auf die Foliensätze der Professorin („Vorlesung n“ = Nummer auf der Titelfolie: 2 = Preprocessing in `12-IntroductionPreproc`, 3 = Language Modeling, 4 = Classification I, 5 = Classification II, 6 = Representations, 7 = Topic Modeling).
 
 ---
 
@@ -18,10 +18,10 @@ Sortiert von leicht nach schwer. Zahlen aus `results/files/part2_decisions.json`
 
 ### 4. Warum ist die Reihenfolge der Preprocessing-Schritte nicht egal? Nennt ein Beispiel. (mittel)
 **Antwort:** Fünf Experimente in Part 2, jedes an einer Textstelle aus `case_text`: Satzzeichen vor der Tokenisierung entfernen macht aus `p.` das Token `p`, aus `A.B.C.` `abc` und aus 2 Sätzen 1 (Text 17031). Kleinschreibung vor NER lässt spaCy in einem Satz nur 3 statt 5 Entitäten finden, `Goldberg J` und `Guidelines` gehen verloren (Text 17412). Stoppwörter nach dem Lemma entfernen löscht 2 632 Tokens mehr. Zahlen vorher entfernen löscht alle Paragraphenverweise (2,1 → 0,0 pro Text), das ist per Konstruktion so und dient als Kontrolle. Daher feste Reihenfolge: Whitespace → spaCy-Tokenisierung → Filter → Lemma → zuletzt lower. Negationen (`not`) bleiben bewusst drin.
-**Verweis:** Folie 5, Part 2 (Aufgabe 8, Zellen 26 bis 30); Vorlesung 1, Folien 74 bis 78.
+**Verweis:** Folie 5, Part 2 (Aufgabe 8, Zellen 26 bis 30); Vorlesung 2, Folien 74 bis 78.
 
 ### 5. Was ist Perplexität, und warum hat das Bigram ohne Glättung Perplexität unendlich? (mittel)
-**Antwort:** Perplexität `PP = exp(−1/N · Σ log P)` misst, wie „überrascht“ das Modell im Mittel von ungesehenem Text ist: kleiner ist besser (Vorlesung 2, Folien 56 bis 58, 60). 15,4 % der Test-Bigramme kamen im Training nicht vor. Ohne Glättung haben sie Wahrscheinlichkeit 0, log 0 = −∞, also PP = ∞. Laplace/Add-1 (Folie 47) hilft nicht: 966,6, schlechter als das Unigram mit 720,9, weil bei V = 16 014 zu viel Masse an Ungesehenes geht. Die lineare Interpolation mit λ = 0,8 (auf Held-out aus dem Training gewählt, Headline mit Satzmarkern) erreicht 156,9.
+**Antwort:** Perplexität `PP = exp(−1/N · Σ log P)` misst, wie „überrascht“ das Modell im Mittel von ungesehenem Text ist: kleiner ist besser (Vorlesung 3, Folien 56 bis 58, 60). 15,4 % der Test-Bigramme kamen im Training nicht vor. Ohne Glättung haben sie Wahrscheinlichkeit 0, log 0 = −∞, also PP = ∞. Laplace/Add-1 (Folie 47) hilft nicht: 966,6, schlechter als das Unigram mit 720,9, weil bei V = 16 014 zu viel Masse an Ungesehenes geht. Die lineare Interpolation mit λ = 0,8 (auf Held-out aus dem Training gewählt, Headline mit Satzmarkern) erreicht 156,9.
 **Verweis:** Folie 6, Part 3 (Zellen 7 bis 9).
 
 ### 6. Warum rechnet Naive Bayes im Log-Raum, und warum braucht ihr Laplace-Glättung? (mittel)
@@ -45,7 +45,7 @@ Sortiert von leicht nach schwer. Zahlen aus `results/files/part2_decisions.json`
 **Verweis:** Folie 14 bis 16, Part 7 (V3, V7, V8) und Gesamtfazit.
 
 ### 11. Warum habt ihr Interpolation statt Backoff genommen, und warum kein `nltk.lm`? (mittel)
-**Antwort:** Backoff (Vorlesung 2, Folie 48) weicht bei einem ungesehenen Bigram auf das Unigram aus. Die lineare Interpolation löst dasselbe Problem mit einem einzigen Parameter λ, den wir auf Held-out wählen, und ist leichter zu prüfen: Die Wahrscheinlichkeiten summieren sich zu 1, und λ = 0 ergibt exakt Unigram Add-1. Interpolation und Add-k sind unsere Ergänzung zu Laplace (Folie 47) und als solche im Notebook markiert. `nltk.lm` ist im Lab optional und nicht umgesetzt; unsere Rechnung ist über die Kontrollen in Zelle 9 geprüft.
+**Antwort:** Backoff (Vorlesung 3, Folie 48) weicht bei einem ungesehenen Bigram auf das Unigram aus. Die lineare Interpolation löst dasselbe Problem mit einem einzigen Parameter λ, den wir auf Held-out wählen, und ist leichter zu prüfen: Die Wahrscheinlichkeiten summieren sich zu 1, und λ = 0 ergibt exakt Unigram Add-1. Interpolation und Add-k sind unsere Ergänzung zu Laplace (Folie 47) und als solche im Notebook markiert. `nltk.lm` ist im Lab optional und nicht umgesetzt; unsere Rechnung ist über die Kontrollen in Zelle 9 geprüft.
 **Verweis:** Folie 6, Part 3 (Zelle 0 und 9).
 
 ### 12. Warum nur 3 000 Texte in Part 3? (leicht bis mittel)

@@ -3,7 +3,7 @@
 **Ue3 behandelt Part 3.** Das Notebook heißt aus historischen Gründen `Ngram_Perplexitaet.ipynb` und fällt aus dem Muster `PartN_…`.
 
 - **Notebook:** `results/Ngram_Perplexitaet.ipynb` (Zellnummern unten sind Indizes in diesem Notebook). Kein eigenes Modul in `nlp_utils/`, die Modelle sind kurze Lambdas und `Counter`.
-- **Foliensätze:** Vorlesung `02 - Language modeling` (Folien 47, 48, 49, 55, 56 bis 58, 60, 62 bis 66), Lab *Tasks for today* (L1 bis L5).
+- **Foliensätze:** Vorlesung *3. Language Modeling* (Ordner `02 - Language modeling`; Folien 47, 48, 49, 55, 56 bis 58, 60, 62 bis 66), Lab *Tasks for today* (L1 bis L5).
 - **Entscheidungsdatei:** `results/files/part3_decisions.json`.
 - **Übernommen aus Part 2:** `files/part2_decisions.json` liefert Datei, Textspalte, Seed 42 und die Variante `lm` (nur Satzzeichen entfernt, Vollformen, Stoppwörter bleiben), `pool` = 17 920 eindeutige Texte. Nichts davon ist im Notebook als Literal eingetragen.
 

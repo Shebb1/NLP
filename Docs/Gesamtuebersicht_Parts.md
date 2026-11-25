@@ -2,7 +2,7 @@
 
 Datensatz: Kaggle *legal-text-classification-dataset* (australische Gerichtsurteile, die andere Fälle zitieren). Text: `case_text`, Label: `case_outcome` (10 Klassen, in Part 4 bis 7 auf 7 reduziert). Einzige Datenquelle der Reihe.
 
-**Quellen dieser Datei:** `Docs/Ue1`, `Ue3`, `Ue4`, `Ue5`, `Ue6`, `Ue7` (je Part), die Entscheidungsdateien `results/files/part2_decisions.json` bis `part7_decisions.json`, die gespeicherten Notebook-Outputs in `results/` (inklusive Vorabprüfungen) und `README.md`. Grundlage sind die Foliensätze 01 bis 06 (Einführung/Preprocessing, Language Modeling, Naive Bayes, Neuronale Netze, Representations, Topic Modeling) mit je Vorlesung, Lab und Summary. Die Lab-Aufgaben wurden im Lab-PDF nachgelesen; die Foliennummern der Vorlesung stammen aus den Notebook-Texten und dem Phase-2-Playbook und wurden in der Schlussprüfung als Stichprobe im Text der Vorlesungs-PDFs nachgeschlagen (Part 2, 4, 5, 6, 7; Part 3 schon in `freigabe_part3.md`), ohne Abweichung.
+**Quellen dieser Datei:** `Docs/Ue1`, `Ue3`, `Ue4`, `Ue5`, `Ue6`, `Ue7` (je Part), die Entscheidungsdateien `results/files/part2_decisions.json` bis `part7_decisions.json`, die gespeicherten Notebook-Outputs in `results/` (inklusive Vorabprüfungen) und `README.md`. Grundlage sind die Foliensätze 01 bis 06 (Einführung/Preprocessing, Language Modeling, Naive Bayes, Neuronale Netze, Representations, Topic Modeling) mit je Vorlesung, Lab und Summary. Die Lab-Aufgaben wurden im Lab-PDF nachgelesen; die Foliennummern der Vorlesung stammen aus den Notebook-Texten und dem Phase-2-Playbook und wurden in der Schlussprüfung im Text der Vorlesungs-PDFs nachgeschlagen (rund 100 zitierte Seiten aus allen sechs Foliensätzen, Liste in `Playbooks/ueberarbeitung/freigabe_docs.md`), ohne Abweichung. **Zählweise:** „Vorlesung n“ meint die Nummer auf der Titelfolie und im Dateinamen: 1 und 2 stehen gemeinsam in `12-IntroductionPreproc.pdf` (Teil 2, Preprocessing, ab Folie 62), 3 = `3-LanguageModeling`, 4 = `4-Classification1`, 5 = `5-Classification2`, 6 = `6-Representations`, 7 = `7-TopicModeling`. Die Ordner sind dagegen von 01 bis 06 nummeriert.
 
 **Aufbau jedes Parts in dieser Datei:** Aufgabe (Lab) → Lösungsmöglichkeiten aus der Vorlesung → Bedeutung → unsere Wahl mit Zahl. Die Ausführung steht im jeweiligen `UeX`-Doc, die Zellnummern im Notebook.
 
@@ -92,7 +92,7 @@ Quelle: `Docs/Ue1_…`, Lab `12-IntroductionPreproc_Lab` (Folien 2, 16, 17), Vor
 
 ## 3. Part 3: Unigram- und Bigram-Sprachmodelle
 
-Quelle: `Docs/Ue3_…`, Vorlesung `02 - Language modeling` (Folien 47, 48, 49, 55, 56 bis 58, 60, 62 bis 66).
+Quelle: `Docs/Ue3_…`, Vorlesung *3. Language Modeling* (Ordner `02 - Language modeling`; Folien 47, 48, 49, 55, 56 bis 58, 60, 62 bis 66).
 
 | Aufgabe | Möglichkeiten (Vorlesung) | Bedeutung | Wahl und Zahl |
 |---|---|---|---|
@@ -116,7 +116,7 @@ Quelle: `Docs/Ue4_…`, Vorlesung *4. Classification I* (Folien 37/38, 46, 47, 5
 | Aufgabe | Möglichkeiten (Vorlesung) | Bedeutung | Wahl und Zahl |
 |---|---|---|---|
 | A1 Labels, ggf. nur ein Teil | alle Klassen oder Teil (Lab); nur auf Train trainieren | seltene Klassen haben zu wenig Val-Beispiele, Duplikate in Train und Test sind Leakage | 6 889 überzählige Zeilen, 1 014 Texte mit mehreren Labels entfernt → 16 906 Texte; Split 80/10/10 Seed 42; 3 Klassen weg (14 / 9 / 8 Val-Beispiele), **7 Klassen**, 13 306 / 1 659 / 1 665 |
-| A2 Top-1000-Wörter | global oder pro Klasse | Features des Bag-of-Words (37/38) | **global**: Makro-F1 0,245 gegen 0,241; 916 von 1 000 Wörtern gleich |
+| A2 Top-1000-Wörter | global oder pro Klasse | Features des Bag-of-Words (37/38) | **global**: Makro-F1 0,245 gegen 0,240; 916 von 1 000 Wörtern gleich |
 | A3 Naive Bayes, OOV, leere Samples | die vier Schritte der Folie 50; verwerfen oder `<UNK>` (46); Laplace (47); Log (53) | Produkt unterläuft auf 0, ohne Glättung hat Ungesehenes −∞ | verwerfen (30,1 % OOV, 0,245 gegen 0,242); 0 leere Samples (Prior `cited` vorgeführt); Log (Produkt 0,183, 42,7 % Underflow); Laplace +1 (ohne: 0,090) |
 | A4 Test, Maße, Analyse | Accuracy, Precision, Recall, F1, Makro/Mikro (59 bis 64), „Is this a good model?“ (66) | Accuracy täuscht bei Unbalance | Accuracy 0,312, **Makro-F1 0,223**; „immer `cited`“ 0,447 / 0,088; Verwechslung `cited` → `referred to` 124 |
 
@@ -128,7 +128,7 @@ Quelle: `Docs/Ue4_…`, Vorlesung *4. Classification I* (Folien 37/38, 46, 47, 5
 | P2 | Duplikate, Widersprüche (Leakage) | 6 889 überzählige Zeilen, 1 014 Texte mit mehr als einem Label | Widersprüche raus, Rest auf ein Exemplar → 16 906 Texte |
 | P3 | Reicht ein Zufallssplit? | größte Abweichung eines Klassenanteils 1,31 Prozentpunkte (`cited`) | Zufallssplit 80/10/10, Seed 42 |
 | P4 | Alle 10 Klassen? | `affirmed`, `approved`, `related`: 14, 9, 8 Val-Beispiele, Precision 0,05 bis 0,16 | weglassen → 7 Klassen |
-| P5 | Top-1000 global oder pro Klasse? | Makro-F1 0,245 gegen 0,241; 916 von 1 000 gleich | global |
+| P5 | Top-1000 global oder pro Klasse? | Makro-F1 0,245 gegen 0,240; 916 von 1 000 gleich | global |
 | P6 | Wörter außerhalb der 1 000 | 30,1 % OOV; verwerfen 0,245, `<UNK>` 0,242 | verwerfen |
 | P7 | Leere Samples | 0 in Train, Val, Test; Prior-Fall mit leerer Liste vorgeführt (`cited`) | keine Sonderbehandlung |
 | P8 | Log oder Produkt? | Produkt: 42,7 % Underflow, Makro-F1 0,183 | Log |
