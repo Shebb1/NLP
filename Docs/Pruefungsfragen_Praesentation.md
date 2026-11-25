@@ -54,4 +54,4 @@ Sortiert von leicht nach schwer. Zahlen aus `results/files/part2_decisions.json`
 
 ### 13. Warum bleibt das Lab-Netz 128/64/128 das Hauptmodell, obwohl 128/64 höher liegt? Warum die Pro-Klasse-Liste? (schwer)
 **Antwort:** Die Lab-Aufgabe verlangt 128/64/128, und Part 6 übernimmt dieses Netz („Re-using your model from last week“). Das Netz 128/64 hat den höchsten Test-Makro-F1 (0,295 gegen 0,277), aber der Abstand liegt im Rauschen: Val-Vorsprung 0,029 bei einer Standardabweichung von 0,021 über 5 Seeds, Test-Streuung ca. 0,01. Beide werden genannt. Die Pro-Klasse-Liste wurde im Vorab-Notebook bei alpha 0,0001 gewählt (0,2948 gegen 0,2779). Bei alpha 1,0 ist kein Vorteil messbar (0,2982 gegen 0,3005 für global). Wir haben sie beibehalten, weil das Lab sie erlaubt, Part 6 darauf aufbaut und eine Neuentscheidung über 5 Stunden Rechenzeit für einen Unterschied im Rauschen kostet. Naive Bayes auf der Pro-Klasse-Liste liegt bei 0,228, also kaum anders als auf der globalen (0,223).
-**Verweis:** Folie 10 und 11, Part 5 (Aufgabe 5 und 6, Zellen 17, 21).
+**Verweis:** Folie 10 und 11, Part 5 (Notebook-Aufgaben 5 und 6, im Doc `Ue5` Aufgabe 4 und 5; Zellen 17, 21).
