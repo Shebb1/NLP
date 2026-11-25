@@ -1,42 +1,83 @@
 {
-  "embedding": "word2vec-google-news-300",
-  "dim": 300,
-  "doc_vector": "Mittelwert der Wort-Embeddings, OOV übersprungen",
-  "token_source": "Originalformen (lemmatize=False, lower=False)",
-  "token_source_key": "B",
-  "hidden_layer_sizes": [
-    128,
-    64,
-    128
-  ],
-  "activation": "relu",
-  "alpha": 0.0001,
-  "learning_rate_init": 0.001,
-  "max_iter": 200,
-  "seed_noise_std_val_macro_f1": 0.0119,
-  "n_seeds_final": 5,
-  "classes": [
-    "applied",
-    "cited",
-    "considered",
-    "discussed",
-    "distinguished",
-    "followed",
-    "referred to"
-  ],
-  "part5_alpha_collapses": true,
-  "evidence_val_macro_f1": {
-    "V5": 0.0905,
-    "V6": {
-      "alpha=0.0001": 0.2595,
-      "alpha=0.01": 0.2588,
-      "alpha=0.1": 0.2512,
-      "alpha=1": 0.0905
-    },
-    "V7": 0.2592,
-    "V8": {
-      "A": 0.2595,
-      "B": 0.2742
-    }
+ "embedding": "word2vec-google-news-300",
+ "dim": 300,
+ "doc_vector": "Mittelwert der Wort-Embeddings, OOV übersprungen",
+ "token_source": "Originalformen (lemmatize=False, lower=False)",
+ "token_source_key": "B",
+ "hidden_layer_sizes": [
+  128,
+  64,
+  128
+ ],
+ "activation": "relu",
+ "alpha": 0.0001,
+ "learning_rate_init": 0.001,
+ "max_iter": 200,
+ "seed_noise_std_val_macro_f1": 0.0119,
+ "n_seeds_final": 5,
+ "classes": [
+  "applied",
+  "cited",
+  "considered",
+  "discussed",
+  "distinguished",
+  "followed",
+  "referred to"
+ ],
+ "part5_alpha_collapses": true,
+ "evidence_val_macro_f1": {
+  "V5": 0.0905,
+  "V6": {
+   "alpha=0.0001": 0.2595,
+   "alpha=0.01": 0.2588,
+   "alpha=0.1": 0.2512,
+   "alpha=1": 0.0905
+  },
+  "V7": 0.2592,
+  "V8": {
+   "A": 0.2595,
+   "B": 0.2742
   }
+ },
+ "results": {
+  "n_params": 56007,
+  "val_mean": {
+   "accuracy": 0.39047619047619053,
+   "macro_f1": 0.26924184906180776
+  },
+  "test_seed42": {
+   "accuracy": 0.35315315315315315,
+   "macro_p": 0.24547495666464567,
+   "macro_r": 0.2553628233751514,
+   "macro_f1": 0.24869544415105357,
+   "micro_p": 0.35315315315315315,
+   "micro_r": 0.35315315315315315,
+   "micro_f1": 0.35315315315315315
+  },
+  "test_mean_5seeds": {
+   "accuracy": 0.38342342342342345,
+   "macro_p": 0.2612751963469021,
+   "macro_r": 0.25951596108563935,
+   "macro_f1": 0.2586582552597917
+  },
+  "test_std_5seeds": {
+   "accuracy": 0.018343408210278512,
+   "macro_f1": 0.013033480690807694
+  },
+  "only_w2v_right": 247,
+  "only_binary_right": 351,
+  "centroid_cos_min_max": [
+   0.994670033454895,
+   0.9995126724243164
+  ],
+  "doc_own_vs_other_centroid": {
+   "own": 0.8688064217567444,
+   "other": 0.866584300994873
+  },
+  "train_acc": {
+   "seed42": 0.9701638358635202,
+   "mean_5seeds": 0.9694423568315045
+  },
+  "begruendung": "Mittelwert-Embeddings (300 Eingaben) liegen im Test-Makro-F1 über Naive Bayes, aber unter dem Part-5-Netz mit Binärvektoren; Kennzahlen aus diesem Lauf, Entscheidung nur auf Val (Vorab-Notebook)."
+ }
 }
