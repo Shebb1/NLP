@@ -1,0 +1,47 @@
+[NbConvertApp] Converting notebook Part7_TopicModeling.ipynb to notebook
+C:\Users\Shebb\anaconda3\envs\nlp\Lib\site-packages\nbformat\validator.py:434: MissingIDFieldWarning: Cell is missing an id field, this will become a hard error in future nbformat versions. You may want to use `normalize()` on your notebooks before validations (available since nbformat 5.1.4). Previous versions of nbformat are fixing this issue transparently, and will stop doing so in the future.
+  _validate(nbdict, ref, version, version_minor, relax_add_props)
+C:\Users\Shebb\anaconda3\envs\nlp\Lib\site-packages\zmq\_future.py:718: RuntimeWarning: Proactor event loop does not implement add_reader family of methods required for zmq. Registering an additional selector thread for add_reader support via tornado. Use `asyncio.set_event_loop_policy(WindowsSelectorEventLoopPolicy())` to avoid this warning.
+  self._get_loop()
+[IPKernelApp] WARNING | Kernel is running over TCP without encryption. All communication (including code and outputs) is sent in plain text and is susceptible to eavesdropping. Use IPC transport or launch with kernel manager-provisioned CurveZMQ keys to enable transport encryption.
+Traceback (most recent call last):
+  File "C:\Users\Shebb\anaconda3\envs\nlp\Lib\site-packages\joblib\externals\loky\backend\resource_tracker.py", line 386, in main
+    del cache[rtype][name]
+        ~~~~~~~~~~~~^^^^^^
+KeyError: 'C:\\Users\\Shebb\\AppData\\Local\\Temp\\joblib_memmapping_folder_45688_a154f8f64c8748299a3644fff6b7eafc_fd9afdd3a75b43b9b87f8f7ee0a4cf07'
+Traceback (most recent call last):
+  File "C:\Users\Shebb\anaconda3\envs\nlp\Lib\site-packages\joblib\externals\loky\backend\resource_tracker.py", line 386, in main
+    del cache[rtype][name]
+        ~~~~~~~~~~~~^^^^^^
+KeyError: 'C:\\Users\\Shebb\\AppData\\Local\\Temp\\joblib_memmapping_folder_45688_a154f8f64c8748299a3644fff6b7eafc_7ae336aebe36472f94acc09f1e60777d'
+Traceback (most recent call last):
+  File "C:\Users\Shebb\anaconda3\envs\nlp\Lib\site-packages\joblib\externals\loky\backend\resource_tracker.py", line 386, in main
+    del cache[rtype][name]
+        ~~~~~~~~~~~~^^^^^^
+KeyError: 'C:\\Users\\Shebb\\AppData\\Local\\Temp\\joblib_memmapping_folder_45688_2bc0f7261470485cb499a41054cbbd36_7cdd3d0ce14e457f8b28186c9efce318'
+Traceback (most recent call last):
+  File "C:\Users\Shebb\anaconda3\envs\nlp\Lib\site-packages\joblib\externals\loky\backend\resource_tracker.py", line 386, in main
+    del cache[rtype][name]
+        ~~~~~~~~~~~~^^^^^^
+KeyError: 'C:\\Users\\Shebb\\AppData\\Local\\Temp\\joblib_memmapping_folder_45688_2bc0f7261470485cb499a41054cbbd36_dfb823cd2e244e4a9ec0ce656cc66d2a'
+Traceback (most recent call last):
+  File "C:\Users\Shebb\anaconda3\envs\nlp\Lib\site-packages\joblib\externals\loky\backend\resource_tracker.py", line 386, in main
+    del cache[rtype][name]
+        ~~~~~~~~~~~~^^^^^^
+KeyError: 'C:\\Users\\Shebb\\AppData\\Local\\Temp\\joblib_memmapping_folder_45688_a7c9bcba895943179067d3440189ed29_eec10eaaee564813b1722454d2ae8f46'
+Traceback (most recent call last):
+  File "C:\Users\Shebb\anaconda3\envs\nlp\Lib\site-packages\joblib\externals\loky\backend\resource_tracker.py", line 386, in main
+    del cache[rtype][name]
+        ~~~~~~~~~~~~^^^^^^
+KeyError: 'C:\\Users\\Shebb\\AppData\\Local\\Temp\\joblib_memmapping_folder_45688_a7c9bcba895943179067d3440189ed29_503b9a7ffabb4f4b876b1f06309288e5'
+Traceback (most recent call last):
+  File "C:\Users\Shebb\anaconda3\envs\nlp\Lib\site-packages\joblib\externals\loky\backend\resource_tracker.py", line 386, in main
+    del cache[rtype][name]
+        ~~~~~~~~~~~~^^^^^^
+KeyError: 'C:\\Users\\Shebb\\AppData\\Local\\Temp\\joblib_memmapping_folder_45688_42e8c073d00745319310f53abe76aa36_2c47bdebccc14bf3ba31ce2efbd2f9fd'
+Traceback (most recent call last):
+  File "C:\Users\Shebb\anaconda3\envs\nlp\Lib\site-packages\joblib\externals\loky\backend\resource_tracker.py", line 386, in main
+    del cache[rtype][name]
+        ~~~~~~~~~~~~^^^^^^
+KeyError: 'C:\\Users\\Shebb\\AppData\\Local\\Temp\\joblib_memmapping_folder_45688_42e8c073d00745319310f53abe76aa36_19be47b1d905450fbff219ddfa1cffbb'
+[NbConvertApp] Writing 629601 bytes to Part7_TopicModeling.ipynb

@@ -85,6 +85,6 @@ def update_decisions(path: str | pathlib.Path, **entries) -> dict:
     """Ergänzt/ersetzt Schlüssel in einer ``partX_decisions.json`` (vorhandene Schlüssel bleiben); ``NaN`` wird ``null``."""
     path = pathlib.Path(path)
     data = json.loads(path.read_text(encoding="utf-8")) if path.exists() else {}
-    data.update(_nan_to_none(entries))
+    data = _nan_to_none({**data, **entries})   # auch ein altes NaN in vorhandenen Schlüsseln wird null
     path.write_text(json.dumps(data, ensure_ascii=False, indent=1, allow_nan=False), encoding="utf-8")
     return data
