@@ -105,7 +105,7 @@ Quelle: `Docs/Ue4_…`, Vorlesung *4. Classification I* (Folien 37/38, 46, 47, 5
 |---|---|---|---|
 | A1 Labels, ggf. nur ein Teil | alle Klassen oder Teil (Lab); nur auf Train trainieren | seltene Klassen haben zu wenig Val-Beispiele, Duplikate in Train und Test sind Leakage | 6 889 überzählige Zeilen, 1 014 Texte mit mehreren Labels entfernt → 16 906 Texte; Split 80/10/10 Seed 42; 3 Klassen weg (14 / 9 / 8 Val-Beispiele), **7 Klassen**, 13 306 / 1 659 / 1 665 |
 | A2 Top-1000-Wörter | global oder pro Klasse | Features des Bag-of-Words (37/38) | **global**: Makro-F1 0,245 gegen 0,241; 916 von 1 000 Wörtern gleich |
-| A3 Naive Bayes, OOV, leere Samples | die vier Schritte der Folie 50; verwerfen oder `<UNK>` (46); Laplace (47); Log (53) | Produkt unterläuft auf 0, ohne Glättung hat Ungesehenes −∞ | verwerfen (30,1 % OOV, 0,245 gegen 0,242); 0 leere Samples (Prior `cited` vorgeführt); Log (Produkt 0,183, 42,7 % Underflow); Laplace +1 (ohne: 0,091) |
+| A3 Naive Bayes, OOV, leere Samples | die vier Schritte der Folie 50; verwerfen oder `<UNK>` (46); Laplace (47); Log (53) | Produkt unterläuft auf 0, ohne Glättung hat Ungesehenes −∞ | verwerfen (30,1 % OOV, 0,245 gegen 0,242); 0 leere Samples (Prior `cited` vorgeführt); Log (Produkt 0,183, 42,7 % Underflow); Laplace +1 (ohne: 0,090) |
 | A4 Test, Maße, Analyse | Accuracy, Precision, Recall, F1, Makro/Mikro (59 bis 64), „Is this a good model?“ (66) | Accuracy täuscht bei Unbalance | Accuracy 0,312, **Makro-F1 0,223**; „immer `cited`“ 0,447 / 0,088; Verwechslung `cited` → `referred to` 124 |
 
 Von Hand umgesetzt, weil Folie 50 die vier Schritte vorgibt und sie so sichtbar werden. Die Formeln prüft `tests/test_classification.py` (`test_naive_bayes_hand_example`) an einem eigenen Mini-Beispiel.

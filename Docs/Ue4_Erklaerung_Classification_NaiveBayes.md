@@ -40,7 +40,7 @@
 - **P6, OOV (Zelle 19):** **30,1 %** der Val-Tokens liegen außerhalb der 1 000 Features (Part 3 hatte 2,37 % bei vollem Vokabular, Vorlesung 46). Verwerfen: Makro-F1 0,245, `<UNK>`-Feature: 0,242. **Entscheidung: verwerfen.**
 - **P7, leere Samples (Zelle 21):** 0 leere Samples in Train, Val und Test (jeder Text enthält mindestens ein Feature-Wort). Der Fall wird trotzdem vorgeführt: Ein Dokument mit leerer Tokenliste geht durch `predict_nb` und ergibt den Prior, die Klasse `cited`. Keine Sonderbehandlung.
 - **P8, Log oder Produkt (Zelle 23):** Beim Produkt läuft der Score bei **42,7 %** der Val-Dokumente für alle Klassen auf 0, die Entscheidung fällt dann auf die erste Klasse (`applied`), also willkürlich: Makro-F1 **0,183 statt 0,245**. **Entscheidung: Log.**
-- **P9, Laplace oder keine Glättung (Zelle 25):** Ohne Glättung hat jedes Val-Dokument bei mindestens einer Klasse −∞, das Modell sagt für alle 1 659 Dokumente `cited` voraus. Die Accuracy steigt auf 0,464, der Makro-F1 fällt auf **0,091** (0,0905). **Entscheidung: Laplace +1.**
+- **P9, Laplace oder keine Glättung (Zelle 25):** Ohne Glättung hat jedes Val-Dokument bei mindestens einer Klasse −∞, das Modell sagt für alle 1 659 Dokumente `cited` voraus. Die Accuracy steigt auf 0,464, der Makro-F1 fällt auf **0,090** (0,0905). **Entscheidung: Laplace +1.**
 
 ## Aufgabe 4 (A4): Split, Training nur auf Train, Inferenz auf Test, Maße, manuelle Analyse
 **Lösungsmöglichkeiten aus der Vorlesung:** Accuracy, Precision, Recall, F1, Makro gegen Mikro (Folien 59 bis 64), und die Frage „Is this a good model?“ (Folie 66).

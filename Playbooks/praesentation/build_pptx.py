@@ -74,7 +74,7 @@ def charts():
          [720.9, 966.6, 220.6, 156.9], {3}, "Perplexität Test (kleiner = besser)", d=1, xmax=1180)
     # G4 (Abschn. 4 P8/P9, Makro-F1 Validierung)
     hbar("G4", ["Log + Laplace (gewählt)", "Produkt statt Log", "ohne Glättung"],
-         [0.245, 0.183, 0.091], {0}, "Makro-F1 Validierung", xmax=0.31)
+         [0.245, 0.183, 0.090], {0}, "Makro-F1 Validierung", xmax=0.31)
     # G5 (Abschn. 8, Test, 7 Klassen)
     names = ["immer\n'cited'", "Naive\nBayes", "Netz binär\n128/64/128", "Netz binär\n128/64", "Netz\nword2vec"]
     acc = [0.447, 0.312, 0.406, 0.433, 0.383]

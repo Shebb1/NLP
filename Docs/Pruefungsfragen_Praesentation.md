@@ -25,7 +25,7 @@ Sortiert von leicht nach schwer. Zahlen aus `results/files/part2_decisions.json`
 **Verweis:** Folie 6, Part 3 (Zellen 7 bis 9).
 
 ### 6. Warum rechnet Naive Bayes im Log-Raum, und warum braucht ihr Laplace-Glättung? (mittel)
-**Antwort:** Das Produkt vieler kleiner Wahrscheinlichkeiten läuft in den Underflow: bei uns waren 42,7 % der Dokumente für alle Klassen 0, Makro-F1 fiel auf 0,183 statt 0,245 (Vorlesung 4, Folie 53). Ohne Glättung hat jedes Dokument bei mindestens einer Klasse −∞, weil ein Wort in dieser Klasse nie gesehen wurde: Makro-F1 nur 0,091. Laplace `(count+1)/(Σcount+|V|)` verhindert Nullen (Folie 47).
+**Antwort:** Das Produkt vieler kleiner Wahrscheinlichkeiten läuft in den Underflow: bei uns waren 42,7 % der Dokumente für alle Klassen 0, Makro-F1 fiel auf 0,183 statt 0,245 (Vorlesung 4, Folie 53). Ohne Glättung hat jedes Dokument bei mindestens einer Klasse −∞, weil ein Wort in dieser Klasse nie gesehen wurde: Makro-F1 nur 0,090. Laplace `(count+1)/(Σcount+|V|)` verhindert Nullen (Folie 47).
 **Verweis:** Folie 7, Part 4 (P8, P9).
 
 ### 7. Euer Netz hat Train-Accuracy 0,998, Test 0,41. Was bedeutet das, und was habt ihr dagegen getan? (mittel bis schwer)
@@ -33,7 +33,7 @@ Sortiert von leicht nach schwer. Zahlen aus `results/files/part2_decisions.json`
 **Verweis:** Folie 9 und 10, Part 5 (V5, V8).
 
 ### 8. Warum funktioniert alpha = 1,0 in Part 5, aber in Part 6 nicht? (schwer)
-**Antwort:** Die Eingaben sind verschieden. In Part 5 sind es 1 000 Binärwerte (7,9 % Einsen im trainierten Netz), in Part 6 300 gemittelte word2vec-Werte im Bereich etwa −0,3 bis +0,3, ohne Skalierung. Mit alpha 1,0 sagt das word2vec-Netz nur noch `cited` vorher (Makro-F1 0,090, alle Seeds). Deshalb wurde alpha neu gewählt (0,0001: 0,260). Lehre: Hyperparameter hängen von der Repräsentation ab und lassen sich nicht ungeprüft übertragen. (Dass die kleine Skala der Grund ist, ist unsere Deutung, nicht separat getestet.)
+**Antwort:** Die Eingaben sind verschieden. In Part 5 sind es 1 000 Binärwerte (7,9 % Einsen im trainierten Netz), in Part 6 dagegen 300 gemittelte word2vec-Werte im Bereich etwa −0,3 bis +0,3, ohne Skalierung. Mit alpha 1,0 sagt das word2vec-Netz nur noch `cited` vorher (Makro-F1 0,090, alle Seeds). Deshalb wurde alpha neu gewählt (0,0001: 0,260). Lehre: Hyperparameter hängen von der Repräsentation ab und lassen sich nicht ungeprüft übertragen. (Dass die kleine Skala der Grund ist, ist unsere Deutung, nicht separat getestet.)
 **Verweis:** Folie 12 und 13, Part 5 (V8) und Part 6 (V5, V6); Vorlesung 5, Folie 60.
 
 ### 9. Warum ist word2vec schlechter als einfache Binärvektoren, obwohl Embeddings „mehr Bedeutung“ tragen? (schwer)

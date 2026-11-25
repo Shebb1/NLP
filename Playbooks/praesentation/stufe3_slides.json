@@ -88,10 +88,10 @@
     "bullets": [
       "7 Klassen, die 1 000 häufigsten Wörter aus Train (global)",
       "Produkt statt Log: Underflow, Val-Makro-F1 0,183 statt 0,245",
-      "Ohne Glättung: Val-Makro-F1 nur 0,091"
+      "Ohne Glättung: Val-Makro-F1 nur 0,090"
     ],
     "chart": "G4",
-    "notes": "[6:30-7:45] Danke. Ich übernehme mit Part 4, Naive Bayes, von Hand gebaut nach Folie 50. Wir nutzen die bereinigten 16 906 Texte, nach dem Klassenfilter bleiben 16 630 in sieben Klassen, dazu die 1 000 häufigsten Wörter aus Train. Alle Entscheidungen fallen auf der Validierung, der Test kommt nur einmal am Ende. Das Diagramm zeigt zwei davon. Das direkte Produkt läuft bei 42,7 Prozent der Dokumente in Underflow, der Makro-F1 sinkt von 0,245 auf 0,183. Ohne Glättung fällt er auf 0,091. Also: Log-Form und Laplace plus eins. Wie gut ist das Modell auf Test?",
+    "notes": "[6:30-7:45] Danke. Ich übernehme mit Part 4, Naive Bayes, von Hand gebaut nach Folie 50. Wir nutzen die bereinigten 16 906 Texte, nach dem Klassenfilter bleiben 16 630 in sieben Klassen, dazu die 1 000 häufigsten Wörter aus Train. Alle Entscheidungen fallen auf der Validierung, der Test kommt nur einmal am Ende. Das Diagramm zeigt zwei davon. Das direkte Produkt läuft bei 42,7 Prozent der Dokumente in Underflow, der Makro-F1 sinkt von 0,245 auf 0,183. Ohne Glättung fällt er auf 0,090. Also: Log-Form und Laplace plus eins. Wie gut ist das Modell auf Test?",
     "source": "Notebook Part 4, Zellen 19 bis 25 (P6, P8, P9); Vorlesung 4, Folien 47, 50, 53"
   },
   {
