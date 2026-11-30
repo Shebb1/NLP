@@ -200,4 +200,9 @@ Für H2 (Kontext) müssen **alle drei** Kontrollen geschlagen werden: ganzer Tex
 `Docs/Part8_Versuchsplan.md` (dieses Dokument), `Docs/Part8_Retrospektive_Evaluation.md`, `Docs/Part8_Pruefungsfragen_und_Antworten.md`, `results/Part8_Vorabpruefung.ipynb`, `results/Part8_Retrospektive_Evaluation.ipynb`, `results/files/part8_decisions.json`, `results/part8/` (CSV-Ergebnisse, Vorhersagen, Abbildungen, Annotationsvorlage), `nlp_utils/part8.py`, `tests/test_part8.py`. Parts 2 bis 7 und ihre Entscheidungsdateien bleiben unverändert.
 
 ## Nachträge
-(werden während der Durchführung ergänzt und als explorativ markiert)
+(während der Durchführung ergänzt)
+
+1. **Bootstrap-Cluster in Aufgabe A:** Blöcke à 20 `case_id` statt „Text“, weil in Aufgabe A jeder Text nur einmal vorkommt und überlappende Ausschnitte desselben Urteils zusammengehören (strenger als geplant).
+2. **E2-Pipeline:** Uni- und Bigramme auf Regex-Tokens mit der in E3 gewählten Gewichtung (binär) statt „TF-IDF 1–2-Gramme“, weil Fenster Positionen im Rohtext brauchen. Alle Varianten nutzen dieselbe Pipeline; der Vergleich bleibt kontrolliert.
+3. **Explorativ, nicht präregistriert:** Wechselwirkung Gewichtung × Vokabulargröße (`results/Part8_Nachtrag_explorativ.ipynb`), weil TF-IDF in E7b mit großem Vokabular über A-FINAL lag.
+4. **pairs.pkl:** Der Zwischenspeicher mit den Datensatztexten war kurz versioniert und wurde danach aus Git entfernt.

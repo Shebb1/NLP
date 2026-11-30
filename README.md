@@ -69,6 +69,7 @@ nltk.download("stopwords")
 | Pfad | Inhalt |
 |---|---|
 | `results/` | Ergebnis-Notebooks (z. B. `Part2_Data_loading_Preprocessing.ipynb`) |
+| `results/Part8_*.ipynb`, `results/part8/` | Part 8: retrospektive Evaluation (eigene Untersuchung), Tabellen, Vorhersagen, Abbildungen; Bericht in `Docs/Part8_Retrospektive_Evaluation.md` |
 | `results/files/` | Von den Notebooks erzeugte Dateien (JSON-Entscheidungen, HTML-Karten) |
 | `environment.yml` | Conda-Umgebung |
 | `pyproject.toml` | Python-Abhängigkeiten (pip) |
