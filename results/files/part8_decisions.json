@@ -1,0 +1,110 @@
+{
+ "umgebung": {
+  "python": "3.12.15",
+  "sklearn": "1.9.1",
+  "numpy": "2.5.4",
+  "pandas": "3.0.6",
+  "gensim": "4.4.0",
+  "cpu": "Intel64 Family 6 Model 154 Stepping 4, GenuineIntel",
+  "os": "Windows-11-10.0.26300-SP0",
+  "dataset_sha256": "1c7dd2035974d9e0c0ab702bef393239ecec8293080a0e95fcf34728ad21e33b",
+  "torch": "nicht installiert",
+  "transformers": "nicht installiert",
+  "imblearn": "nicht installiert"
+ },
+ "reproduktion": {
+  "naive_bayes_test": [
+   0.3117117117117117,
+   0.22341864507359496
+  ],
+  "netz_seed42_test": [
+   0.4156156156156156,
+   0.2797469799296172
+  ],
+  "netz_seed42_part5": [
+   0.4156156156156156,
+   0.2797469799296172
+  ],
+  "netz_sek": 333.00175857543945,
+  "netz_epochen": 79
+ },
+ "konflikte": {
+  "zeilen_mit_text": 24809,
+  "texte": 17920,
+  "texte_mehrere_zeilen": 3950,
+  "zeilen_in_mehrfachtexten": 10839,
+  "texte_mehrere_labels": 1014,
+  "davon_alle_titel_verschieden": 1011,
+  "paare_mit_mehreren_labels": 0,
+  "mehrfachtexte_gleiches_label": 2936
+ },
+ "obergrenze_zielfallblind": 0.9525384960993343,
+ "zielfallsuche": {
+  "anteile": {
+   "titel": 0.9331,
+   "name": 0.0399,
+   "fundstelle": 0.0141,
+   "partei": 0.0106,
+   "nicht gefunden": 0.0016,
+   "name_kurz": 0.0007
+  },
+  "stichprobe": {
+   "n": 40,
+   "falsch": 0,
+   "anmerkung": "alle 40 Treffer bezeichnen den Zielfall (36 voller Titel, 2 Name, 2 Fundstelle)"
+  }
+ },
+ "leakage": {
+  "containment": {
+   "Part 4 (zufällig)": {
+    "Test-Texte": 1665.0,
+    "Anteil >= 25 %": 0.4318,
+    "Anteil >= 50 %": 0.3363,
+    "Anteil >= 80 %": 0.2523,
+    "Median": 0.1204
+   },
+   "Blöcke à 20": {
+    "Test-Texte": 1665.0,
+    "Anteil >= 25 %": 0.2186,
+    "Anteil >= 50 %": 0.1345,
+    "Anteil >= 80 %": 0.0757,
+    "Median": 0.0284
+   },
+   "Blöcke à 100": {
+    "Test-Texte": 1666.0,
+    "Anteil >= 25 %": 0.1447,
+    "Anteil >= 50 %": 0.0798,
+    "Anteil >= 80 %": 0.036,
+    "Median": 0.0157
+   }
+  },
+  "cv_zufaellig": {
+   "macro_f1": 0.30609251401238297,
+   "accuracy": 0.5222853324423655
+  },
+  "cv_gruppiert": {
+   "macro_f1": 0.19380719827229848,
+   "accuracy": 0.46232350826335916
+  },
+  "cv_std_macro_f1": {
+   "zufaellig": 0.011173015202131317,
+   "gruppiert": 0.010669865939038693
+  }
+ },
+ "aufgabe_b": {
+  "zeilen": 24483,
+  "gruppierung": "Bloecke a 100 case_id + identische Texte (Union-Find)",
+  "gruppen": 106,
+  "groesste_gruppe": 2034,
+  "split_seed": 42,
+  "split": {
+   "train": 19525,
+   "test": 2617,
+   "val": 2341
+  }
+ },
+ "annotation": {
+  "status": "Vorlage erstellt, nicht ausgefuellt",
+  "n": 60
+ }
+}
