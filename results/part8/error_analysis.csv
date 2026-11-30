@@ -1,0 +1,1660 @@
+case_outcome,laenge,oov,fundstellen,zielfaelle,falsch_NB,falsch_R0,falsch_FINAL,pred_nb,pred_r0,pred_final
+applied,59,0.1864406779661017,1,1,True,True,True,referred to,referred to,referred to
+followed,81,0.3333333333333333,1,1,True,True,True,discussed,cited,cited
+cited,650,0.23076923076923078,1,1,True,True,False,followed,considered,cited
+cited,173,0.16184971098265896,1,1,True,False,False,followed,cited,cited
+considered,68,0.3235294117647059,3,2,True,True,True,cited,cited,cited
+referred to,384,0.265625,1,1,False,True,True,referred to,followed,applied
+cited,131,0.3969465648854962,3,2,True,False,True,considered,cited,referred to
+followed,142,0.3380281690140845,6,1,False,True,True,followed,cited,cited
+cited,63,0.3333333333333333,4,3,False,False,True,cited,cited,referred to
+cited,47,0.2978723404255319,3,2,True,True,True,referred to,referred to,referred to
+cited,241,0.15352697095435686,1,1,True,True,True,considered,referred to,applied
+considered,135,0.28888888888888886,4,1,True,True,True,discussed,cited,cited
+cited,158,0.34810126582278483,3,1,True,False,False,applied,cited,cited
+cited,116,0.4224137931034483,3,1,True,True,False,referred to,referred to,cited
+applied,182,0.3131868131868132,7,5,True,True,True,referred to,cited,cited
+followed,31,0.3870967741935484,2,1,True,True,True,cited,cited,referred to
+cited,111,0.25225225225225223,2,1,True,True,False,referred to,referred to,cited
+cited,528,0.3068181818181818,26,1,False,False,False,cited,cited,cited
+cited,273,0.43956043956043955,20,1,False,False,False,cited,cited,cited
+considered,59,0.3050847457627119,1,1,True,True,False,cited,cited,considered
+cited,236,0.22033898305084745,1,1,True,False,False,considered,cited,cited
+cited,95,0.29473684210526313,1,1,False,False,False,cited,cited,cited
+applied,175,0.34285714285714286,1,1,True,True,True,considered,cited,cited
+followed,208,0.19230769230769232,1,1,True,True,True,referred to,referred to,cited
+discussed,109,0.26605504587155965,3,2,True,True,True,cited,applied,cited
+cited,28,0.17857142857142858,1,1,False,False,False,cited,cited,cited
+cited,42,0.21428571428571427,2,1,True,False,False,referred to,cited,cited
+distinguished,617,0.4165316045380875,8,1,True,True,True,discussed,cited,followed
+discussed,418,0.3803827751196172,17,1,False,True,True,discussed,distinguished,distinguished
+cited,105,0.20952380952380953,1,1,True,False,True,distinguished,cited,distinguished
+cited,114,0.30701754385964913,3,1,True,True,True,discussed,considered,considered
+discussed,108,0.42592592592592593,7,1,False,True,True,discussed,referred to,cited
+discussed,191,0.3507853403141361,11,1,False,True,True,discussed,referred to,followed
+referred to,152,0.27631578947368424,3,1,True,True,False,cited,cited,referred to
+referred to,219,0.2831050228310502,0,1,True,True,True,discussed,cited,cited
+applied,88,0.25,6,1,True,True,True,discussed,cited,cited
+cited,87,0.19540229885057472,1,1,True,False,False,discussed,cited,cited
+cited,71,0.28169014084507044,2,2,False,False,False,cited,cited,cited
+followed,445,0.2606741573033708,8,1,True,True,False,referred to,distinguished,followed
+discussed,82,0.2682926829268293,2,1,True,True,True,considered,cited,followed
+cited,98,0.3163265306122449,6,5,True,True,False,referred to,referred to,cited
+referred to,94,0.3191489361702128,6,3,True,False,True,cited,referred to,cited
+considered,461,0.2841648590021692,14,1,False,False,False,considered,considered,considered
+cited,377,0.363395225464191,8,1,False,False,False,cited,cited,cited
+cited,486,0.345679012345679,8,1,False,False,False,cited,cited,cited
+cited,226,0.3672566371681416,6,5,False,False,False,cited,cited,cited
+cited,562,0.304270462633452,1,1,False,False,False,cited,cited,cited
+cited,95,0.2,4,3,True,False,False,followed,cited,cited
+referred to,46,0.41304347826086957,1,1,True,False,False,cited,referred to,referred to
+referred to,216,0.4027777777777778,2,1,True,True,False,followed,cited,referred to
+cited,189,0.25925925925925924,5,1,True,True,True,referred to,referred to,referred to
+applied,78,0.1794871794871795,3,6,True,True,False,referred to,cited,applied
+cited,78,0.28205128205128205,5,2,False,False,True,cited,cited,applied
+cited,409,0.17114914425427874,1,1,True,True,False,followed,followed,cited
+cited,110,0.45454545454545453,7,6,False,False,False,cited,cited,cited
+cited,208,0.28846153846153844,6,1,True,True,False,applied,considered,cited
+applied,82,0.2926829268292683,1,1,False,True,True,applied,cited,distinguished
+cited,180,0.22777777777777777,1,1,True,False,False,referred to,cited,cited
+followed,272,0.20955882352941177,2,1,True,True,True,referred to,cited,cited
+followed,204,0.27450980392156865,4,1,False,True,False,followed,applied,followed
+cited,133,0.3308270676691729,2,3,True,False,False,discussed,cited,cited
+discussed,356,0.29775280898876405,8,1,False,True,True,discussed,cited,cited
+cited,73,0.2054794520547945,2,1,True,True,True,applied,referred to,referred to
+cited,57,0.3333333333333333,0,1,True,False,False,considered,cited,cited
+cited,268,0.27238805970149255,2,1,True,False,False,followed,cited,cited
+followed,341,0.21700879765395895,1,1,False,True,True,followed,considered,considered
+cited,163,0.15337423312883436,1,1,False,False,False,cited,cited,cited
+followed,154,0.2922077922077922,6,1,True,True,False,discussed,cited,followed
+cited,186,0.21505376344086022,1,1,False,True,True,cited,distinguished,considered
+distinguished,62,0.22580645161290322,2,1,True,True,True,cited,cited,cited
+cited,111,0.3783783783783784,5,4,True,False,False,considered,cited,cited
+cited,57,0.17543859649122806,3,1,False,False,True,cited,cited,referred to
+referred to,175,0.22285714285714286,2,1,True,True,False,followed,cited,referred to
+discussed,78,0.3076923076923077,2,1,True,True,True,followed,referred to,cited
+applied,82,0.32926829268292684,2,1,True,True,True,cited,cited,cited
+cited,255,0.3568627450980392,8,2,True,True,True,followed,followed,followed
+cited,222,0.4099099099099099,1,1,False,False,False,cited,cited,cited
+cited,90,0.3,2,1,True,True,True,referred to,referred to,applied
+cited,133,0.20300751879699247,3,1,True,True,False,followed,applied,cited
+cited,239,0.2803347280334728,2,1,True,True,True,considered,referred to,considered
+cited,111,0.18018018018018017,7,4,False,False,False,cited,cited,cited
+considered,85,0.18823529411764706,2,2,True,True,True,followed,cited,cited
+referred to,86,0.3488372093023256,5,2,True,True,True,cited,cited,cited
+followed,68,0.20588235294117646,4,1,False,True,False,followed,cited,followed
+cited,309,0.1553398058252427,2,1,True,True,True,considered,considered,followed
+followed,95,0.5052631578947369,1,1,False,True,True,followed,cited,referred to
+discussed,202,0.25742574257425743,2,1,True,True,True,applied,cited,cited
+followed,132,0.25,1,1,True,True,True,considered,cited,applied
+followed,225,0.27555555555555555,7,2,False,False,True,followed,followed,cited
+cited,87,0.3103448275862069,4,2,True,False,False,applied,cited,cited
+cited,78,0.38461538461538464,3,3,True,False,False,discussed,cited,cited
+cited,1469,0.2784206943498979,28,7,True,False,False,discussed,cited,cited
+cited,1548,0.2835917312661499,31,1,True,False,False,discussed,cited,cited
+cited,97,0.28865979381443296,5,2,True,False,False,discussed,cited,cited
+applied,2495,0.2693386773547094,39,1,True,True,False,discussed,cited,applied
+followed,86,0.4883720930232558,5,1,True,False,False,cited,followed,followed
+followed,475,0.39789473684210525,16,1,False,True,True,followed,applied,applied
+considered,207,0.47342995169082125,7,1,True,True,True,followed,cited,cited
+followed,49,0.20408163265306123,1,1,False,True,False,followed,cited,followed
+followed,151,0.3708609271523179,6,1,False,True,True,followed,cited,cited
+considered,82,0.3780487804878049,1,1,True,True,True,cited,cited,cited
+followed,341,0.26099706744868034,9,1,False,False,False,followed,followed,followed
+followed,743,0.3310901749663526,15,1,False,True,True,followed,applied,cited
+considered,166,0.35542168674698793,2,1,False,True,True,considered,cited,cited
+referred to,119,0.2689075630252101,1,1,True,True,True,cited,cited,cited
+discussed,39,0.1282051282051282,1,1,True,True,True,cited,cited,referred to
+applied,115,0.17391304347826086,2,1,True,True,True,followed,cited,distinguished
+referred to,189,0.2698412698412698,2,1,True,True,True,distinguished,distinguished,discussed
+cited,45,0.24444444444444444,2,2,False,False,False,cited,cited,cited
+applied,323,0.26006191950464397,10,1,False,False,True,applied,applied,cited
+cited,115,0.2608695652173913,2,1,True,False,False,applied,cited,cited
+cited,145,0.23448275862068965,1,1,True,False,False,followed,cited,cited
+cited,418,0.1674641148325359,6,1,True,False,False,followed,cited,cited
+cited,61,0.13114754098360656,1,1,True,False,True,followed,cited,applied
+cited,118,0.11016949152542373,1,1,False,False,False,cited,cited,cited
+cited,56,0.35714285714285715,1,1,True,False,True,referred to,cited,applied
+cited,35,0.22857142857142856,1,1,True,True,True,referred to,referred to,referred to
+applied,473,0.3128964059196617,10,1,True,True,True,discussed,discussed,cited
+followed,61,0.2459016393442623,2,1,False,False,False,followed,followed,followed
+cited,204,0.37745098039215685,2,1,True,True,True,discussed,referred to,referred to
+cited,431,0.2505800464037123,5,1,True,False,True,discussed,cited,discussed
+cited,311,0.4405144694533762,4,1,True,False,False,discussed,cited,cited
+cited,97,0.4020618556701031,5,1,True,False,False,discussed,cited,cited
+followed,232,0.27586206896551724,12,1,True,True,True,cited,considered,cited
+cited,402,0.31592039800995025,9,1,True,True,True,discussed,discussed,discussed
+cited,196,0.3877551020408163,1,1,False,False,False,cited,cited,cited
+cited,30,0.36666666666666664,1,1,False,False,False,cited,cited,cited
+cited,158,0.3670886075949367,7,10,False,False,False,cited,cited,cited
+considered,84,0.40476190476190477,0,1,True,True,True,applied,cited,cited
+considered,273,0.3772893772893773,6,1,True,True,False,applied,distinguished,considered
+referred to,73,0.3150684931506849,2,2,True,True,True,applied,cited,cited
+referred to,255,0.25882352941176473,7,1,True,True,True,cited,considered,cited
+cited,242,0.2231404958677686,1,1,True,True,False,distinguished,referred to,cited
+followed,765,0.26666666666666666,8,1,False,False,False,followed,followed,followed
+cited,152,0.3157894736842105,3,1,True,True,True,considered,considered,referred to
+cited,230,0.34782608695652173,1,1,True,True,True,distinguished,referred to,applied
+referred to,161,0.2546583850931677,2,1,False,True,True,referred to,cited,cited
+cited,127,0.18110236220472442,1,1,True,False,False,referred to,cited,cited
+followed,31,0.3548387096774194,1,1,True,True,True,cited,cited,cited
+followed,217,0.1336405529953917,1,1,True,True,True,distinguished,applied,distinguished
+considered,1278,0.29107981220657275,1,1,False,True,True,considered,cited,cited
+considered,97,0.26804123711340205,3,2,False,True,False,considered,cited,considered
+cited,150,0.18,1,1,False,False,False,cited,cited,cited
+considered,149,0.3288590604026846,3,1,True,True,False,discussed,distinguished,considered
+considered,118,0.3644067796610169,4,1,True,True,True,discussed,cited,cited
+cited,166,0.3795180722891566,2,1,False,False,False,cited,cited,cited
+cited,74,0.14864864864864866,2,3,True,False,False,referred to,cited,cited
+followed,78,0.28205128205128205,2,1,True,True,False,applied,cited,followed
+applied,73,0.2328767123287671,2,1,False,True,False,applied,cited,applied
+cited,173,0.21965317919075145,2,1,True,False,False,applied,cited,cited
+cited,148,0.23648648648648649,5,4,True,False,False,referred to,cited,cited
+cited,190,0.3105263157894737,1,1,False,False,False,cited,cited,cited
+cited,270,0.42962962962962964,9,1,True,True,True,followed,referred to,discussed
+cited,70,0.38571428571428573,3,2,False,False,False,cited,cited,cited
+cited,62,0.3225806451612903,1,1,True,True,True,applied,referred to,referred to
+cited,778,0.36503856041131105,27,1,False,False,False,cited,cited,cited
+applied,101,0.3465346534653465,2,1,False,True,True,applied,cited,cited
+considered,153,0.1830065359477124,1,1,True,True,True,referred to,cited,cited
+applied,1499,0.4256170780520347,23,1,True,False,True,followed,applied,cited
+applied,2326,0.4041272570937231,38,1,True,False,False,followed,applied,applied
+considered,505,0.29504950495049503,18,1,True,True,True,followed,followed,followed
+cited,173,0.41040462427745666,2,1,True,True,False,discussed,followed,cited
+referred to,81,0.2222222222222222,4,2,True,True,True,considered,cited,cited
+referred to,153,0.2222222222222222,7,1,False,False,False,referred to,referred to,referred to
+referred to,254,0.25196850393700787,9,1,True,True,True,cited,applied,cited
+cited,246,0.12195121951219512,2,1,True,True,False,distinguished,applied,cited
+distinguished,1206,0.3333333333333333,14,1,True,True,False,discussed,discussed,distinguished
+considered,151,0.36423841059602646,2,1,True,True,True,discussed,discussed,cited
+cited,84,0.2857142857142857,1,1,False,False,False,cited,cited,cited
+distinguished,130,0.4307692307692308,7,1,True,True,True,applied,cited,cited
+cited,176,0.4147727272727273,2,1,False,False,False,cited,cited,cited
+considered,641,0.23088923556942278,2,1,True,True,True,distinguished,cited,cited
+cited,261,0.18773946360153257,6,1,True,False,False,considered,cited,cited
+cited,520,0.38076923076923075,2,1,True,False,False,discussed,cited,cited
+followed,1088,0.43566176470588236,18,1,True,True,True,applied,cited,applied
+cited,86,0.20930232558139536,2,2,True,True,False,followed,followed,cited
+cited,450,0.20666666666666667,2,1,True,True,False,distinguished,referred to,cited
+cited,74,0.28378378378378377,6,1,False,False,True,cited,cited,referred to
+cited,178,0.33146067415730335,12,1,False,False,False,cited,cited,cited
+cited,177,0.3163841807909605,7,3,False,False,False,cited,cited,cited
+cited,147,0.3333333333333333,0,1,True,False,False,distinguished,cited,cited
+cited,477,0.3081761006289308,8,1,True,False,False,referred to,cited,cited
+cited,73,0.3150684931506849,1,1,True,False,False,referred to,cited,cited
+cited,49,0.42857142857142855,1,1,False,False,False,cited,cited,cited
+followed,88,0.3522727272727273,1,1,True,True,True,applied,cited,cited
+applied,43,0.37209302325581395,2,1,True,True,True,cited,cited,cited
+cited,61,0.26229508196721313,2,2,False,False,False,cited,cited,cited
+considered,139,0.2158273381294964,3,1,False,False,False,considered,considered,considered
+applied,303,0.32673267326732675,4,1,True,True,True,referred to,followed,discussed
+cited,72,0.3333333333333333,3,1,False,False,False,cited,cited,cited
+cited,287,0.1672473867595819,6,1,True,False,False,discussed,cited,cited
+cited,88,0.3977272727272727,3,2,True,True,False,referred to,distinguished,cited
+applied,2058,0.37560738581146746,9,1,True,True,False,considered,followed,applied
+applied,416,0.36538461538461536,4,1,True,True,True,discussed,cited,cited
+referred to,262,0.3511450381679389,3,1,True,True,True,discussed,cited,cited
+referred to,214,0.21495327102803738,5,1,True,True,True,followed,discussed,cited
+followed,372,0.21505376344086022,12,1,False,True,True,followed,cited,cited
+followed,168,0.23214285714285715,9,1,True,True,False,referred to,cited,followed
+referred to,66,0.16666666666666666,3,1,False,False,True,referred to,referred to,distinguished
+cited,56,0.21428571428571427,3,2,False,False,False,cited,cited,cited
+referred to,88,0.3977272727272727,4,2,True,True,True,applied,cited,applied
+cited,119,0.33613445378151263,3,2,False,False,False,cited,cited,cited
+distinguished,289,0.20069204152249134,13,1,True,True,True,referred to,applied,cited
+followed,780,0.3269230769230769,13,1,True,True,True,cited,cited,cited
+referred to,123,0.17073170731707318,1,1,False,True,True,referred to,cited,cited
+referred to,116,0.41379310344827586,12,6,False,True,True,referred to,cited,cited
+referred to,68,0.2647058823529412,2,1,False,False,True,referred to,referred to,cited
+cited,95,0.43157894736842106,5,3,True,False,False,applied,cited,cited
+applied,171,0.27485380116959063,2,1,False,True,True,applied,followed,followed
+cited,67,0.2835820895522388,4,2,True,False,False,applied,cited,cited
+discussed,146,0.3287671232876712,6,1,True,True,False,referred to,referred to,discussed
+followed,103,0.1262135922330097,2,1,False,True,True,followed,cited,cited
+cited,166,0.21084337349397592,1,1,False,False,False,cited,cited,cited
+cited,67,0.31343283582089554,2,1,False,False,False,cited,cited,cited
+cited,104,0.3076923076923077,3,1,False,False,False,cited,cited,cited
+cited,40,0.1,1,1,True,False,True,followed,cited,referred to
+cited,277,0.16606498194945848,4,1,True,False,False,followed,cited,cited
+cited,133,0.2857142857142857,2,1,True,True,True,distinguished,referred to,referred to
+cited,58,0.2413793103448276,2,1,False,False,False,cited,cited,cited
+distinguished,482,0.2697095435684647,3,1,True,True,True,referred to,applied,applied
+cited,50,0.4,2,1,True,False,False,distinguished,cited,cited
+applied,150,0.20666666666666667,1,1,True,True,False,cited,followed,applied
+referred to,29,0.2413793103448276,1,1,False,False,False,referred to,referred to,referred to
+discussed,72,0.5138888888888888,1,1,False,True,True,discussed,referred to,referred to
+cited,111,0.22522522522522523,6,3,True,False,False,referred to,cited,cited
+cited,180,0.23333333333333334,2,1,True,True,True,followed,distinguished,applied
+cited,1631,0.2427958307786634,1,1,True,False,False,referred to,cited,cited
+considered,1197,0.3116123642439432,4,1,True,False,True,referred to,considered,applied
+considered,153,0.29411764705882354,1,1,True,True,True,discussed,cited,applied
+considered,126,0.3492063492063492,3,1,True,True,True,referred to,cited,cited
+cited,209,0.22966507177033493,2,1,True,False,False,discussed,cited,cited
+referred to,104,0.3269230769230769,3,2,True,True,True,cited,cited,cited
+cited,172,0.36046511627906974,3,1,True,False,True,distinguished,cited,referred to
+cited,120,0.35,1,1,True,True,True,considered,discussed,referred to
+cited,56,0.25,1,1,False,False,False,cited,cited,cited
+referred to,127,0.2283464566929134,1,1,False,False,False,referred to,referred to,referred to
+referred to,88,0.18181818181818182,4,2,True,True,False,discussed,discussed,referred to
+applied,50,0.3,2,1,True,True,True,cited,cited,cited
+cited,95,0.12631578947368421,2,2,False,True,False,cited,applied,cited
+cited,76,0.2236842105263158,3,3,False,False,False,cited,cited,cited
+cited,88,0.4318181818181818,7,5,False,False,False,cited,cited,cited
+cited,111,0.36036036036036034,4,2,False,False,False,cited,cited,cited
+cited,287,0.30662020905923343,11,1,True,True,False,referred to,referred to,cited
+cited,115,0.33043478260869563,4,5,False,False,False,cited,cited,cited
+cited,243,0.20987654320987653,8,1,False,False,False,cited,cited,cited
+cited,73,0.273972602739726,3,3,False,False,False,cited,cited,cited
+cited,91,0.4725274725274725,3,1,False,True,False,cited,considered,cited
+discussed,140,0.37142857142857144,1,1,True,True,False,considered,cited,discussed
+cited,180,0.26666666666666666,9,1,True,True,True,followed,followed,followed
+cited,275,0.4109090909090909,1,1,True,True,False,considered,referred to,cited
+cited,94,0.3829787234042553,1,1,True,False,True,considered,cited,referred to
+considered,193,0.22797927461139897,1,1,False,True,True,considered,cited,cited
+considered,154,0.3181818181818182,1,1,True,True,True,followed,followed,referred to
+considered,62,0.3064516129032258,2,1,True,True,True,cited,cited,cited
+cited,37,0.2972972972972973,1,1,False,False,False,cited,cited,cited
+cited,52,0.34615384615384615,3,2,False,False,False,cited,cited,cited
+cited,173,0.2832369942196532,2,1,False,False,False,cited,cited,cited
+applied,32,0.34375,4,2,True,True,True,cited,cited,cited
+referred to,87,0.19540229885057472,4,1,True,True,True,cited,cited,cited
+cited,125,0.152,1,1,True,False,False,considered,cited,cited
+cited,69,0.34782608695652173,0,1,True,False,False,distinguished,cited,cited
+referred to,50,0.34,2,1,True,False,True,considered,referred to,followed
+cited,58,0.3793103448275862,0,1,False,False,False,cited,cited,cited
+cited,134,0.29850746268656714,6,2,False,False,False,cited,cited,cited
+cited,70,0.34285714285714286,5,2,False,False,False,cited,cited,cited
+followed,40,0.25,1,1,True,True,True,applied,cited,referred to
+cited,73,0.3835616438356164,1,2,True,False,False,followed,cited,cited
+cited,206,0.3592233009708738,6,4,False,False,False,cited,cited,cited
+cited,73,0.410958904109589,4,2,False,False,False,cited,cited,cited
+considered,208,0.32211538461538464,1,1,True,True,False,applied,discussed,considered
+cited,724,0.3149171270718232,5,1,True,True,True,distinguished,distinguished,applied
+applied,57,0.38596491228070173,0,1,False,True,True,applied,cited,cited
+cited,218,0.16055045871559634,3,1,False,False,False,cited,cited,cited
+referred to,58,0.27586206896551724,2,2,True,False,False,cited,referred to,referred to
+cited,715,0.2083916083916084,2,1,True,True,False,applied,discussed,cited
+cited,768,0.2864583333333333,8,1,True,True,False,discussed,discussed,cited
+discussed,845,0.3881656804733728,39,1,True,True,True,referred to,considered,referred to
+referred to,107,0.4205607476635514,6,2,False,True,False,referred to,cited,referred to
+discussed,825,0.3284848484848485,34,1,True,False,True,referred to,discussed,referred to
+cited,93,0.1935483870967742,0,1,True,False,False,referred to,cited,cited
+referred to,359,0.24512534818941503,7,1,True,True,True,cited,applied,applied
+discussed,187,0.25133689839572193,2,1,True,False,False,followed,discussed,discussed
+considered,424,0.3136792452830189,6,2,True,True,True,followed,applied,applied
+cited,127,0.3700787401574803,7,7,True,False,False,referred to,cited,cited
+cited,169,0.3668639053254438,1,1,True,False,False,applied,cited,cited
+cited,301,0.38205980066445183,10,1,False,True,True,cited,followed,applied
+cited,54,0.3148148148148148,4,1,False,False,False,cited,cited,cited
+cited,147,0.25170068027210885,2,1,False,False,False,cited,cited,cited
+cited,104,0.22115384615384615,5,2,True,False,False,considered,cited,cited
+cited,108,0.23148148148148148,1,1,True,False,True,applied,cited,applied
+distinguished,561,0.18181818181818182,4,1,True,True,True,discussed,cited,considered
+considered,186,0.1881720430107527,1,1,True,True,False,discussed,distinguished,considered
+cited,67,0.29850746268656714,2,1,True,False,False,applied,cited,cited
+cited,38,0.2894736842105263,1,1,False,False,False,cited,cited,cited
+referred to,182,0.2087912087912088,2,1,True,True,False,distinguished,cited,referred to
+followed,70,0.44285714285714284,1,1,True,True,False,distinguished,cited,followed
+cited,229,0.3318777292576419,17,1,True,False,False,referred to,cited,cited
+referred to,35,0.2857142857142857,1,1,True,True,False,cited,cited,referred to
+referred to,96,0.19791666666666666,1,1,False,True,True,referred to,cited,followed
+cited,37,0.1891891891891892,2,1,False,False,False,cited,cited,cited
+referred to,49,0.32653061224489793,1,1,True,True,True,cited,cited,cited
+cited,158,0.20253164556962025,0,3,True,False,True,referred to,cited,referred to
+cited,100,0.26,1,1,True,False,True,referred to,cited,referred to
+referred to,311,0.28938906752411575,4,1,True,True,True,cited,cited,cited
+cited,172,0.38372093023255816,1,1,True,False,False,discussed,cited,cited
+cited,137,0.21897810218978103,1,1,False,False,False,cited,cited,cited
+discussed,213,0.352112676056338,2,1,False,False,False,discussed,discussed,discussed
+applied,170,0.3235294117647059,1,1,True,True,True,cited,cited,cited
+cited,458,0.20305676855895197,1,1,True,True,False,distinguished,followed,cited
+referred to,272,0.3602941176470588,1,1,True,False,True,considered,referred to,considered
+referred to,122,0.22950819672131148,4,1,False,True,False,referred to,discussed,referred to
+referred to,43,0.2558139534883721,4,2,True,True,False,applied,cited,referred to
+referred to,78,0.2692307692307692,2,1,True,True,True,applied,cited,cited
+referred to,37,0.2972972972972973,2,1,True,True,True,applied,cited,cited
+referred to,47,0.2978723404255319,2,1,False,False,False,referred to,referred to,referred to
+cited,335,0.24477611940298508,3,2,True,False,False,considered,cited,cited
+cited,216,0.2361111111111111,3,1,True,True,False,discussed,referred to,cited
+cited,263,0.28517110266159695,3,1,False,False,False,cited,cited,cited
+discussed,125,0.32,2,1,True,True,True,cited,cited,applied
+applied,102,0.21568627450980393,1,1,True,True,True,discussed,cited,cited
+cited,64,0.265625,1,1,True,False,True,considered,cited,distinguished
+cited,58,0.3103448275862069,1,1,False,False,False,cited,cited,cited
+referred to,43,0.16279069767441862,1,1,False,True,True,referred to,cited,cited
+referred to,19,0.2631578947368421,2,1,True,True,True,cited,cited,cited
+referred to,162,0.2777777777777778,3,3,False,True,True,referred to,cited,cited
+considered,97,0.17525773195876287,1,1,True,True,True,referred to,cited,distinguished
+cited,42,0.2857142857142857,1,1,False,False,True,cited,cited,considered
+cited,144,0.19444444444444445,2,1,False,False,False,cited,cited,cited
+cited,190,0.3,8,1,False,False,False,cited,cited,cited
+cited,94,0.2978723404255319,6,1,False,False,False,cited,cited,cited
+cited,63,0.4126984126984127,2,2,True,False,False,referred to,cited,cited
+cited,44,0.36363636363636365,2,1,False,False,False,cited,cited,cited
+applied,189,0.38095238095238093,8,1,False,False,False,applied,applied,applied
+distinguished,132,0.22727272727272727,2,1,True,False,False,followed,distinguished,distinguished
+referred to,523,0.2638623326959847,4,1,True,True,False,cited,cited,referred to
+cited,204,0.27941176470588236,2,1,True,False,False,discussed,cited,cited
+followed,93,0.24731182795698925,1,1,False,False,True,followed,followed,considered
+applied,755,0.16688741721854305,1,1,True,True,True,referred to,cited,cited
+referred to,248,0.31048387096774194,6,1,True,True,False,followed,applied,referred to
+referred to,76,0.4605263157894737,3,1,False,True,True,referred to,cited,cited
+discussed,220,0.4,2,1,True,True,True,followed,followed,cited
+applied,120,0.425,4,1,True,True,True,followed,referred to,referred to
+cited,147,0.21768707482993196,1,1,False,False,False,cited,cited,cited
+followed,84,0.2261904761904762,2,1,True,True,True,considered,cited,referred to
+discussed,200,0.215,1,1,True,True,True,followed,cited,cited
+distinguished,129,0.46511627906976744,3,4,True,False,True,applied,distinguished,cited
+cited,233,0.26180257510729615,3,1,True,True,True,discussed,distinguished,distinguished
+distinguished,88,0.25,1,1,True,True,True,applied,considered,considered
+referred to,157,0.43312101910828027,4,3,False,False,False,referred to,referred to,referred to
+referred to,126,0.36507936507936506,4,1,False,True,True,referred to,cited,cited
+considered,52,0.17307692307692307,2,2,True,True,True,cited,cited,cited
+cited,132,0.09848484848484848,1,1,True,False,False,referred to,cited,cited
+followed,1050,0.29904761904761906,16,1,True,True,False,referred to,cited,followed
+followed,65,0.24615384615384617,4,2,False,True,True,followed,cited,cited
+referred to,94,0.4148936170212766,8,2,True,True,False,cited,cited,referred to
+cited,329,0.17933130699088146,6,1,False,False,False,cited,cited,cited
+followed,73,0.3835616438356164,2,1,True,True,True,referred to,referred to,cited
+referred to,79,0.3037974683544304,5,1,True,True,True,cited,cited,cited
+followed,145,0.15862068965517243,1,1,False,True,True,followed,considered,cited
+cited,352,0.2471590909090909,2,1,True,False,False,considered,cited,cited
+cited,78,0.24358974358974358,2,1,True,False,True,referred to,cited,referred to
+discussed,422,0.25829383886255924,2,1,True,True,True,distinguished,cited,cited
+cited,91,0.34065934065934067,1,1,True,False,False,distinguished,cited,cited
+cited,191,0.3298429319371728,8,1,True,False,False,referred to,cited,cited
+cited,301,0.28903654485049834,3,1,True,True,True,followed,discussed,discussed
+distinguished,79,0.21518987341772153,2,1,True,True,True,cited,cited,cited
+referred to,116,0.35344827586206895,3,1,True,True,False,cited,cited,referred to
+applied,355,0.3323943661971831,1,1,True,True,False,cited,considered,applied
+cited,36,0.2777777777777778,2,1,False,True,True,cited,referred to,referred to
+cited,132,0.16666666666666666,3,2,True,True,False,followed,considered,cited
+cited,339,0.25958702064896755,6,1,True,False,False,distinguished,cited,cited
+followed,205,0.24390243902439024,4,1,True,True,True,referred to,cited,cited
+cited,113,0.23008849557522124,5,1,False,False,False,cited,cited,cited
+cited,522,0.3275862068965517,14,1,True,True,False,applied,applied,cited
+cited,80,0.3,4,1,True,True,False,applied,referred to,cited
+cited,83,0.14457831325301204,1,1,True,False,False,applied,cited,cited
+cited,89,0.2247191011235955,4,2,False,False,False,cited,cited,cited
+cited,55,0.34545454545454546,2,2,False,False,False,cited,cited,cited
+cited,72,0.2777777777777778,2,2,False,False,False,cited,cited,cited
+cited,115,0.1391304347826087,1,1,False,False,False,cited,cited,cited
+considered,356,0.33707865168539325,10,1,True,False,False,applied,considered,considered
+cited,79,0.25316455696202533,2,1,True,True,True,applied,referred to,referred to
+cited,327,0.3058103975535168,2,1,False,True,False,cited,considered,cited
+referred to,66,0.21212121212121213,2,1,False,True,False,referred to,cited,referred to
+considered,27,0.37037037037037035,2,1,True,True,True,cited,cited,cited
+followed,150,0.26,2,1,False,True,False,followed,discussed,followed
+cited,328,0.22560975609756098,6,1,True,False,False,discussed,cited,cited
+cited,413,0.35351089588377727,3,1,True,True,False,distinguished,referred to,cited
+referred to,140,0.37142857142857144,1,1,False,True,True,referred to,followed,cited
+applied,222,0.27927927927927926,1,1,False,True,False,applied,cited,applied
+referred to,109,0.3486238532110092,2,1,False,False,False,referred to,referred to,referred to
+followed,104,0.33653846153846156,2,1,True,True,True,discussed,cited,cited
+referred to,38,0.5263157894736842,1,1,True,True,True,cited,cited,cited
+considered,131,0.44274809160305345,2,1,False,True,True,considered,cited,cited
+cited,290,0.16206896551724137,2,1,True,False,False,distinguished,cited,cited
+applied,118,0.17796610169491525,6,5,True,True,True,referred to,cited,cited
+cited,108,0.28703703703703703,2,1,True,True,False,discussed,discussed,cited
+applied,78,0.38461538461538464,1,1,True,True,True,discussed,cited,referred to
+referred to,254,0.25984251968503935,3,1,True,True,True,followed,cited,cited
+applied,90,0.28888888888888886,1,1,True,True,True,considered,cited,cited
+followed,96,0.2916666666666667,2,1,True,False,False,cited,followed,followed
+followed,89,0.15730337078651685,2,1,True,True,True,cited,cited,cited
+referred to,194,0.34536082474226804,4,1,False,True,False,referred to,cited,referred to
+referred to,121,0.5619834710743802,1,1,True,True,True,cited,cited,cited
+referred to,237,0.4177215189873418,4,1,False,True,True,referred to,applied,cited
+cited,107,0.2803738317757009,10,4,True,False,False,referred to,cited,cited
+cited,227,0.2599118942731278,13,1,True,False,False,followed,cited,cited
+discussed,169,0.3668639053254438,14,1,True,True,True,cited,cited,followed
+cited,208,0.35096153846153844,2,1,True,False,True,discussed,cited,followed
+cited,158,0.3670886075949367,6,1,False,False,True,cited,cited,applied
+cited,254,0.3779527559055118,11,1,False,True,False,cited,applied,cited
+cited,130,0.5076923076923077,1,1,False,False,True,cited,cited,referred to
+referred to,292,0.2910958904109589,15,1,True,True,True,applied,cited,cited
+discussed,845,0.3585798816568047,12,1,False,True,False,discussed,referred to,discussed
+discussed,505,0.30297029702970296,4,1,True,True,False,distinguished,applied,discussed
+followed,283,0.24381625441696114,7,1,True,False,False,considered,followed,followed
+discussed,27,0.2222222222222222,1,1,True,True,True,referred to,cited,cited
+referred to,161,0.21739130434782608,1,1,False,False,True,referred to,referred to,cited
+cited,104,0.25961538461538464,3,2,False,False,True,cited,cited,followed
+cited,73,0.4931506849315068,6,3,True,True,True,referred to,referred to,referred to
+applied,224,0.3705357142857143,12,1,True,True,True,followed,cited,cited
+applied,319,0.4608150470219436,4,1,False,False,False,applied,applied,applied
+cited,69,0.4492753623188406,3,3,True,False,False,followed,cited,cited
+cited,83,0.25301204819277107,2,2,False,False,False,cited,cited,cited
+cited,176,0.18181818181818182,2,1,False,False,False,cited,cited,cited
+cited,1208,0.35513245033112584,13,14,True,False,True,applied,cited,followed
+cited,121,0.23140495867768596,1,1,True,False,False,followed,cited,cited
+referred to,223,0.17488789237668162,4,1,False,True,False,referred to,applied,referred to
+distinguished,98,0.336734693877551,4,1,True,True,False,referred to,referred to,distinguished
+followed,766,0.15274151436031333,2,1,False,True,True,followed,cited,cited
+followed,106,0.1509433962264151,2,1,True,True,True,cited,cited,cited
+followed,45,0.2,1,1,True,True,True,cited,cited,cited
+followed,212,0.19811320754716982,4,1,False,False,True,followed,followed,cited
+considered,395,0.39746835443037976,3,1,False,False,False,considered,considered,considered
+considered,312,0.34935897435897434,5,1,False,True,False,considered,distinguished,considered
+cited,124,0.28225806451612906,1,1,True,True,True,referred to,referred to,referred to
+cited,133,0.3609022556390977,8,1,False,False,False,cited,cited,cited
+cited,147,0.3333333333333333,3,1,False,False,False,cited,cited,cited
+cited,82,0.3902439024390244,1,1,True,True,False,referred to,referred to,cited
+cited,46,0.2391304347826087,1,2,False,False,False,cited,cited,cited
+applied,103,0.2912621359223301,3,1,False,False,False,applied,applied,applied
+applied,111,0.2072072072072072,4,2,True,True,True,followed,referred to,followed
+referred to,459,0.3769063180827887,14,1,True,True,False,cited,discussed,referred to
+referred to,74,0.28378378378378377,2,1,True,True,True,cited,cited,cited
+cited,304,0.20723684210526316,3,1,True,True,False,followed,referred to,cited
+considered,103,0.33980582524271846,2,1,True,True,True,applied,cited,cited
+cited,186,0.34408602150537637,9,1,True,True,False,referred to,referred to,cited
+cited,321,0.34579439252336447,6,1,True,False,False,followed,cited,cited
+referred to,100,0.34,5,4,True,True,True,cited,cited,cited
+applied,95,0.2631578947368421,1,1,True,True,True,referred to,cited,cited
+cited,120,0.4,6,3,False,False,True,cited,cited,considered
+referred to,54,0.35185185185185186,2,1,False,True,False,referred to,cited,referred to
+cited,60,0.23333333333333334,0,1,True,False,False,applied,cited,cited
+cited,157,0.2802547770700637,1,1,False,False,False,cited,cited,cited
+cited,157,0.2484076433121019,7,2,False,False,False,cited,cited,cited
+referred to,402,0.29850746268656714,1,1,False,False,True,referred to,referred to,cited
+referred to,768,0.22916666666666666,3,1,False,False,False,referred to,referred to,referred to
+referred to,119,0.4369747899159664,9,2,False,False,False,referred to,referred to,referred to
+cited,197,0.4720812182741117,0,1,True,True,False,applied,referred to,cited
+followed,278,0.36330935251798563,7,1,False,True,True,followed,considered,considered
+followed,572,0.3723776223776224,3,1,True,True,True,cited,referred to,cited
+followed,127,0.2440944881889764,2,1,True,True,False,referred to,referred to,followed
+applied,1152,0.2821180555555556,22,1,True,True,True,followed,followed,followed
+cited,117,0.49572649572649574,3,4,True,False,True,considered,cited,applied
+considered,179,0.33519553072625696,4,1,False,True,True,considered,cited,cited
+referred to,408,0.3431372549019608,5,1,True,True,True,cited,applied,cited
+referred to,239,0.2217573221757322,6,1,True,True,True,followed,considered,cited
+cited,79,0.4430379746835443,4,4,False,False,False,cited,cited,cited
+considered,365,0.27671232876712326,11,1,True,False,True,referred to,considered,referred to
+considered,1849,0.2871822606814494,46,1,False,False,True,considered,considered,referred to
+considered,340,0.31470588235294117,7,1,True,True,True,applied,applied,applied
+considered,402,0.32338308457711445,3,1,False,False,False,considered,considered,considered
+referred to,131,0.44274809160305345,2,1,True,True,True,cited,cited,cited
+cited,84,0.34523809523809523,4,2,False,False,False,cited,cited,cited
+cited,229,0.33624454148471616,2,1,True,False,False,referred to,cited,cited
+cited,87,0.27586206896551724,3,1,False,False,False,cited,cited,cited
+cited,100,0.38,3,2,False,False,False,cited,cited,cited
+applied,71,0.39436619718309857,3,1,False,True,False,applied,cited,applied
+cited,115,0.5478260869565217,4,1,False,False,False,cited,cited,cited
+cited,89,0.3146067415730337,2,1,True,True,True,followed,discussed,applied
+followed,306,0.4542483660130719,3,1,False,True,True,followed,applied,cited
+cited,155,0.5225806451612903,2,1,True,False,False,followed,cited,cited
+cited,99,0.40404040404040403,3,1,True,True,True,followed,followed,followed
+cited,94,0.2872340425531915,3,1,True,True,True,applied,applied,applied
+applied,535,0.4130841121495327,2,1,True,True,False,followed,cited,applied
+referred to,37,0.40540540540540543,2,1,True,True,True,cited,cited,cited
+applied,86,0.3953488372093023,5,1,True,True,True,cited,cited,cited
+applied,284,0.25,2,1,True,False,False,considered,applied,applied
+considered,301,0.2059800664451827,2,1,True,True,False,discussed,discussed,considered
+distinguished,136,0.29411764705882354,2,1,True,True,True,considered,considered,considered
+referred to,138,0.4420289855072464,4,1,True,True,True,discussed,cited,cited
+cited,29,0.41379310344827586,1,1,False,False,False,cited,cited,cited
+referred to,38,0.2894736842105263,1,1,True,True,True,cited,cited,cited
+referred to,67,0.2835820895522388,2,2,True,True,True,cited,cited,cited
+cited,145,0.3310344827586207,3,1,True,True,True,followed,discussed,considered
+considered,216,0.1712962962962963,1,1,True,False,False,applied,considered,considered
+referred to,188,0.24468085106382978,6,1,True,True,False,discussed,cited,referred to
+cited,60,0.15,1,1,False,False,False,cited,cited,cited
+applied,414,0.18115942028985507,2,1,True,False,True,followed,applied,cited
+cited,81,0.35802469135802467,5,3,False,False,False,cited,cited,cited
+cited,168,0.30357142857142855,10,4,False,False,True,cited,cited,applied
+cited,147,0.2857142857142857,7,1,False,False,False,cited,cited,cited
+cited,378,0.3412698412698413,21,1,False,False,False,cited,cited,cited
+applied,112,0.19642857142857142,1,1,True,True,True,cited,referred to,cited
+cited,55,0.2545454545454545,4,2,False,False,False,cited,cited,cited
+cited,94,0.22340425531914893,4,2,True,False,True,applied,cited,referred to
+referred to,234,0.2564102564102564,2,1,True,True,False,followed,applied,referred to
+referred to,106,0.19811320754716982,5,1,False,False,False,referred to,referred to,referred to
+considered,521,0.2591170825335892,2,1,True,True,False,referred to,referred to,considered
+cited,119,0.2605042016806723,2,1,True,True,True,referred to,referred to,referred to
+referred to,39,0.20512820512820512,3,1,False,True,True,referred to,cited,cited
+cited,85,0.1411764705882353,2,1,True,False,False,followed,cited,cited
+cited,52,0.15384615384615385,2,1,True,True,False,followed,referred to,cited
+referred to,229,0.2838427947598253,1,1,True,True,True,cited,cited,cited
+considered,451,0.22172949002217296,2,1,True,False,True,followed,considered,cited
+cited,101,0.15841584158415842,1,1,False,False,False,cited,cited,cited
+cited,240,0.2,1,1,False,True,False,cited,considered,cited
+considered,112,0.32142857142857145,5,1,True,True,False,cited,cited,considered
+considered,231,0.48484848484848486,8,1,True,True,False,referred to,referred to,considered
+cited,61,0.32786885245901637,1,1,False,False,False,cited,cited,cited
+cited,139,0.28776978417266186,1,1,True,False,False,discussed,cited,cited
+discussed,96,0.4166666666666667,2,1,True,True,False,applied,cited,discussed
+cited,252,0.27380952380952384,8,2,True,False,False,distinguished,cited,cited
+cited,1200,0.18666666666666668,3,1,True,True,True,referred to,followed,applied
+cited,122,0.26229508196721313,2,1,False,True,False,cited,followed,cited
+cited,65,0.3230769230769231,3,1,True,False,False,applied,cited,cited
+considered,259,0.28185328185328185,4,1,True,True,True,referred to,distinguished,distinguished
+referred to,98,0.35714285714285715,3,1,True,False,False,followed,referred to,referred to
+cited,63,0.31746031746031744,1,1,True,False,False,discussed,cited,cited
+cited,77,0.37662337662337664,3,1,True,False,True,followed,cited,applied
+cited,114,0.14912280701754385,2,1,True,False,False,referred to,cited,cited
+applied,328,0.27134146341463417,3,1,True,True,True,considered,cited,cited
+referred to,187,0.34759358288770054,1,1,True,True,True,considered,cited,cited
+referred to,74,0.3783783783783784,2,1,False,False,False,referred to,referred to,referred to
+applied,89,0.4943820224719101,2,1,True,True,True,discussed,cited,cited
+distinguished,150,0.38666666666666666,1,1,True,True,True,cited,cited,cited
+cited,104,0.23076923076923078,1,1,False,True,True,cited,discussed,referred to
+cited,105,0.14285714285714285,1,1,False,False,True,cited,cited,referred to
+cited,57,0.24561403508771928,1,1,False,False,False,cited,cited,cited
+applied,164,0.3170731707317073,1,1,False,True,True,applied,cited,cited
+considered,137,0.29927007299270075,6,1,True,True,True,applied,cited,cited
+considered,822,0.31386861313868614,6,1,True,True,True,referred to,followed,cited
+followed,150,0.22,2,1,True,True,True,referred to,cited,cited
+cited,111,0.35135135135135137,1,1,True,False,True,referred to,cited,referred to
+applied,52,0.25,2,1,True,True,False,cited,cited,applied
+followed,39,0.3333333333333333,3,1,False,True,False,followed,cited,followed
+cited,30,0.36666666666666664,1,1,False,False,False,cited,cited,cited
+cited,165,0.2727272727272727,2,1,True,True,True,considered,considered,followed
+cited,150,0.20666666666666667,4,1,True,True,False,followed,followed,cited
+considered,164,0.3170731707317073,1,1,True,True,True,distinguished,cited,cited
+cited,107,0.2336448598130841,4,3,True,False,True,applied,cited,followed
+referred to,226,0.2920353982300885,1,1,True,False,False,cited,referred to,referred to
+referred to,120,0.375,2,2,True,False,False,distinguished,referred to,referred to
+referred to,130,0.13846153846153847,1,1,True,True,True,cited,cited,cited
+referred to,217,0.31336405529953915,4,1,True,False,True,distinguished,referred to,followed
+distinguished,96,0.23958333333333334,1,1,False,False,False,distinguished,distinguished,distinguished
+applied,457,0.33916849015317285,3,1,False,False,False,applied,applied,applied
+cited,158,0.37341772151898733,4,1,True,False,True,applied,cited,applied
+applied,328,0.375,11,1,True,False,True,cited,applied,cited
+applied,84,0.25,2,1,False,True,True,applied,referred to,cited
+cited,82,0.45121951219512196,2,2,False,True,False,cited,distinguished,cited
+cited,401,0.4463840399002494,2,1,False,False,False,cited,cited,cited
+cited,95,0.5263157894736842,2,2,False,False,False,cited,cited,cited
+cited,179,0.24022346368715083,2,1,False,False,False,cited,cited,cited
+cited,235,0.40425531914893614,2,1,True,True,True,applied,applied,applied
+cited,119,0.46218487394957986,7,1,False,False,True,cited,cited,applied
+cited,341,0.5073313782991202,13,2,False,False,False,cited,cited,cited
+cited,95,0.3157894736842105,2,2,False,False,False,cited,cited,cited
+cited,125,0.288,1,1,False,False,False,cited,cited,cited
+cited,55,0.4,2,1,False,False,False,cited,cited,cited
+applied,1770,0.3045197740112994,23,1,True,False,False,considered,applied,applied
+distinguished,284,0.39436619718309857,7,1,True,True,False,cited,cited,distinguished
+cited,81,0.18518518518518517,3,1,True,False,True,followed,cited,referred to
+cited,55,0.2,1,1,True,False,False,followed,cited,cited
+cited,297,0.27946127946127947,2,1,True,True,True,discussed,discussed,applied
+cited,265,0.47547169811320755,3,1,False,False,False,cited,cited,cited
+considered,126,0.3968253968253968,6,1,True,True,False,cited,cited,considered
+cited,90,0.2111111111111111,5,2,True,True,True,referred to,referred to,considered
+referred to,88,0.2159090909090909,1,1,True,True,False,followed,distinguished,referred to
+cited,201,0.2835820895522388,4,4,True,True,True,applied,applied,applied
+referred to,267,0.3146067415730337,10,1,True,True,False,cited,cited,referred to
+cited,60,0.23333333333333334,4,1,True,False,True,referred to,cited,referred to
+cited,155,0.3225806451612903,2,1,False,False,False,cited,cited,cited
+discussed,508,0.34448818897637795,5,1,False,False,False,discussed,discussed,discussed
+cited,138,0.26811594202898553,1,1,True,False,False,distinguished,cited,cited
+cited,196,0.25,2,1,True,False,False,considered,cited,cited
+cited,199,0.44221105527638194,9,1,True,False,False,applied,cited,cited
+cited,395,0.5113924050632911,12,1,True,False,False,applied,cited,cited
+cited,86,0.26744186046511625,2,1,True,False,False,applied,cited,cited
+considered,256,0.22265625,1,1,True,True,True,followed,followed,discussed
+applied,242,0.23553719008264462,2,1,False,True,True,applied,cited,cited
+followed,108,0.37037037037037035,8,4,True,True,True,cited,cited,cited
+discussed,215,0.22790697674418606,2,1,False,True,False,discussed,cited,discussed
+referred to,281,0.25622775800711745,1,1,True,True,False,considered,cited,referred to
+cited,654,0.32262996941896027,19,1,False,True,True,cited,followed,applied
+applied,297,0.4444444444444444,0,1,True,False,False,distinguished,applied,applied
+cited,103,0.21359223300970873,2,1,True,False,False,referred to,cited,cited
+cited,138,0.16666666666666666,5,2,False,False,False,cited,cited,cited
+followed,201,0.19900497512437812,8,1,False,True,True,followed,applied,applied
+considered,313,0.17252396166134185,4,1,True,True,True,distinguished,distinguished,applied
+applied,67,0.23880597014925373,2,1,True,True,False,referred to,cited,applied
+cited,111,0.3063063063063063,2,1,True,False,False,applied,cited,cited
+referred to,96,0.3645833333333333,5,1,True,True,True,cited,cited,followed
+cited,169,0.3668639053254438,4,6,True,False,False,applied,cited,cited
+applied,693,0.3593073593073593,21,1,True,True,True,cited,followed,followed
+cited,70,0.34285714285714286,4,3,False,False,False,cited,cited,cited
+discussed,443,0.3747178329571106,21,1,True,True,True,applied,applied,considered
+applied,218,0.42660550458715596,2,1,False,True,True,applied,referred to,referred to
+followed,610,0.3704918032786885,38,1,True,True,True,cited,discussed,cited
+referred to,452,0.37389380530973454,21,1,True,True,True,followed,followed,discussed
+referred to,359,0.3426183844011142,19,1,True,True,True,applied,considered,cited
+discussed,197,0.3350253807106599,6,1,True,True,True,applied,cited,cited
+cited,245,0.37142857142857144,10,1,True,True,False,applied,considered,cited
+discussed,316,0.4050632911392405,3,1,True,True,True,applied,cited,cited
+cited,183,0.453551912568306,1,1,True,False,False,distinguished,cited,cited
+applied,129,0.24806201550387597,1,1,True,True,True,referred to,cited,cited
+cited,431,0.2691415313225058,0,1,True,True,False,referred to,referred to,cited
+applied,143,0.23076923076923078,1,1,True,True,False,referred to,cited,applied
+cited,50,0.3,3,1,True,False,False,applied,cited,cited
+referred to,116,0.27586206896551724,4,1,True,True,True,followed,considered,cited
+applied,228,0.4342105263157895,2,1,False,True,True,applied,cited,cited
+followed,65,0.27692307692307694,3,2,True,True,True,cited,cited,cited
+applied,740,0.30405405405405406,1,1,False,True,False,applied,considered,applied
+cited,52,0.25,1,1,True,False,False,discussed,cited,cited
+referred to,439,0.38724373576309795,8,1,True,True,True,discussed,applied,cited
+discussed,538,0.37732342007434944,4,1,False,False,False,discussed,discussed,discussed
+referred to,561,0.3333333333333333,1,1,True,True,True,discussed,cited,cited
+cited,231,0.4935064935064935,2,1,True,False,True,considered,cited,considered
+referred to,51,0.3333333333333333,2,2,True,True,True,cited,cited,cited
+cited,79,0.13924050632911392,4,2,False,False,True,cited,cited,referred to
+cited,119,0.23529411764705882,2,2,True,False,False,discussed,cited,cited
+referred to,98,0.20408163265306123,2,1,False,False,False,referred to,referred to,referred to
+cited,655,0.3114503816793893,1,1,True,True,True,considered,applied,followed
+referred to,212,0.25471698113207547,4,1,True,True,True,cited,cited,cited
+cited,57,0.3333333333333333,3,1,False,False,False,cited,cited,cited
+cited,32,0.40625,1,1,False,False,False,cited,cited,cited
+cited,96,0.2604166666666667,5,3,True,False,False,followed,cited,cited
+applied,203,0.2561576354679803,2,1,True,True,True,followed,cited,cited
+cited,373,0.3941018766756032,7,1,True,False,True,applied,cited,applied
+referred to,158,0.379746835443038,2,1,True,True,True,applied,cited,cited
+referred to,47,0.40425531914893614,1,1,True,True,False,cited,cited,referred to
+cited,132,0.22727272727272727,2,3,True,True,False,discussed,considered,cited
+considered,398,0.36432160804020103,2,1,False,False,False,considered,considered,considered
+applied,308,0.3051948051948052,2,1,True,True,True,discussed,considered,considered
+applied,612,0.42483660130718953,12,1,False,False,True,applied,applied,considered
+considered,195,0.20512820512820512,1,1,True,True,True,discussed,applied,cited
+applied,140,0.2642857142857143,2,1,False,True,True,applied,considered,considered
+referred to,71,0.38028169014084506,1,1,True,True,True,cited,cited,cited
+followed,322,0.3416149068322981,1,1,True,True,True,referred to,applied,applied
+cited,132,0.2196969696969697,4,1,True,True,False,referred to,discussed,cited
+referred to,122,0.3114754098360656,5,1,True,True,False,cited,cited,referred to
+cited,57,0.2807017543859649,2,2,False,False,False,cited,cited,cited
+cited,68,0.22058823529411764,5,2,False,False,False,cited,cited,cited
+cited,302,0.40397350993377484,1,1,True,False,False,considered,cited,cited
+cited,55,0.2909090909090909,3,1,False,False,False,cited,cited,cited
+cited,75,0.32,4,3,False,False,False,cited,cited,cited
+referred to,78,0.2692307692307692,2,1,False,True,True,referred to,cited,cited
+cited,214,0.2803738317757009,3,1,True,False,False,discussed,cited,cited
+followed,305,0.28524590163934427,1,1,True,True,True,discussed,cited,cited
+applied,172,0.43023255813953487,6,1,True,True,True,cited,discussed,cited
+cited,51,0.27450980392156865,2,1,False,False,False,cited,cited,cited
+considered,249,0.26104417670682734,1,1,True,False,True,discussed,considered,distinguished
+considered,772,0.2616580310880829,1,1,True,True,True,discussed,applied,applied
+considered,302,0.23178807947019867,1,1,True,True,False,discussed,followed,considered
+followed,475,0.2673684210526316,6,1,True,True,True,cited,cited,cited
+cited,242,0.34710743801652894,4,2,True,False,False,referred to,cited,cited
+distinguished,95,0.23157894736842105,2,1,True,True,True,cited,cited,cited
+cited,87,0.3563218390804598,1,1,True,False,False,distinguished,cited,cited
+referred to,128,0.3515625,3,3,True,True,True,cited,followed,followed
+referred to,109,0.3486238532110092,1,1,True,True,True,followed,cited,cited
+applied,543,0.24861878453038674,9,1,True,True,True,referred to,followed,followed
+distinguished,128,0.28125,3,3,True,True,True,discussed,cited,discussed
+discussed,74,0.33783783783783783,1,1,True,True,True,cited,cited,referred to
+cited,776,0.2667525773195876,5,1,True,False,False,discussed,cited,cited
+referred to,71,0.4225352112676056,2,1,True,True,True,cited,cited,cited
+cited,298,0.18120805369127516,7,1,True,False,False,followed,cited,cited
+cited,340,0.28823529411764703,14,1,True,False,False,applied,cited,cited
+discussed,210,0.24761904761904763,2,1,True,False,True,applied,discussed,referred to
+cited,303,0.24752475247524752,2,1,True,True,True,referred to,referred to,referred to
+discussed,56,0.39285714285714285,1,1,True,True,True,referred to,cited,referred to
+applied,232,0.23275862068965517,2,1,True,True,True,cited,cited,cited
+followed,383,0.39425587467362927,3,1,True,False,True,discussed,followed,cited
+cited,83,0.1566265060240964,2,2,False,False,False,cited,cited,cited
+referred to,429,0.34965034965034963,4,1,False,True,True,referred to,cited,cited
+applied,224,0.28125,1,1,True,True,True,cited,cited,cited
+applied,81,0.1111111111111111,1,1,True,True,True,followed,cited,cited
+referred to,171,0.1286549707602339,2,1,True,True,True,considered,cited,cited
+followed,271,0.15498154981549817,2,1,True,True,True,considered,considered,considered
+referred to,40,0.275,1,1,True,False,False,cited,referred to,referred to
+cited,108,0.37962962962962965,1,1,False,False,False,cited,cited,cited
+followed,107,0.308411214953271,2,1,True,True,True,cited,cited,cited
+considered,203,0.4039408866995074,1,1,True,True,False,applied,referred to,considered
+cited,309,0.20388349514563106,13,5,False,True,False,cited,applied,cited
+cited,111,0.3333333333333333,2,1,True,True,True,applied,distinguished,referred to
+cited,46,0.2608695652173913,3,2,True,False,False,referred to,cited,cited
+cited,214,0.22897196261682243,4,1,True,True,True,applied,followed,followed
+applied,78,0.32051282051282054,2,2,True,True,True,cited,cited,cited
+followed,207,0.28019323671497587,3,1,True,True,True,considered,considered,cited
+referred to,138,0.18115942028985507,2,1,True,True,True,discussed,discussed,discussed
+applied,65,0.4461538461538462,5,2,True,True,False,cited,followed,applied
+referred to,286,0.2902097902097902,8,1,True,True,True,applied,cited,cited
+discussed,290,0.23448275862068965,5,1,True,True,False,applied,cited,discussed
+applied,102,0.27450980392156865,3,1,True,True,True,cited,cited,cited
+applied,166,0.39759036144578314,8,1,True,True,True,cited,cited,cited
+applied,276,0.3115942028985507,6,1,True,True,False,cited,followed,applied
+cited,82,0.24390243902439024,3,2,False,False,False,cited,cited,cited
+cited,108,0.3888888888888889,5,2,False,False,False,cited,cited,cited
+distinguished,359,0.27019498607242337,5,1,True,True,True,followed,referred to,cited
+cited,222,0.22072072072072071,3,1,True,True,False,considered,considered,cited
+applied,61,0.2786885245901639,2,1,False,True,True,applied,cited,referred to
+referred to,267,0.2546816479400749,1,1,True,True,True,cited,cited,followed
+followed,53,0.2641509433962264,3,1,True,True,True,cited,cited,cited
+considered,867,0.23529411764705882,17,1,True,True,True,applied,applied,applied
+cited,344,0.3866279069767442,19,1,False,False,False,cited,cited,cited
+cited,124,0.25806451612903225,4,2,True,True,False,considered,considered,cited
+referred to,63,0.30158730158730157,1,1,True,True,True,cited,cited,cited
+referred to,483,0.23395445134575568,8,1,True,True,True,discussed,discussed,cited
+referred to,165,0.24848484848484848,2,1,True,False,False,followed,referred to,referred to
+referred to,80,0.2,2,1,False,True,True,referred to,cited,cited
+considered,132,0.19696969696969696,1,1,True,True,True,distinguished,cited,cited
+referred to,139,0.3381294964028777,5,1,True,False,False,applied,referred to,referred to
+referred to,437,0.3501144164759725,2,1,True,False,False,distinguished,referred to,referred to
+followed,321,0.22118380062305296,4,1,True,True,False,considered,cited,followed
+referred to,42,0.35714285714285715,1,1,False,False,False,referred to,referred to,referred to
+discussed,2542,0.3709677419354839,2,1,True,False,False,distinguished,discussed,discussed
+cited,194,0.4381443298969072,1,1,True,True,False,distinguished,distinguished,cited
+cited,545,0.3467889908256881,2,1,True,True,False,distinguished,distinguished,cited
+cited,478,0.3179916317991632,7,1,True,True,False,applied,discussed,cited
+referred to,116,0.3879310344827586,3,1,True,True,True,distinguished,cited,cited
+cited,373,0.3780160857908847,2,1,True,True,True,distinguished,referred to,referred to
+cited,35,0.22857142857142856,2,1,False,True,False,cited,referred to,cited
+applied,75,0.21333333333333335,1,1,True,True,False,cited,cited,applied
+cited,112,0.4017857142857143,12,1,False,False,False,cited,cited,cited
+cited,190,0.26842105263157895,1,1,True,True,False,referred to,considered,cited
+cited,83,0.2891566265060241,1,1,True,False,False,referred to,cited,cited
+followed,152,0.26973684210526316,1,1,True,False,False,cited,followed,followed
+cited,91,0.21978021978021978,1,1,True,True,True,referred to,referred to,referred to
+referred to,348,0.15517241379310345,1,1,False,True,False,referred to,cited,referred to
+referred to,287,0.23344947735191637,1,1,False,True,True,referred to,applied,applied
+applied,189,0.30158730158730157,3,1,True,True,True,followed,cited,followed
+cited,133,0.2781954887218045,5,1,True,False,True,referred to,cited,followed
+cited,92,0.20652173913043478,3,2,True,False,False,applied,cited,cited
+referred to,63,0.3492063492063492,2,1,True,True,True,discussed,distinguished,cited
+cited,181,0.36464088397790057,4,1,True,True,False,followed,considered,cited
+distinguished,118,0.2711864406779661,0,1,True,False,False,considered,distinguished,distinguished
+followed,78,0.1282051282051282,1,1,True,True,False,referred to,cited,followed
+cited,70,0.3142857142857143,1,1,True,False,False,followed,cited,cited
+cited,94,0.2765957446808511,4,3,True,True,False,referred to,referred to,cited
+cited,94,0.3191489361702128,5,1,False,False,False,cited,cited,cited
+distinguished,317,0.26498422712933756,12,1,True,False,False,referred to,distinguished,distinguished
+distinguished,206,0.2669902912621359,2,1,False,True,True,distinguished,discussed,discussed
+distinguished,129,0.3178294573643411,3,1,True,True,True,cited,cited,followed
+followed,185,0.33513513513513515,1,1,True,True,True,distinguished,distinguished,distinguished
+cited,95,0.43157894736842106,2,1,True,False,False,followed,cited,cited
+referred to,47,0.3191489361702128,4,2,True,False,True,cited,referred to,cited
+considered,104,0.3942307692307692,6,2,True,True,True,cited,cited,cited
+cited,130,0.3,2,1,False,True,True,cited,referred to,applied
+referred to,269,0.3643122676579926,1,1,True,True,True,distinguished,discussed,discussed
+referred to,160,0.35,4,1,False,True,True,referred to,followed,followed
+considered,571,0.3309982486865149,9,1,False,False,False,considered,considered,considered
+discussed,199,0.3969849246231156,2,1,True,False,False,followed,discussed,discussed
+distinguished,106,0.4056603773584906,1,1,True,True,True,considered,considered,considered
+referred to,192,0.2708333333333333,5,1,True,True,True,cited,cited,cited
+referred to,96,0.4583333333333333,1,1,True,False,True,applied,referred to,cited
+considered,91,0.18681318681318682,2,1,True,True,True,cited,cited,cited
+considered,75,0.3466666666666667,2,1,True,True,True,discussed,cited,cited
+considered,142,0.2676056338028169,4,1,True,True,True,discussed,cited,cited
+cited,180,0.3,10,6,False,False,False,cited,cited,cited
+cited,133,0.2857142857142857,1,2,False,False,False,cited,cited,cited
+cited,138,0.32608695652173914,9,1,True,False,True,referred to,cited,followed
+referred to,75,0.21333333333333335,4,2,False,True,True,referred to,cited,cited
+applied,282,0.2553191489361702,3,1,False,True,True,applied,considered,cited
+discussed,460,0.20217391304347826,3,1,True,True,True,distinguished,followed,followed
+referred to,75,0.28,1,1,True,True,True,followed,cited,applied
+referred to,80,0.3625,4,1,False,False,False,referred to,referred to,referred to
+referred to,123,0.24390243902439024,5,1,False,True,False,referred to,followed,referred to
+cited,57,0.21052631578947367,3,3,False,False,True,cited,cited,referred to
+applied,216,0.2361111111111111,0,1,True,True,True,referred to,cited,referred to
+cited,240,0.25,1,1,False,False,False,cited,cited,cited
+cited,16,0.25,1,1,True,False,False,referred to,cited,cited
+cited,117,0.3504273504273504,1,1,False,False,True,cited,cited,considered
+applied,54,0.3148148148148148,1,1,True,True,True,distinguished,cited,cited
+referred to,87,0.21839080459770116,4,4,True,False,True,cited,referred to,cited
+referred to,119,0.31932773109243695,6,3,False,False,False,referred to,referred to,referred to
+referred to,164,0.17073170731707318,1,1,True,True,False,discussed,cited,referred to
+cited,224,0.26785714285714285,5,1,True,True,False,followed,applied,cited
+cited,178,0.3539325842696629,6,1,True,False,False,followed,cited,cited
+followed,176,0.18181818181818182,5,1,True,True,True,referred to,applied,applied
+followed,412,0.2936893203883495,10,1,True,True,True,cited,cited,cited
+considered,236,0.3008474576271186,0,1,False,True,True,considered,cited,distinguished
+cited,156,0.33974358974358976,1,1,True,True,False,considered,referred to,cited
+referred to,183,0.4644808743169399,1,1,True,True,True,cited,cited,cited
+cited,206,0.2912621359223301,1,1,True,True,False,referred to,referred to,cited
+cited,67,0.26865671641791045,2,1,True,True,False,followed,discussed,cited
+cited,56,0.17857142857142858,1,1,False,False,False,cited,cited,cited
+cited,125,0.296,2,1,True,False,False,referred to,cited,cited
+referred to,56,0.32142857142857145,5,3,True,False,False,cited,referred to,referred to
+discussed,270,0.36666666666666664,2,1,True,True,True,distinguished,cited,followed
+cited,107,0.2897196261682243,2,1,True,False,False,considered,cited,cited
+cited,118,0.2796610169491525,1,1,False,False,False,cited,cited,cited
+cited,235,0.3276595744680851,1,1,False,False,False,cited,cited,cited
+cited,99,0.3939393939393939,5,2,False,True,False,cited,distinguished,cited
+cited,160,0.30625,2,1,False,False,False,cited,cited,cited
+cited,83,0.3614457831325301,6,1,True,False,False,discussed,cited,cited
+cited,261,0.3371647509578544,12,1,True,False,False,discussed,cited,cited
+cited,31,0.22580645161290322,1,1,True,False,True,discussed,cited,applied
+cited,102,0.29411764705882354,4,2,True,False,True,applied,cited,referred to
+cited,111,0.3063063063063063,8,1,False,False,True,cited,cited,considered
+cited,227,0.42731277533039647,2,1,False,False,False,cited,cited,cited
+followed,183,0.2459016393442623,3,1,True,True,True,considered,applied,applied
+cited,113,0.3805309734513274,4,3,False,False,False,cited,cited,cited
+cited,283,0.3745583038869258,4,1,False,True,False,cited,followed,cited
+considered,90,0.28888888888888886,1,1,True,True,True,referred to,cited,referred to
+cited,120,0.3333333333333333,1,1,True,True,True,considered,considered,considered
+applied,592,0.28716216216216217,8,1,True,True,True,discussed,discussed,cited
+cited,169,0.25443786982248523,6,1,True,False,False,discussed,cited,cited
+referred to,98,0.22448979591836735,1,1,True,False,True,followed,referred to,cited
+followed,299,0.21070234113712374,6,1,False,False,False,followed,followed,followed
+followed,61,0.26229508196721313,2,2,True,True,True,referred to,cited,cited
+followed,270,0.27037037037037037,6,1,True,True,False,considered,considered,followed
+considered,672,0.3333333333333333,3,1,False,True,True,considered,applied,cited
+cited,66,0.21212121212121213,1,1,True,False,False,followed,cited,cited
+applied,481,0.2765072765072765,12,1,True,False,False,cited,applied,applied
+referred to,175,0.21142857142857144,0,1,True,True,True,applied,cited,cited
+followed,127,0.28346456692913385,3,1,True,True,True,referred to,referred to,referred to
+cited,224,0.25892857142857145,2,1,False,True,False,cited,considered,cited
+discussed,1406,0.4722617354196302,1,1,True,True,True,referred to,followed,cited
+cited,153,0.35947712418300654,2,1,False,True,False,cited,considered,cited
+applied,55,0.2545454545454545,2,1,True,True,False,cited,cited,applied
+referred to,255,0.2627450980392157,7,1,True,True,True,cited,cited,cited
+discussed,187,0.32085561497326204,3,1,True,True,True,cited,cited,cited
+considered,242,0.28512396694214875,10,1,True,False,False,cited,considered,considered
+referred to,55,0.3090909090909091,1,1,False,False,False,referred to,referred to,referred to
+cited,96,0.19791666666666666,2,1,True,False,True,followed,cited,distinguished
+cited,177,0.23728813559322035,6,1,True,False,True,referred to,cited,referred to
+cited,110,0.2909090909090909,2,1,False,False,False,cited,cited,cited
+referred to,611,0.3617021276595745,3,1,True,False,True,cited,referred to,cited
+applied,54,0.35185185185185186,1,2,True,True,True,cited,cited,cited
+cited,46,0.2826086956521739,1,1,False,False,False,cited,cited,cited
+followed,65,0.16923076923076924,1,1,True,True,True,cited,cited,cited
+cited,121,0.2975206611570248,2,1,True,False,False,followed,cited,cited
+distinguished,123,0.23577235772357724,2,1,True,False,True,followed,distinguished,considered
+cited,118,0.2033898305084746,2,1,True,True,False,followed,distinguished,cited
+cited,686,0.3498542274052478,10,1,False,False,False,cited,cited,cited
+cited,137,0.3357664233576642,4,2,False,False,False,cited,cited,cited
+cited,33,0.24242424242424243,2,1,False,True,True,cited,referred to,referred to
+cited,184,0.21739130434782608,4,2,True,False,False,referred to,cited,cited
+discussed,342,0.19005847953216373,3,1,True,True,True,followed,considered,cited
+cited,183,0.31693989071038253,1,1,False,False,False,cited,cited,cited
+referred to,71,0.38028169014084506,5,3,False,True,True,referred to,cited,cited
+cited,47,0.23404255319148937,3,2,True,False,True,followed,cited,considered
+cited,161,0.2360248447204969,4,4,True,True,False,followed,referred to,cited
+cited,84,0.15476190476190477,2,1,True,False,True,followed,cited,referred to
+referred to,53,0.3018867924528302,1,1,True,True,True,cited,cited,cited
+referred to,81,0.3333333333333333,2,2,True,True,True,cited,cited,cited
+cited,161,0.36024844720496896,4,4,False,False,True,cited,cited,referred to
+cited,82,0.2926829268292683,2,1,True,True,False,discussed,discussed,cited
+cited,80,0.175,1,1,False,False,False,cited,cited,cited
+referred to,223,0.3004484304932735,5,1,True,True,True,cited,followed,discussed
+cited,126,0.25396825396825395,2,1,True,False,True,considered,cited,referred to
+referred to,119,0.4117647058823529,0,2,True,True,False,distinguished,cited,referred to
+applied,197,0.39086294416243655,9,1,False,True,True,applied,cited,referred to
+cited,80,0.4,7,3,False,False,False,cited,cited,cited
+distinguished,66,0.19696969696969696,3,3,True,False,True,referred to,distinguished,referred to
+cited,217,0.2304147465437788,1,1,False,True,True,cited,referred to,referred to
+cited,214,0.21495327102803738,7,1,True,False,False,referred to,cited,cited
+cited,25,0.4,1,1,False,False,False,cited,cited,cited
+cited,110,0.3090909090909091,1,1,False,False,False,cited,cited,cited
+applied,89,0.29213483146067415,2,1,True,True,True,referred to,cited,cited
+referred to,113,0.35398230088495575,2,1,False,False,True,referred to,referred to,cited
+referred to,232,0.19827586206896552,0,1,False,False,False,referred to,referred to,referred to
+referred to,91,0.3076923076923077,2,1,False,False,False,referred to,referred to,referred to
+distinguished,421,0.31116389548693585,1,1,False,True,False,distinguished,considered,distinguished
+followed,79,0.20253164556962025,2,2,True,True,True,distinguished,cited,cited
+referred to,38,0.21052631578947367,2,1,True,True,False,cited,cited,referred to
+cited,304,0.3355263157894737,1,1,True,True,True,distinguished,referred to,referred to
+followed,72,0.4722222222222222,5,1,True,True,True,referred to,referred to,cited
+applied,79,0.24050632911392406,2,1,True,True,True,referred to,referred to,referred to
+cited,241,0.24896265560165975,2,1,True,False,False,discussed,cited,cited
+distinguished,289,0.2179930795847751,0,1,True,True,True,considered,considered,considered
+considered,172,0.1569767441860465,2,1,True,True,True,referred to,cited,applied
+applied,250,0.32,1,1,True,True,True,cited,cited,followed
+referred to,189,0.2857142857142857,2,5,True,True,False,cited,cited,referred to
+followed,89,0.30337078651685395,5,1,True,True,False,cited,cited,followed
+referred to,191,0.34554973821989526,4,2,True,True,False,applied,applied,referred to
+applied,1158,0.344559585492228,8,1,True,True,True,discussed,cited,cited
+applied,247,0.3805668016194332,2,1,True,True,True,discussed,cited,referred to
+cited,148,0.42567567567567566,1,1,False,False,False,cited,cited,cited
+followed,185,0.2,2,1,True,True,True,cited,cited,cited
+cited,124,0.27419354838709675,1,1,True,False,False,referred to,cited,cited
+applied,61,0.2459016393442623,1,1,False,True,True,applied,cited,cited
+cited,55,0.36363636363636365,3,1,False,False,True,cited,cited,applied
+referred to,218,0.23394495412844038,1,1,False,True,False,referred to,cited,referred to
+referred to,286,0.24125874125874125,5,1,False,False,True,referred to,referred to,applied
+cited,109,0.30275229357798167,4,3,False,False,False,cited,cited,cited
+cited,86,0.32558139534883723,4,1,True,False,True,distinguished,cited,distinguished
+cited,65,0.36923076923076925,5,4,False,False,False,cited,cited,cited
+cited,499,0.3927855711422846,5,1,True,False,True,referred to,cited,referred to
+cited,80,0.3,1,1,True,True,True,referred to,referred to,referred to
+cited,156,0.30128205128205127,4,2,True,False,True,referred to,cited,referred to
+referred to,212,0.14150943396226415,1,1,True,True,True,followed,cited,cited
+discussed,181,0.292817679558011,1,1,True,True,True,cited,cited,cited
+cited,124,0.3548387096774194,10,8,False,False,False,cited,cited,cited
+cited,114,0.2543859649122807,7,4,False,False,False,cited,cited,cited
+cited,66,0.30303030303030304,2,1,True,False,True,discussed,cited,referred to
+discussed,303,0.29042904290429045,11,1,True,True,True,cited,cited,followed
+referred to,42,0.40476190476190477,1,1,True,True,True,followed,cited,followed
+cited,133,0.2781954887218045,1,1,True,True,True,applied,applied,referred to
+referred to,366,0.2650273224043716,1,1,True,True,True,distinguished,cited,considered
+cited,64,0.484375,1,1,False,False,False,cited,cited,cited
+cited,67,0.43283582089552236,3,1,False,False,False,cited,cited,cited
+cited,436,0.48394495412844035,6,1,False,False,False,cited,cited,cited
+cited,106,0.4339622641509434,2,1,True,False,True,applied,cited,referred to
+cited,239,0.2594142259414226,2,1,True,False,True,applied,cited,considered
+cited,171,0.40350877192982454,1,1,True,False,False,discussed,cited,cited
+considered,1364,0.34017595307917886,0,1,False,False,False,considered,considered,considered
+considered,105,0.23809523809523808,2,1,False,True,True,considered,referred to,referred to
+cited,88,0.5113636363636364,5,1,True,True,False,referred to,distinguished,cited
+considered,229,0.37117903930131,1,1,False,True,True,considered,cited,cited
+applied,348,0.23563218390804597,2,1,True,True,True,distinguished,followed,cited
+applied,65,0.2,1,1,True,True,True,referred to,referred to,followed
+cited,90,0.2777777777777778,6,3,False,False,True,cited,cited,referred to
+cited,258,0.35658914728682173,8,1,True,True,False,applied,considered,cited
+followed,17,0.35294117647058826,1,1,True,True,True,cited,cited,cited
+cited,130,0.25384615384615383,4,2,False,False,True,cited,cited,applied
+cited,119,0.2689075630252101,1,1,False,True,False,cited,applied,cited
+considered,98,0.40816326530612246,2,1,True,True,True,cited,referred to,referred to
+cited,150,0.19333333333333333,2,1,True,True,True,followed,referred to,referred to
+cited,247,0.3157894736842105,6,1,True,False,False,referred to,cited,cited
+cited,65,0.2923076923076923,4,1,True,False,False,applied,cited,cited
+applied,177,0.3389830508474576,4,1,True,True,True,discussed,cited,cited
+referred to,545,0.23853211009174313,35,1,False,True,True,referred to,cited,cited
+cited,168,0.19642857142857142,1,1,False,False,False,cited,cited,cited
+referred to,218,0.2981651376146789,5,2,True,True,True,applied,considered,considered
+referred to,232,0.19827586206896552,2,1,True,True,True,applied,considered,applied
+referred to,109,0.23853211009174313,1,1,True,True,True,distinguished,applied,applied
+referred to,229,0.3231441048034934,2,1,True,True,True,discussed,cited,cited
+cited,19,0.21052631578947367,1,1,False,True,False,cited,referred to,cited
+referred to,196,0.3112244897959184,3,1,True,True,False,cited,discussed,referred to
+considered,484,0.4049586776859504,13,1,True,True,False,distinguished,applied,considered
+discussed,256,0.3203125,3,1,True,True,True,applied,cited,cited
+applied,1753,0.21848260125499144,11,1,True,True,True,distinguished,distinguished,referred to
+referred to,160,0.2375,8,1,True,True,False,distinguished,distinguished,referred to
+referred to,1065,0.22253521126760564,6,1,True,True,False,distinguished,considered,referred to
+cited,1024,0.322265625,2,1,False,True,True,cited,considered,referred to
+cited,308,0.25,2,1,True,False,False,distinguished,cited,cited
+cited,278,0.2158273381294964,2,1,True,True,False,distinguished,followed,cited
+referred to,95,0.23157894736842105,4,3,True,True,True,cited,cited,applied
+referred to,129,0.24806201550387597,1,1,False,True,True,referred to,cited,cited
+followed,543,0.2430939226519337,5,1,False,True,False,followed,discussed,followed
+cited,60,0.3333333333333333,4,1,False,False,False,cited,cited,cited
+referred to,130,0.3,2,1,True,True,True,applied,cited,cited
+cited,229,0.2314410480349345,3,1,True,True,True,applied,applied,applied
+cited,228,0.2631578947368421,2,1,True,False,False,referred to,cited,cited
+referred to,184,0.2826086956521739,7,1,False,True,True,referred to,distinguished,cited
+referred to,99,0.18181818181818182,0,1,True,True,False,considered,cited,referred to
+referred to,133,0.24812030075187969,2,1,False,True,True,referred to,cited,distinguished
+considered,369,0.1842818428184282,5,1,True,True,True,followed,followed,referred to
+cited,75,0.25333333333333335,4,1,True,False,False,referred to,cited,cited
+discussed,188,0.34574468085106386,1,1,False,True,True,discussed,cited,cited
+referred to,84,0.34523809523809523,6,6,True,True,True,cited,cited,cited
+cited,246,0.42276422764227645,5,1,True,True,True,applied,applied,applied
+cited,203,0.2955665024630542,2,1,True,True,True,applied,followed,followed
+cited,95,0.3894736842105263,2,1,True,True,True,applied,referred to,considered
+cited,240,0.2125,8,1,True,False,True,referred to,cited,considered
+cited,441,0.31519274376417233,2,1,True,False,False,distinguished,cited,cited
+cited,168,0.20238095238095238,5,3,False,False,False,cited,cited,cited
+applied,1187,0.2729570345408593,11,1,True,True,True,followed,distinguished,followed
+referred to,1397,0.24194702934860415,14,1,True,True,True,distinguished,applied,distinguished
+cited,208,0.23557692307692307,10,1,True,False,True,referred to,cited,applied
+referred to,101,0.19801980198019803,4,2,False,False,False,referred to,referred to,referred to
+referred to,81,0.3333333333333333,3,2,True,True,True,cited,cited,cited
+referred to,138,0.2898550724637681,4,1,True,True,False,cited,cited,referred to
+applied,33,0.45454545454545453,2,1,True,True,True,cited,cited,cited
+discussed,57,0.24561403508771928,1,1,True,True,True,considered,cited,referred to
+cited,63,0.49206349206349204,4,1,False,False,False,cited,cited,cited
+followed,140,0.15,2,1,False,True,True,followed,cited,applied
+cited,324,0.25925925925925924,6,1,True,False,False,followed,cited,cited
+cited,45,0.5777777777777777,2,2,False,False,False,cited,cited,cited
+cited,289,0.3771626297577855,2,1,True,True,False,referred to,referred to,cited
+cited,934,0.21092077087794434,1,1,False,False,False,cited,cited,cited
+cited,98,0.4897959183673469,2,2,True,False,False,followed,cited,cited
+followed,80,0.3125,3,1,True,True,False,referred to,cited,followed
+followed,403,0.337468982630273,18,1,True,False,False,discussed,followed,followed
+cited,344,0.3546511627906977,10,1,False,False,False,cited,cited,cited
+followed,146,0.2945205479452055,4,1,True,True,True,distinguished,distinguished,distinguished
+cited,306,0.4084967320261438,12,1,True,True,True,discussed,considered,considered
+cited,135,0.4148148148148148,6,3,False,True,True,cited,considered,considered
+cited,64,0.203125,1,1,False,False,False,cited,cited,cited
+cited,274,0.291970802919708,1,1,False,False,True,cited,cited,considered
+discussed,145,0.27586206896551724,2,1,True,True,True,distinguished,referred to,cited
+cited,121,0.3305785123966942,10,1,True,False,False,discussed,cited,cited
+applied,140,0.2714285714285714,4,1,True,True,True,cited,cited,cited
+cited,194,0.27319587628865977,12,6,True,False,False,referred to,cited,cited
+cited,233,0.26609442060085836,10,8,True,False,False,followed,cited,cited
+cited,31,0.2903225806451613,2,1,False,False,False,cited,cited,cited
+cited,30,0.3,2,1,True,False,True,referred to,cited,referred to
+considered,192,0.2552083333333333,2,1,False,True,True,considered,cited,followed
+followed,54,0.25925925925925924,1,2,True,True,False,cited,cited,followed
+applied,684,0.39766081871345027,15,1,False,False,False,applied,applied,applied
+cited,95,0.5263157894736842,2,2,False,False,True,cited,cited,considered
+applied,56,0.3392857142857143,2,1,False,True,True,applied,cited,cited
+considered,202,0.41089108910891087,2,1,True,True,True,followed,followed,cited
+cited,88,0.5,1,1,True,True,True,applied,applied,applied
+applied,106,0.2358490566037736,1,1,True,True,True,cited,followed,referred to
+referred to,212,0.36792452830188677,4,1,True,True,False,discussed,cited,referred to
+referred to,389,0.21079691516709512,3,1,True,True,False,cited,applied,referred to
+cited,1026,0.3313840155945419,31,1,True,False,False,discussed,cited,cited
+cited,193,0.27461139896373055,4,1,False,False,False,cited,cited,cited
+applied,94,0.30851063829787234,1,1,True,True,True,followed,cited,followed
+cited,291,0.3333333333333333,1,1,False,True,True,cited,referred to,referred to
+cited,94,0.30851063829787234,3,1,True,True,True,referred to,referred to,referred to
+discussed,321,0.24610591900311526,10,1,True,False,False,followed,discussed,discussed
+cited,152,0.21710526315789475,3,1,True,True,True,followed,discussed,discussed
+cited,139,0.20863309352517986,1,1,False,False,False,cited,cited,cited
+cited,412,0.35194174757281554,18,1,False,False,False,cited,cited,cited
+followed,270,0.2111111111111111,3,1,True,True,True,considered,cited,cited
+cited,204,0.23039215686274508,2,1,True,True,True,distinguished,applied,followed
+cited,203,0.2660098522167488,2,1,True,True,False,distinguished,referred to,cited
+cited,76,0.4342105263157895,4,3,False,False,False,cited,cited,cited
+cited,311,0.2797427652733119,12,1,True,False,False,applied,cited,cited
+cited,301,0.3953488372093023,1,1,False,True,True,cited,applied,applied
+referred to,297,0.27946127946127947,3,1,True,True,True,discussed,cited,considered
+cited,87,0.42528735632183906,5,2,False,False,False,cited,cited,cited
+referred to,53,0.41509433962264153,1,1,True,True,False,cited,cited,referred to
+referred to,57,0.3157894736842105,6,2,True,True,False,cited,cited,referred to
+referred to,98,0.35714285714285715,0,1,True,True,False,applied,cited,referred to
+discussed,252,0.35714285714285715,4,1,True,True,True,applied,applied,applied
+referred to,116,0.1896551724137931,1,1,False,False,True,referred to,referred to,cited
+applied,298,0.2684563758389262,12,1,True,True,True,cited,cited,cited
+cited,226,0.2743362831858407,1,1,True,False,False,distinguished,cited,cited
+discussed,100,0.38,0,1,True,True,True,applied,distinguished,cited
+cited,59,0.3728813559322034,6,3,False,False,False,cited,cited,cited
+applied,174,0.25287356321839083,1,1,True,True,True,referred to,referred to,cited
+referred to,218,0.3486238532110092,1,1,True,False,False,distinguished,referred to,referred to
+cited,349,0.30659025787965616,12,1,True,False,False,referred to,cited,cited
+cited,148,0.25675675675675674,4,1,False,False,False,cited,cited,cited
+followed,297,0.31313131313131315,2,1,True,True,True,distinguished,distinguished,cited
+cited,104,0.19230769230769232,2,1,True,False,False,followed,cited,cited
+referred to,111,0.2972972972972973,2,1,True,True,False,applied,cited,referred to
+applied,499,0.312625250501002,4,1,False,False,True,applied,applied,referred to
+followed,146,0.3150684931506849,5,1,True,True,True,referred to,cited,cited
+cited,185,0.2972972972972973,1,1,True,False,False,considered,cited,cited
+considered,243,0.2716049382716049,10,1,True,True,True,followed,discussed,cited
+considered,319,0.21630094043887146,6,1,True,True,False,followed,applied,considered
+distinguished,260,0.2,6,1,True,True,False,followed,applied,distinguished
+cited,298,0.1610738255033557,0,1,True,True,True,considered,applied,applied
+followed,139,0.28776978417266186,4,1,True,True,True,applied,cited,referred to
+cited,122,0.2459016393442623,2,1,True,False,False,followed,cited,cited
+applied,88,0.3181818181818182,2,1,True,True,False,referred to,referred to,applied
+cited,222,0.18018018018018017,4,1,True,False,False,referred to,cited,cited
+referred to,151,0.4105960264900662,6,6,True,True,True,cited,considered,cited
+cited,181,0.3149171270718232,4,1,False,False,False,cited,cited,cited
+cited,55,0.3090909090909091,2,2,True,False,False,followed,cited,cited
+referred to,350,0.24571428571428572,8,4,False,True,True,referred to,cited,discussed
+considered,87,0.26436781609195403,2,1,True,True,True,referred to,cited,referred to
+cited,275,0.5927272727272728,2,1,True,True,False,considered,applied,cited
+cited,103,0.5339805825242718,3,3,False,False,False,cited,cited,cited
+referred to,167,0.2754491017964072,2,1,True,True,True,applied,cited,applied
+cited,625,0.2784,7,1,True,False,False,discussed,cited,cited
+cited,91,0.23076923076923078,5,4,False,False,False,cited,cited,cited
+discussed,221,0.24434389140271492,8,1,False,True,True,discussed,referred to,cited
+cited,160,0.31875,7,1,False,True,False,cited,referred to,cited
+referred to,45,0.3333333333333333,3,1,False,False,False,referred to,referred to,referred to
+referred to,82,0.3170731707317073,2,2,True,False,False,followed,referred to,referred to
+cited,155,0.25806451612903225,10,6,True,False,False,referred to,cited,cited
+distinguished,107,0.3364485981308411,1,1,False,True,False,distinguished,cited,distinguished
+followed,176,0.48295454545454547,4,1,True,True,False,referred to,considered,followed
+applied,68,0.3088235294117647,2,2,True,True,True,referred to,referred to,referred to
+cited,67,0.1791044776119403,2,2,False,False,False,cited,cited,cited
+considered,951,0.288117770767613,18,1,True,False,True,discussed,considered,applied
+cited,148,0.527027027027027,0,2,True,True,True,discussed,considered,considered
+cited,83,0.46987951807228917,1,3,True,False,False,considered,cited,cited
+cited,90,0.36666666666666664,6,1,True,True,False,discussed,applied,cited
+referred to,251,0.38247011952191234,0,1,True,True,False,cited,considered,referred to
+cited,412,0.35194174757281554,3,1,False,False,False,cited,cited,cited
+cited,401,0.3790523690773067,1,1,True,False,False,applied,cited,cited
+cited,105,0.3619047619047619,9,6,False,False,False,cited,cited,cited
+considered,246,0.34146341463414637,3,1,True,True,False,cited,cited,considered
+cited,154,0.2922077922077922,0,1,True,False,False,applied,cited,cited
+considered,90,0.2222222222222222,4,2,True,True,True,applied,cited,cited
+considered,44,0.18181818181818182,2,1,True,True,True,referred to,cited,cited
+followed,55,0.2545454545454545,3,2,True,True,True,referred to,cited,cited
+cited,118,0.2457627118644068,4,1,True,False,True,applied,cited,applied
+cited,37,0.3783783783783784,1,1,True,False,False,discussed,cited,cited
+cited,482,0.3381742738589212,6,1,True,False,False,followed,cited,cited
+cited,163,0.32515337423312884,4,2,True,False,False,considered,cited,cited
+cited,632,0.2958860759493671,9,1,True,True,False,followed,applied,cited
+referred to,299,0.27424749163879597,9,1,True,True,False,followed,distinguished,referred to
+cited,135,0.37777777777777777,7,6,False,False,False,cited,cited,cited
+cited,84,0.25,1,1,True,False,False,considered,cited,cited
+cited,81,0.30864197530864196,1,1,False,False,False,cited,cited,cited
+cited,66,0.3484848484848485,1,1,True,False,False,referred to,cited,cited
+cited,220,0.4,5,1,True,False,True,applied,cited,considered
+followed,202,0.2079207920792079,2,1,True,True,True,considered,considered,applied
+followed,299,0.3377926421404682,7,1,True,True,False,discussed,cited,followed
+cited,256,0.27734375,6,1,True,False,False,distinguished,cited,cited
+referred to,81,0.25925925925925924,1,1,False,False,False,referred to,referred to,referred to
+followed,663,0.16591251885369532,3,1,False,False,True,followed,followed,cited
+discussed,223,0.2645739910313901,7,1,True,True,True,followed,followed,cited
+cited,132,0.3939393939393939,5,1,True,False,False,applied,cited,cited
+cited,186,0.3225806451612903,5,1,True,True,True,applied,applied,applied
+discussed,180,0.21666666666666667,4,1,True,True,True,referred to,referred to,applied
+applied,91,0.12087912087912088,2,1,True,True,True,considered,cited,cited
+applied,169,0.35502958579881655,2,1,False,True,True,applied,cited,cited
+considered,235,0.3617021276595745,7,1,True,True,True,applied,cited,followed
+applied,191,0.3036649214659686,4,1,False,True,False,applied,cited,applied
+followed,101,0.3069306930693069,2,1,True,True,False,referred to,cited,followed
+followed,272,0.2536764705882353,1,1,True,False,True,cited,followed,cited
+cited,185,0.24324324324324326,3,1,False,True,False,cited,referred to,cited
+cited,250,0.232,6,3,True,True,True,followed,followed,applied
+cited,302,0.2152317880794702,1,1,False,False,False,cited,cited,cited
+cited,403,0.27791563275434245,8,1,True,True,False,referred to,applied,cited
+cited,107,0.17757009345794392,1,1,False,False,False,cited,cited,cited
+cited,419,0.2744630071599045,4,1,True,True,False,discussed,followed,cited
+referred to,324,0.2993827160493827,2,1,True,True,True,cited,considered,cited
+cited,76,0.23684210526315788,2,1,False,False,False,cited,cited,cited
+referred to,168,0.23214285714285715,2,1,True,True,False,followed,discussed,referred to
+cited,427,0.20140515222482436,1,1,True,True,True,applied,distinguished,discussed
+cited,181,0.3314917127071823,8,1,True,False,False,referred to,cited,cited
+cited,86,0.4069767441860465,2,1,True,True,True,applied,applied,applied
+applied,475,0.3642105263157895,1,1,False,True,False,applied,cited,applied
+cited,132,0.4090909090909091,1,1,True,False,False,applied,cited,cited
+cited,79,0.17721518987341772,3,1,False,False,False,cited,cited,cited
+referred to,150,0.23333333333333334,4,1,True,False,True,followed,referred to,applied
+referred to,108,0.2962962962962963,3,2,True,True,True,cited,cited,cited
+applied,155,0.24516129032258063,2,1,False,False,True,applied,applied,followed
+cited,230,0.2826086956521739,4,1,True,False,True,considered,cited,referred to
+applied,317,0.3943217665615142,2,1,True,True,True,referred to,referred to,referred to
+referred to,267,0.35580524344569286,2,1,True,True,True,applied,cited,cited
+applied,261,0.3716475095785441,1,1,True,True,True,cited,distinguished,referred to
+cited,155,0.25161290322580643,1,1,True,False,False,followed,cited,cited
+applied,118,0.0847457627118644,1,1,True,True,True,referred to,cited,followed
+applied,231,0.19913419913419914,2,1,True,True,True,distinguished,cited,cited
+considered,103,0.21359223300970873,1,1,False,True,True,considered,followed,referred to
+applied,192,0.328125,8,1,False,True,False,applied,cited,applied
+followed,379,0.2849604221635884,5,1,True,True,True,referred to,considered,considered
+followed,131,0.2824427480916031,1,1,False,False,True,followed,followed,cited
+cited,52,0.38461538461538464,1,1,False,False,False,cited,cited,cited
+followed,396,0.3409090909090909,4,1,True,True,False,cited,cited,followed
+discussed,86,0.20930232558139536,3,1,True,True,True,referred to,cited,cited
+referred to,33,0.36363636363636365,2,1,True,True,True,cited,cited,cited
+considered,280,0.34285714285714286,1,1,False,False,False,considered,considered,considered
+cited,117,0.39316239316239315,1,1,True,True,True,considered,referred to,referred to
+followed,88,0.13636363636363635,1,1,False,False,False,followed,followed,followed
+referred to,86,0.29069767441860467,2,1,True,False,False,cited,referred to,referred to
+applied,73,0.2191780821917808,2,1,True,True,True,followed,followed,referred to
+applied,353,0.22946175637393768,7,1,True,True,True,referred to,cited,cited
+followed,84,0.2619047619047619,2,1,True,True,True,applied,referred to,referred to
+cited,114,0.2807017543859649,2,1,True,False,False,considered,cited,cited
+cited,40,0.4,3,2,False,False,False,cited,cited,cited
+cited,448,0.21875,8,1,True,False,False,referred to,cited,cited
+applied,26,0.19230769230769232,1,1,True,True,True,cited,cited,cited
+applied,182,0.13186813186813187,3,1,True,True,True,distinguished,distinguished,distinguished
+distinguished,43,0.20930232558139536,2,2,True,True,True,followed,cited,cited
+followed,234,0.3717948717948718,1,1,True,True,True,discussed,applied,distinguished
+cited,171,0.2807017543859649,2,1,True,False,False,applied,cited,cited
+followed,222,0.33783783783783783,11,1,True,True,False,cited,cited,followed
+followed,352,0.375,2,1,True,True,True,cited,distinguished,cited
+cited,79,0.26582278481012656,2,1,False,True,False,cited,referred to,cited
+cited,127,0.29133858267716534,2,1,True,False,False,referred to,cited,cited
+cited,78,0.32051282051282054,3,3,False,False,False,cited,cited,cited
+cited,100,0.16,1,1,True,True,True,considered,considered,considered
+applied,257,0.22178988326848248,2,1,True,True,True,referred to,cited,cited
+cited,198,0.3434343434343434,2,1,False,False,False,cited,cited,cited
+cited,402,0.4228855721393035,11,1,True,True,False,applied,applied,cited
+cited,158,0.33544303797468356,2,1,True,False,True,distinguished,cited,distinguished
+cited,107,0.2897196261682243,2,1,True,False,False,considered,cited,cited
+referred to,42,0.4523809523809524,1,1,True,True,True,cited,cited,cited
+referred to,174,0.1839080459770115,1,1,True,True,True,distinguished,cited,cited
+followed,73,0.5616438356164384,3,2,True,True,True,cited,cited,cited
+applied,103,0.4854368932038835,2,1,False,True,True,applied,cited,followed
+applied,1039,0.36766121270452357,7,1,False,False,False,applied,applied,applied
+applied,372,0.3682795698924731,4,1,False,False,False,applied,applied,applied
+cited,116,0.4396551724137931,4,2,False,False,False,cited,cited,cited
+cited,249,0.40160642570281124,2,1,True,False,False,applied,cited,cited
+followed,142,0.30985915492957744,2,2,True,True,True,discussed,referred to,applied
+cited,91,0.4835164835164835,3,1,True,True,True,applied,discussed,referred to
+applied,149,0.28187919463087246,2,1,False,True,True,applied,cited,cited
+considered,88,0.3522727272727273,2,1,True,True,True,cited,cited,cited
+referred to,167,0.2694610778443114,2,2,True,True,False,cited,cited,referred to
+distinguished,54,0.2222222222222222,2,1,True,True,False,cited,cited,distinguished
+referred to,29,0.27586206896551724,1,1,True,True,True,cited,cited,cited
+cited,215,0.2,2,1,True,False,False,considered,cited,cited
+applied,304,0.23026315789473684,1,1,True,True,True,referred to,distinguished,followed
+cited,115,0.23478260869565218,1,1,True,True,True,distinguished,referred to,referred to
+considered,315,0.33015873015873015,5,1,True,True,True,applied,cited,cited
+cited,108,0.3055555555555556,2,1,True,False,False,referred to,cited,cited
+referred to,37,0.40540540540540543,1,1,False,True,True,referred to,cited,cited
+cited,113,0.37168141592920356,5,1,True,True,False,referred to,applied,cited
+cited,134,0.14925373134328357,2,1,False,True,False,cited,distinguished,cited
+cited,110,0.4,7,6,False,True,True,cited,followed,followed
+cited,130,0.3076923076923077,1,1,True,False,False,applied,cited,cited
+cited,497,0.3199195171026157,8,1,True,True,False,followed,considered,cited
+applied,121,0.2066115702479339,2,1,True,True,True,followed,cited,followed
+referred to,1103,0.3182230281051677,75,1,True,True,True,discussed,applied,applied
+followed,134,0.34328358208955223,2,1,True,True,False,applied,cited,followed
+followed,108,0.23148148148148148,1,1,False,True,False,followed,cited,followed
+cited,62,0.25806451612903225,2,1,True,False,True,applied,cited,referred to
+referred to,91,0.14285714285714285,1,1,True,True,False,cited,cited,referred to
+referred to,347,0.2507204610951009,0,1,False,True,True,referred to,cited,cited
+referred to,23,0.21739130434782608,1,1,True,True,True,cited,cited,cited
+referred to,194,0.27835051546391754,5,2,True,False,False,followed,referred to,referred to
+cited,105,0.26666666666666666,2,2,True,False,False,distinguished,cited,cited
+referred to,41,0.21951219512195122,3,2,True,True,True,cited,cited,cited
+applied,143,0.26573426573426573,3,1,True,True,True,cited,cited,cited
+followed,412,0.24757281553398058,14,1,False,True,False,followed,discussed,followed
+applied,259,0.42084942084942084,1,1,True,False,False,distinguished,applied,applied
+cited,294,0.4013605442176871,7,1,False,True,False,cited,followed,cited
+cited,147,0.17687074829931973,2,1,True,False,False,applied,cited,cited
+followed,72,0.2638888888888889,1,1,True,True,True,discussed,referred to,referred to
+followed,133,0.18045112781954886,2,1,True,True,True,applied,considered,considered
+cited,220,0.3,5,1,True,False,True,followed,cited,referred to
+referred to,115,0.4,0,1,True,True,True,cited,cited,cited
+applied,270,0.42592592592592593,10,1,True,True,True,cited,cited,cited
+cited,41,0.2682926829268293,4,2,False,False,False,cited,cited,cited
+cited,95,0.3894736842105263,2,1,True,False,True,referred to,cited,referred to
+considered,119,0.40336134453781514,1,1,True,True,True,cited,cited,cited
+considered,95,0.4105263157894737,1,1,True,True,True,followed,cited,cited
+cited,113,0.25663716814159293,1,2,True,False,False,applied,cited,cited
+applied,104,0.3269230769230769,4,1,True,True,False,cited,cited,applied
+cited,103,0.14563106796116504,1,1,False,False,False,cited,cited,cited
+distinguished,256,0.32421875,6,1,True,True,False,applied,applied,distinguished
+distinguished,434,0.34101382488479265,7,1,True,True,False,applied,applied,distinguished
+considered,718,0.39136490250696376,12,1,True,True,True,applied,cited,applied
+distinguished,66,0.2727272727272727,2,2,True,True,True,discussed,cited,cited
+cited,65,0.3076923076923077,7,4,True,False,True,referred to,cited,referred to
+cited,154,0.23376623376623376,10,1,True,False,True,referred to,cited,referred to
+referred to,109,0.22018348623853212,2,1,True,True,False,applied,cited,referred to
+cited,109,0.30275229357798167,2,1,True,False,False,considered,cited,cited
+referred to,41,0.3902439024390244,3,1,True,True,False,cited,cited,referred to
+cited,138,0.39855072463768115,5,3,False,False,False,cited,cited,cited
+cited,142,0.13380281690140844,1,1,True,True,True,distinguished,discussed,followed
+cited,420,0.3404761904761905,2,1,True,True,False,considered,discussed,cited
+cited,36,0.3611111111111111,1,1,False,False,False,cited,cited,cited
+cited,81,0.2716049382716049,4,1,True,False,False,applied,cited,cited
+followed,193,0.13989637305699482,2,1,True,True,True,discussed,cited,cited
+applied,221,0.3212669683257919,6,1,True,True,True,distinguished,discussed,discussed
+referred to,45,0.2,2,1,True,False,False,cited,referred to,referred to
+cited,131,0.3816793893129771,2,2,False,False,False,cited,cited,cited
+cited,207,0.2898550724637681,6,2,True,False,False,applied,cited,cited
+cited,222,0.44594594594594594,11,1,False,False,False,cited,cited,cited
+cited,242,0.4090909090909091,14,1,False,False,False,cited,cited,cited
+cited,70,0.4857142857142857,4,1,False,False,False,cited,cited,cited
+cited,325,0.36615384615384616,1,1,False,False,True,cited,cited,followed
+cited,250,0.34,1,1,False,False,False,cited,cited,cited
+cited,147,0.29931972789115646,8,5,False,False,False,cited,cited,cited
+cited,42,0.19047619047619047,1,1,False,False,False,cited,cited,cited
+cited,351,0.301994301994302,2,1,True,False,False,discussed,cited,cited
+cited,61,0.36065573770491804,2,2,False,False,False,cited,cited,cited
+cited,58,0.29310344827586204,6,2,False,False,False,cited,cited,cited
+followed,82,0.4024390243902439,6,1,True,True,True,referred to,cited,cited
+followed,172,0.3081395348837209,5,1,True,True,True,applied,applied,referred to
+cited,46,0.3695652173913043,3,2,False,False,False,cited,cited,cited
+discussed,120,0.38333333333333336,2,1,False,True,True,discussed,cited,applied
+followed,96,0.17708333333333334,1,1,False,True,True,followed,applied,applied
+referred to,365,0.2328767123287671,3,1,True,True,False,followed,cited,referred to
+applied,71,0.15492957746478872,6,1,True,True,False,referred to,referred to,applied
+cited,314,0.36942675159235666,5,1,True,True,False,distinguished,discussed,cited
+referred to,41,0.21951219512195122,1,1,False,True,False,referred to,cited,referred to
+cited,97,0.29896907216494845,2,1,True,False,False,referred to,cited,cited
+cited,144,0.10416666666666667,3,2,True,False,False,followed,cited,cited
+referred to,92,0.22826086956521738,0,1,True,True,False,distinguished,cited,referred to
+considered,104,0.40384615384615385,4,2,True,True,True,cited,cited,cited
+considered,226,0.3230088495575221,4,1,True,True,True,cited,cited,cited
+followed,52,0.25,2,2,True,True,True,cited,cited,cited
+discussed,375,0.43466666666666665,0,1,False,False,False,discussed,discussed,discussed
+applied,82,0.3902439024390244,1,1,True,True,False,discussed,referred to,applied
+discussed,67,0.6268656716417911,0,1,False,True,True,discussed,cited,applied
+distinguished,575,0.31130434782608696,5,1,True,False,True,discussed,distinguished,cited
+cited,86,0.313953488372093,3,2,True,False,True,followed,cited,considered
+referred to,142,0.18309859154929578,1,1,False,True,True,referred to,cited,cited
+referred to,110,0.2909090909090909,6,4,False,True,True,referred to,followed,applied
+cited,76,0.2631578947368421,1,1,False,False,True,cited,cited,considered
+cited,128,0.3984375,1,1,False,False,False,cited,cited,cited
+cited,93,0.27956989247311825,2,1,False,False,False,cited,cited,cited
+cited,442,0.2579185520361991,12,1,False,False,False,cited,cited,cited
+followed,217,0.4470046082949309,5,1,True,True,True,applied,considered,referred to
+considered,81,0.345679012345679,1,1,True,False,True,discussed,considered,discussed
+cited,94,0.26595744680851063,1,1,False,False,False,cited,cited,cited
+cited,510,0.21372549019607842,4,1,False,True,False,cited,applied,cited
+cited,90,0.25555555555555554,2,2,False,False,False,cited,cited,cited
+considered,202,0.1485148514851485,1,1,True,True,True,cited,distinguished,cited
+cited,124,0.4112903225806452,1,1,True,False,False,referred to,cited,cited
+cited,341,0.34310850439882695,1,1,True,False,False,distinguished,cited,cited
+cited,209,0.48325358851674644,9,5,False,False,False,cited,cited,cited
+cited,88,0.3522727272727273,1,1,True,False,False,applied,cited,cited
+cited,141,0.3120567375886525,6,2,True,True,False,referred to,referred to,cited
+cited,303,0.3432343234323432,6,1,True,True,True,referred to,referred to,referred to
+discussed,417,0.2829736211031175,6,1,True,True,True,followed,referred to,cited
+discussed,75,0.21333333333333335,2,1,True,True,True,followed,applied,applied
+followed,672,0.4211309523809524,1,1,True,True,False,considered,applied,followed
+applied,207,0.2946859903381642,6,1,False,True,True,applied,cited,considered
+cited,119,0.3025210084033613,1,1,False,False,False,cited,cited,cited
+cited,217,0.2857142857142857,2,1,True,False,False,considered,cited,cited
+considered,64,0.296875,1,1,True,True,True,cited,cited,cited
+cited,537,0.24953445065176907,14,1,True,True,False,discussed,considered,cited
+referred to,114,0.39473684210526316,0,1,True,False,True,considered,referred to,considered
+referred to,30,0.3333333333333333,0,1,True,True,True,followed,cited,cited
+applied,70,0.2571428571428571,2,2,True,True,True,cited,referred to,cited
+referred to,149,0.28187919463087246,0,1,True,False,True,distinguished,referred to,applied
+cited,116,0.14655172413793102,2,1,True,True,True,followed,distinguished,followed
+cited,421,0.31353919239904987,3,1,True,False,True,considered,cited,referred to
+applied,436,0.2591743119266055,8,1,True,True,False,distinguished,cited,applied
+followed,446,0.2533632286995516,5,1,True,True,True,considered,referred to,referred to
+followed,431,0.3433874709976798,2,1,True,True,True,referred to,cited,considered
+followed,370,0.2864864864864865,1,1,True,True,True,distinguished,applied,applied
+cited,248,0.31451612903225806,5,1,False,False,False,cited,cited,cited
+cited,112,0.29464285714285715,2,1,False,False,False,cited,cited,cited
+cited,128,0.328125,3,1,False,False,False,cited,cited,cited
+cited,393,0.24427480916030533,7,1,True,True,False,discussed,applied,cited
+applied,32,0.21875,2,1,True,False,True,cited,applied,cited
+cited,80,0.375,1,1,True,False,False,applied,cited,cited
+cited,1413,0.39419674451521586,18,1,True,True,True,referred to,referred to,referred to
+referred to,56,0.30357142857142855,2,1,False,True,True,referred to,cited,cited
+cited,22,0.4090909090909091,1,1,False,False,False,cited,cited,cited
+considered,84,0.19047619047619047,1,1,True,True,False,referred to,cited,considered
+referred to,310,0.3419354838709677,0,1,True,True,True,discussed,applied,cited
+applied,134,0.26119402985074625,2,1,False,True,True,applied,cited,cited
+referred to,167,0.30538922155688625,2,1,True,True,True,cited,cited,cited
+referred to,1073,0.3084808946877912,0,1,True,True,True,distinguished,considered,considered
+cited,173,0.4161849710982659,3,3,False,True,False,cited,referred to,cited
+cited,81,0.37037037037037035,1,1,True,False,True,referred to,cited,referred to
+applied,142,0.3028169014084507,1,1,False,True,True,applied,cited,cited
+followed,568,0.22535211267605634,4,1,False,False,False,followed,followed,followed
+cited,106,0.3490566037735849,5,3,True,False,False,referred to,cited,cited
+referred to,69,0.2028985507246377,1,1,True,True,True,cited,cited,cited
+cited,54,0.14814814814814814,2,1,True,False,False,referred to,cited,cited
+cited,94,0.20212765957446807,1,1,True,True,False,followed,followed,cited
+applied,292,0.3767123287671233,6,1,False,False,False,applied,applied,applied
+followed,143,0.20279720279720279,2,1,False,True,True,followed,cited,applied
+followed,67,0.22388059701492538,4,1,False,True,False,followed,cited,followed
+considered,139,0.28776978417266186,2,1,True,True,True,followed,cited,cited
+referred to,125,0.36,4,2,True,True,True,cited,cited,cited
+cited,217,0.2995391705069124,1,1,True,False,False,applied,cited,cited
+considered,79,0.34177215189873417,4,2,True,True,True,cited,cited,cited
+cited,131,0.4351145038167939,3,2,False,False,False,cited,cited,cited
+considered,86,0.5232558139534884,3,1,True,True,True,cited,cited,cited
+followed,48,0.1875,1,1,True,True,True,cited,cited,cited
+followed,102,0.20588235294117646,3,1,False,False,False,followed,followed,followed
+cited,209,0.3444976076555024,2,1,True,True,True,referred to,considered,considered
+followed,111,0.15315315315315314,2,1,True,False,False,referred to,followed,followed
+considered,170,0.1588235294117647,2,1,True,True,True,referred to,cited,referred to
+cited,281,0.3879003558718861,9,1,False,False,False,cited,cited,cited
+cited,74,0.28378378378378377,2,2,False,False,False,cited,cited,cited
+discussed,121,0.3305785123966942,1,1,False,True,True,discussed,considered,cited
+discussed,941,0.24442082890541977,12,1,True,False,True,followed,discussed,followed
+cited,233,0.27467811158798283,1,1,False,True,True,cited,applied,applied
+followed,202,0.2079207920792079,2,1,True,True,True,referred to,cited,cited
+referred to,51,0.29411764705882354,2,1,True,True,True,discussed,cited,cited
+referred to,231,0.2597402597402597,7,1,True,True,False,discussed,applied,referred to
+considered,96,0.2604166666666667,1,1,True,True,True,referred to,cited,cited
+followed,535,0.40373831775700936,24,1,True,True,False,cited,cited,followed
+referred to,137,0.31386861313868614,2,1,True,True,True,distinguished,cited,cited
+discussed,886,0.2708803611738149,2,1,True,True,True,referred to,considered,referred to
+cited,48,0.5,4,3,False,False,False,cited,cited,cited
+distinguished,271,0.28413284132841327,2,1,True,True,True,applied,discussed,applied
+cited,82,0.2073170731707317,4,2,True,False,False,followed,cited,cited
+cited,117,0.19658119658119658,5,2,True,False,True,referred to,cited,referred to
+applied,183,0.31693989071038253,2,1,False,True,True,applied,distinguished,distinguished
+cited,94,0.2553191489361702,3,3,False,False,False,cited,cited,cited
+applied,108,0.1574074074074074,2,1,True,True,True,followed,cited,followed
+discussed,829,0.3968636911942099,18,1,False,True,False,discussed,applied,discussed
+cited,202,0.16336633663366337,2,1,True,True,False,distinguished,distinguished,cited
+cited,33,0.3333333333333333,3,2,False,False,False,cited,cited,cited
+referred to,63,0.2222222222222222,2,2,False,False,False,referred to,referred to,referred to
+referred to,42,0.30952380952380953,2,1,False,False,False,referred to,referred to,referred to
+referred to,101,0.2376237623762376,5,1,False,False,False,referred to,referred to,referred to
+applied,135,0.2814814814814815,1,1,True,True,True,referred to,considered,cited
+referred to,167,0.24550898203592814,1,1,True,True,False,followed,followed,referred to
+cited,190,0.24736842105263157,1,1,True,False,False,distinguished,cited,cited
+cited,56,0.3392857142857143,4,2,False,False,False,cited,cited,cited
+referred to,137,0.17518248175182483,2,2,False,False,False,referred to,referred to,referred to
+cited,74,0.3783783783783784,4,3,False,False,True,cited,cited,referred to
+referred to,240,0.3958333333333333,5,1,True,True,True,followed,cited,considered
+referred to,143,0.3706293706293706,9,5,True,True,True,cited,cited,cited
+referred to,79,0.24050632911392406,1,1,True,True,True,cited,cited,cited
+cited,97,0.28865979381443296,1,1,True,False,False,distinguished,cited,cited
+considered,864,0.3136574074074074,8,1,True,False,False,discussed,considered,considered
+cited,151,0.33774834437086093,2,1,True,False,False,discussed,cited,cited
+cited,1028,0.3151750972762646,1,1,True,False,True,referred to,cited,applied
+cited,152,0.3092105263157895,4,4,False,False,False,cited,cited,cited
+cited,58,0.08620689655172414,1,1,True,False,True,referred to,cited,referred to
+referred to,200,0.3,1,1,True,True,True,discussed,considered,considered
+referred to,472,0.4216101694915254,3,1,True,True,False,considered,cited,referred to
+considered,53,0.24528301886792453,4,2,True,True,True,cited,cited,cited
+distinguished,693,0.37806637806637805,1,1,True,True,True,discussed,cited,discussed
+followed,263,0.30038022813688214,4,1,True,True,False,discussed,referred to,followed
+referred to,130,0.35384615384615387,3,1,True,False,False,discussed,referred to,referred to
+considered,46,0.17391304347826086,1,1,True,True,True,followed,cited,followed
+cited,85,0.2,1,1,True,False,False,considered,cited,cited
+cited,117,0.1452991452991453,1,1,False,False,False,cited,cited,cited
+cited,114,0.3508771929824561,4,1,True,False,False,discussed,cited,cited
+cited,211,0.3981042654028436,2,1,True,False,False,discussed,cited,cited
+cited,48,0.3333333333333333,1,1,False,False,False,cited,cited,cited
+applied,525,0.19047619047619047,13,1,True,True,True,followed,followed,considered
+discussed,137,0.25547445255474455,8,1,False,True,False,discussed,cited,discussed
+considered,190,0.28421052631578947,8,1,True,True,True,applied,cited,referred to
+referred to,36,0.2222222222222222,3,1,True,True,False,cited,cited,referred to
+followed,774,0.479328165374677,7,1,True,True,True,referred to,cited,referred to
+followed,504,0.4226190476190476,3,1,True,True,True,referred to,considered,referred to
+referred to,50,0.52,1,1,True,True,True,cited,cited,cited
+referred to,66,0.3484848484848485,1,1,True,False,False,considered,referred to,referred to
+referred to,141,0.3049645390070922,2,1,True,True,True,cited,cited,cited
+considered,220,0.19545454545454546,4,1,False,True,True,considered,cited,cited
+cited,62,0.20967741935483872,4,2,False,False,False,cited,cited,cited
+cited,96,0.2916666666666667,1,3,False,False,False,cited,cited,cited
+considered,55,0.38181818181818183,2,1,True,True,True,cited,cited,referred to
+applied,195,0.4307692307692308,3,4,True,True,True,considered,cited,cited
+referred to,315,0.24761904761904763,3,1,True,True,True,applied,applied,applied
+cited,53,0.2830188679245283,4,1,False,False,False,cited,cited,cited
+considered,253,0.33201581027667987,4,1,False,False,False,considered,considered,considered
+cited,432,0.2800925925925926,2,1,True,True,False,considered,discussed,cited
+referred to,63,0.4603174603174603,3,3,True,True,False,cited,cited,referred to
+cited,74,0.32432432432432434,2,2,True,False,False,referred to,cited,cited
+distinguished,18,0.3333333333333333,1,1,True,True,True,cited,cited,cited
+cited,157,0.20382165605095542,3,1,False,False,False,cited,cited,cited
+discussed,766,0.18276762402088773,13,1,True,True,False,distinguished,distinguished,discussed
+cited,85,0.4,2,1,True,False,False,considered,cited,cited
+cited,89,0.42696629213483145,0,4,True,True,False,followed,followed,cited
+applied,102,0.2549019607843137,2,1,True,True,False,cited,cited,applied
+cited,133,0.20300751879699247,10,6,True,True,False,referred to,referred to,cited
+cited,85,0.5294117647058824,2,1,False,False,False,cited,cited,cited
+cited,170,0.3941176470588235,5,1,True,False,False,applied,cited,cited
+cited,145,0.3931034482758621,1,1,True,True,True,discussed,referred to,referred to
+referred to,288,0.2673611111111111,1,1,False,True,True,referred to,cited,cited
+cited,68,0.35294117647058826,6,2,False,False,False,cited,cited,cited
+cited,106,0.24528301886792453,4,1,True,False,False,referred to,cited,cited
+cited,43,0.16279069767441862,1,1,False,False,False,cited,cited,cited
+cited,81,0.2222222222222222,3,1,True,True,False,referred to,referred to,cited
+discussed,102,0.39215686274509803,0,1,True,True,False,considered,distinguished,discussed
+applied,310,0.25161290322580643,5,1,True,False,False,considered,applied,applied
+cited,114,0.3333333333333333,10,1,True,False,False,referred to,cited,cited
+referred to,126,0.3888888888888889,6,1,True,True,True,cited,cited,cited
+referred to,301,0.4485049833887043,4,1,True,True,False,applied,discussed,referred to
+discussed,714,0.24789915966386555,15,1,True,True,True,applied,cited,distinguished
+discussed,216,0.18518518518518517,1,1,False,False,True,discussed,discussed,cited
+discussed,239,0.28451882845188287,3,1,False,True,True,discussed,referred to,considered
+referred to,80,0.2875,2,1,True,False,False,discussed,referred to,referred to
+cited,248,0.2701612903225806,2,1,True,True,True,discussed,referred to,followed
+applied,541,0.3678373382624769,8,1,False,True,True,applied,discussed,referred to
+cited,206,0.28640776699029125,6,1,False,False,False,cited,cited,cited
+cited,167,0.281437125748503,1,1,False,False,False,cited,cited,cited
+cited,73,0.2602739726027397,1,1,True,False,False,considered,cited,cited
+cited,190,0.4263157894736842,11,1,False,False,False,cited,cited,cited
+cited,98,0.42857142857142855,8,3,False,False,False,cited,cited,cited
+cited,91,0.4175824175824176,3,1,False,False,False,cited,cited,cited
+distinguished,125,0.256,4,1,True,True,False,cited,cited,distinguished
+distinguished,168,0.2619047619047619,4,1,True,True,False,referred to,referred to,distinguished
+cited,210,0.20476190476190476,3,2,True,False,False,distinguished,cited,cited
+referred to,207,0.4057971014492754,1,1,True,False,False,applied,referred to,referred to
+followed,523,0.1586998087954111,3,1,True,True,True,distinguished,cited,cited
+referred to,255,0.30196078431372547,2,1,True,True,False,distinguished,discussed,referred to
+applied,68,0.3382352941176471,3,2,True,True,True,cited,distinguished,cited
+applied,104,0.4519230769230769,0,1,True,False,False,discussed,applied,applied
+cited,552,0.41304347826086957,10,1,False,False,False,cited,cited,cited
+cited,100,0.35,5,3,False,False,False,cited,cited,cited
+applied,127,0.2125984251968504,1,1,True,True,True,cited,referred to,cited
+discussed,309,0.21359223300970873,1,1,False,True,True,discussed,considered,considered
+cited,126,0.24603174603174602,2,1,False,False,False,cited,cited,cited
+followed,41,0.2682926829268293,4,2,True,True,False,cited,cited,followed
+followed,271,0.24354243542435425,5,1,True,True,True,referred to,cited,cited
+referred to,189,0.4126984126984127,4,1,True,True,True,cited,cited,cited
+cited,110,0.3181818181818182,4,2,True,True,False,applied,applied,cited
+cited,223,0.2600896860986547,7,6,False,False,False,cited,cited,cited
+cited,34,0.29411764705882354,1,1,True,False,False,followed,cited,cited
+cited,61,0.19672131147540983,4,3,False,False,True,cited,cited,referred to
+cited,55,0.3090909090909091,1,1,False,False,False,cited,cited,cited
+cited,81,0.20987654320987653,7,5,True,False,False,referred to,cited,cited
+cited,144,0.1736111111111111,2,1,False,False,False,cited,cited,cited
+followed,83,0.14457831325301204,1,1,True,True,True,cited,cited,cited
+discussed,107,0.32710280373831774,4,3,True,False,True,applied,discussed,cited
+cited,194,0.17525773195876287,2,1,False,False,False,cited,cited,cited
+cited,162,0.29012345679012347,6,1,False,False,False,cited,cited,cited
+cited,79,0.3037974683544304,2,2,True,False,False,considered,cited,cited
+considered,150,0.14666666666666667,1,1,True,True,True,cited,cited,cited
+cited,53,0.33962264150943394,2,1,True,False,True,applied,cited,referred to
+cited,307,0.247557003257329,3,1,True,True,True,applied,referred to,applied
+considered,312,0.25961538461538464,9,1,True,False,True,referred to,considered,discussed
+considered,122,0.22950819672131148,6,1,True,False,True,cited,considered,cited
+cited,223,0.31390134529147984,1,1,False,False,False,cited,cited,cited
+discussed,249,0.2891566265060241,2,1,False,False,False,discussed,discussed,discussed
+discussed,534,0.2640449438202247,4,1,False,True,False,discussed,applied,discussed
+referred to,187,0.25668449197860965,2,1,False,False,True,referred to,referred to,cited
+referred to,362,0.26243093922651933,11,1,False,False,False,referred to,referred to,referred to
+referred to,74,0.43243243243243246,5,1,False,False,True,referred to,referred to,cited
+referred to,464,0.43103448275862066,21,1,False,True,False,referred to,discussed,referred to
+referred to,108,0.3055555555555556,2,1,True,True,True,discussed,cited,considered
+referred to,185,0.43783783783783786,13,4,False,True,True,referred to,cited,considered
+cited,45,0.2,1,1,True,True,False,followed,followed,cited
+followed,144,0.1527777777777778,1,1,True,True,True,cited,cited,cited
+cited,216,0.24537037037037038,10,1,False,False,False,cited,cited,cited
+followed,236,0.2711864406779661,7,1,True,True,True,applied,applied,applied
+cited,189,0.24867724867724866,5,1,True,False,False,referred to,cited,cited
+applied,468,0.18803418803418803,4,1,False,True,True,applied,cited,cited
+referred to,215,0.3209302325581395,1,1,True,True,True,distinguished,distinguished,cited
+cited,158,0.5063291139240507,2,2,False,False,False,cited,cited,cited
+applied,210,0.4380952380952381,5,1,True,True,True,referred to,cited,referred to
+cited,78,0.6025641025641025,1,2,False,False,False,cited,cited,cited
+applied,132,0.6515151515151515,1,1,True,True,True,followed,cited,cited
+cited,114,0.2543859649122807,1,1,False,False,True,cited,cited,discussed
+applied,56,0.25,2,1,True,True,True,cited,cited,cited
+cited,666,0.2222222222222222,3,1,True,True,False,referred to,referred to,cited
+cited,47,0.2127659574468085,1,1,False,False,False,cited,cited,cited
+cited,438,0.2237442922374429,2,1,True,False,False,distinguished,cited,cited
+applied,268,0.22388059701492538,0,1,False,True,True,applied,cited,cited
+cited,76,0.2894736842105263,3,1,False,False,False,cited,cited,cited
+referred to,30,0.43333333333333335,1,1,True,True,True,cited,cited,cited
+cited,77,0.36363636363636365,4,2,False,False,False,cited,cited,cited
+cited,188,0.28191489361702127,4,1,True,False,False,considered,cited,cited
+applied,131,0.29770992366412213,3,1,False,False,False,applied,applied,applied
+followed,337,0.27299703264094954,6,1,True,True,True,considered,considered,referred to
+referred to,105,0.13333333333333333,1,1,False,True,True,referred to,cited,followed
+cited,25,0.28,1,1,False,False,False,cited,cited,cited
+applied,920,0.29891304347826086,7,1,True,True,True,referred to,considered,cited
+cited,50,0.34,2,2,True,True,True,referred to,referred to,referred to
+cited,201,0.3333333333333333,3,1,True,True,False,referred to,referred to,cited
+applied,49,0.2857142857142857,2,1,True,True,False,cited,cited,applied
+discussed,64,0.140625,2,1,True,True,True,followed,cited,followed
+cited,130,0.23846153846153847,1,1,True,False,False,applied,cited,cited
+referred to,180,0.2722222222222222,3,1,True,True,True,applied,cited,cited
+followed,267,0.20973782771535582,6,1,True,False,True,cited,followed,applied
+cited,245,0.23673469387755103,7,3,True,True,True,followed,followed,applied
+cited,113,0.18584070796460178,1,1,True,False,False,referred to,cited,cited
+cited,164,0.1402439024390244,2,1,True,False,False,followed,cited,cited
+cited,360,0.2972222222222222,4,1,True,False,False,followed,cited,cited
+distinguished,136,0.3014705882352941,2,1,True,True,False,referred to,cited,distinguished
+cited,43,0.16279069767441862,2,1,False,False,False,cited,cited,cited
+cited,47,0.3191489361702128,3,2,False,False,False,cited,cited,cited
+cited,570,0.2736842105263158,21,2,False,False,True,cited,cited,applied
+cited,319,0.4169278996865204,2,1,True,False,True,applied,cited,referred to
+cited,315,0.21587301587301588,2,1,True,True,False,applied,referred to,cited
+cited,233,0.24892703862660945,2,1,True,True,True,applied,applied,applied
+cited,40,0.375,1,1,False,False,False,cited,cited,cited
+cited,154,0.2857142857142857,4,1,True,True,True,referred to,referred to,referred to
+applied,124,0.2661290322580645,6,1,True,True,True,followed,cited,cited
+cited,175,0.3028571428571429,2,1,True,False,False,followed,cited,cited
+cited,70,0.14285714285714285,2,1,False,False,False,cited,cited,cited
+distinguished,194,0.30927835051546393,1,1,False,False,True,distinguished,distinguished,cited
+applied,981,0.2670744138634047,12,1,True,True,True,cited,cited,referred to
+cited,182,0.26373626373626374,1,1,True,False,False,considered,cited,cited
+cited,69,0.2318840579710145,2,1,True,False,False,referred to,cited,cited
+discussed,284,0.3626760563380282,1,1,True,True,True,applied,considered,cited
+cited,144,0.2569444444444444,4,3,False,False,True,cited,cited,applied
+cited,213,0.22535211267605634,1,1,True,False,False,distinguished,cited,cited
+cited,54,0.3888888888888889,2,1,False,False,False,cited,cited,cited
+distinguished,124,0.33064516129032256,4,1,True,True,False,considered,cited,distinguished
+distinguished,137,0.26277372262773724,3,1,True,False,False,considered,distinguished,distinguished
+referred to,63,0.2222222222222222,1,1,True,True,True,cited,cited,cited
+referred to,542,0.24354243542435425,7,1,True,True,True,applied,discussed,followed
+referred to,407,0.27764127764127766,12,1,True,True,False,applied,distinguished,referred to
+referred to,338,0.33727810650887574,1,1,True,True,True,discussed,cited,discussed
+referred to,85,0.35294117647058826,10,3,True,True,True,cited,cited,discussed
+discussed,166,0.5481927710843374,4,3,False,True,True,discussed,distinguished,cited
+cited,41,0.17073170731707318,1,1,False,False,False,cited,cited,cited
+referred to,72,0.2777777777777778,2,1,False,True,True,referred to,considered,applied
+considered,65,0.36923076923076925,1,1,True,True,True,cited,referred to,referred to
+referred to,84,0.2857142857142857,5,5,True,False,True,cited,referred to,cited
+cited,119,0.3949579831932773,8,2,False,False,False,cited,cited,cited
+cited,231,0.3722943722943723,7,1,True,True,False,referred to,referred to,cited
+discussed,136,0.3382352941176471,2,1,False,True,True,discussed,cited,referred to
+cited,89,0.34831460674157305,4,1,True,False,False,followed,cited,cited
+followed,749,0.34979973297730305,1,1,True,True,True,applied,cited,cited
+cited,93,0.26881720430107525,1,2,True,False,False,referred to,cited,cited
+discussed,475,0.12421052631578948,2,1,True,True,True,considered,considered,cited
+cited,399,0.3057644110275689,2,1,True,True,False,considered,considered,cited
+followed,83,0.20481927710843373,1,1,True,True,True,considered,cited,cited
+applied,916,0.27510917030567683,24,1,False,True,False,applied,followed,applied
+cited,129,0.27906976744186046,1,1,True,False,True,applied,cited,referred to
+referred to,87,0.2413793103448276,5,1,False,False,True,referred to,referred to,considered
+cited,45,0.2222222222222222,3,2,True,False,False,referred to,cited,cited
+cited,135,0.25925925925925924,1,1,True,False,False,distinguished,cited,cited
+applied,486,0.3045267489711934,5,1,False,True,True,applied,referred to,referred to
+distinguished,51,0.21568627450980393,2,2,True,True,True,cited,cited,referred to
+cited,60,0.21666666666666667,2,1,False,False,False,cited,cited,cited
+applied,130,0.27692307692307694,4,1,True,False,False,discussed,applied,applied
+discussed,400,0.385,11,1,True,False,True,cited,discussed,cited
+cited,249,0.1686746987951807,5,3,True,True,True,referred to,followed,discussed
+cited,306,0.22875816993464052,6,1,True,False,False,referred to,cited,cited
+referred to,387,0.14470284237726097,2,1,False,True,False,referred to,followed,referred to
+cited,66,0.4393939393939394,1,1,False,False,False,cited,cited,cited
+cited,63,0.30158730158730157,4,2,True,False,False,referred to,cited,cited
+considered,358,0.20949720670391062,1,1,True,True,True,referred to,referred to,referred to
+cited,93,0.24731182795698925,2,1,False,False,False,cited,cited,cited
+cited,130,0.2923076923076923,2,1,False,False,True,cited,cited,followed
+cited,165,0.4484848484848485,1,1,True,True,False,distinguished,applied,cited
+followed,252,0.2261904761904762,2,1,False,True,True,followed,applied,cited
+applied,323,0.2724458204334365,2,1,True,True,True,considered,considered,cited
+cited,134,0.2835820895522388,4,3,False,False,True,cited,cited,discussed
+cited,75,0.28,2,2,True,False,False,referred to,cited,cited
+cited,63,0.31746031746031744,1,1,True,False,False,referred to,cited,cited
+cited,170,0.15294117647058825,1,1,True,False,False,referred to,cited,cited
+referred to,83,0.3373493975903614,2,2,True,True,False,followed,cited,referred to
+cited,56,0.30357142857142855,2,1,True,True,True,referred to,referred to,referred to
+applied,310,0.3258064516129032,4,1,True,False,False,distinguished,applied,applied
+cited,81,0.43209876543209874,4,1,True,False,True,considered,cited,referred to
+applied,195,0.4205128205128205,6,1,False,True,True,applied,cited,cited
+referred to,166,0.42168674698795183,5,1,True,False,False,applied,referred to,referred to
+distinguished,111,0.13513513513513514,1,1,True,True,True,referred to,referred to,followed
+cited,282,0.2553191489361702,8,3,True,True,True,discussed,referred to,referred to
+referred to,88,0.23863636363636365,2,2,True,False,True,discussed,referred to,followed
+discussed,151,0.3708609271523179,1,1,True,True,True,distinguished,distinguished,distinguished
+cited,119,0.31932773109243695,1,1,True,False,True,followed,cited,referred to
+referred to,164,0.4268292682926829,2,1,True,True,True,distinguished,cited,cited
+referred to,207,0.14009661835748793,3,1,True,False,False,distinguished,referred to,referred to
+referred to,91,0.15384615384615385,1,1,True,False,False,distinguished,referred to,referred to
+cited,502,0.20717131474103587,6,1,True,True,True,referred to,referred to,referred to
+referred to,112,0.26785714285714285,2,2,True,True,False,followed,cited,referred to
+cited,188,0.2765957446808511,1,1,True,False,True,applied,cited,referred to
+cited,228,0.37719298245614036,7,8,True,False,False,considered,cited,cited
+cited,111,0.22522522522522523,8,3,False,True,True,cited,referred to,applied
+cited,105,0.34285714285714286,3,1,False,True,False,cited,referred to,cited
+cited,196,0.20918367346938777,3,1,True,False,False,applied,cited,cited
+cited,325,0.2,4,1,True,False,False,applied,cited,cited
+applied,96,0.23958333333333334,1,1,True,True,True,followed,cited,followed
+considered,1717,0.2952824694234129,16,1,False,False,True,considered,considered,cited
+discussed,563,0.25754884547069273,4,1,True,True,True,referred to,considered,considered
+discussed,181,0.30386740331491713,0,1,False,True,False,discussed,cited,discussed
+considered,304,0.27631578947368424,1,1,True,True,False,applied,cited,considered
+cited,101,0.25742574257425743,1,1,True,False,False,distinguished,cited,cited
+applied,290,0.2793103448275862,5,1,True,True,True,cited,cited,cited
+referred to,53,0.22641509433962265,5,2,False,False,False,referred to,referred to,referred to
+referred to,64,0.203125,6,2,False,False,False,referred to,referred to,referred to
+applied,91,0.23076923076923078,1,1,True,True,False,followed,cited,applied
+applied,364,0.41483516483516486,3,1,True,False,True,considered,applied,cited
+applied,401,0.32418952618453867,24,1,True,True,True,cited,followed,cited
+cited,129,0.15503875968992248,2,1,False,False,True,cited,cited,applied
+applied,446,0.33856502242152464,14,1,True,False,True,cited,applied,cited
+considered,240,0.1875,4,1,True,True,True,referred to,cited,cited
+referred to,39,0.23076923076923078,1,1,True,True,True,cited,cited,cited
+followed,120,0.3416666666666667,2,1,True,False,False,applied,followed,followed
+applied,157,0.43312101910828027,6,1,True,True,True,cited,referred to,followed
+cited,243,0.18930041152263374,2,1,True,False,False,followed,cited,cited
+considered,187,0.42780748663101603,1,1,True,True,True,cited,cited,cited
+cited,70,0.21428571428571427,2,2,True,False,False,referred to,cited,cited
+applied,100,0.26,2,1,True,True,True,discussed,referred to,cited
+referred to,320,0.40625,4,1,True,True,True,followed,applied,applied
+cited,29,0.27586206896551724,2,1,False,False,False,cited,cited,cited
+referred to,140,0.17142857142857143,2,1,True,True,True,distinguished,cited,cited
+applied,342,0.22514619883040934,4,1,True,True,True,followed,discussed,discussed
+followed,188,0.22340425531914893,2,1,True,True,True,cited,distinguished,distinguished
+applied,155,0.2129032258064516,2,1,True,True,True,cited,referred to,referred to
+referred to,397,0.33753148614609574,2,1,True,False,True,considered,referred to,applied
+cited,209,0.37320574162679426,5,3,True,True,True,followed,followed,followed
+cited,95,0.3894736842105263,7,4,False,False,True,cited,cited,distinguished
+followed,315,0.33015873015873015,7,1,True,True,True,distinguished,cited,cited
+distinguished,198,0.29797979797979796,8,1,True,True,False,cited,cited,distinguished
+applied,168,0.2916666666666667,2,1,True,True,True,followed,referred to,referred to
+applied,46,0.2608695652173913,2,1,True,True,True,followed,cited,referred to
+cited,71,0.36619718309859156,2,2,True,False,False,distinguished,cited,cited
+distinguished,71,0.29577464788732394,0,2,True,True,False,referred to,cited,distinguished
+cited,258,0.4069767441860465,2,1,True,True,True,discussed,applied,followed
+discussed,38,0.3157894736842105,2,2,True,True,True,cited,cited,cited
+distinguished,143,0.21678321678321677,5,1,True,True,True,referred to,cited,cited
+followed,104,0.27884615384615385,9,1,True,True,True,referred to,cited,cited
+distinguished,85,0.27058823529411763,1,1,False,True,True,distinguished,cited,cited
+referred to,345,0.26956521739130435,21,1,False,False,False,referred to,referred to,referred to
+referred to,74,0.25675675675675674,2,2,True,False,False,cited,referred to,referred to
+considered,295,0.29491525423728815,7,1,True,True,True,cited,cited,cited
