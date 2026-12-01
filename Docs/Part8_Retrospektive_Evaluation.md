@@ -239,7 +239,13 @@ LDA mit Part-7-Einstellungen nur auf Train (234 s), LogReg mit `class_weight="ba
 
 Nach den Ergebnissen fiel auf, dass TF-IDF mit großem Vokabular in 8.2 (0,427) über A-FINAL (binär, 0,395) liegt, obwohl E3.1 bei nur 1 000 Wörtern binär gewählt hatte. `results/Part8_Nachtrag_explorativ.ipynb` prüft nur diese Wechselwirkung (Lemma, 1–3-Gramme, alle Wörter) auf Val und in der gruppierten CV; der Test wird nicht angefasst.
 
-ERGEBNIS_NACHTRAG
+| Gewichtung | Val-Makro-F1 | Val-Accuracy | CV gruppiert (5 Folds) |
+|---|---|---|---|
+| binär (A-FINAL) | 0,395 | 0,517 | 0,235 ± 0,010 |
+| TF-IDF (sublinear) | 0,416 | 0,550 | 0,225 ± 0,012 |
+
+TF-IDF − binär auf Val: +0,021 [−0,004; +0,044], Intervall schließt 0 ein. In der gruppierten CV liegt TF-IDF in **allen 5 Folds** knapp unter binär (−0,002 bis −0,020).
+**Interpretation.** Kein belastbarer Vorteil; der Val-Vorsprung verschwindet, wenn Ausschnitte desselben Urteils zusammenbleiben. A-FINAL bleibt unverändert. Der Befund passt zu E1: Was auf dem zufällig gemischten Val besser aussieht, kann Wiedererkennung überlappender Ausschnitte sein.
 
 ---
 

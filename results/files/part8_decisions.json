@@ -1052,5 +1052,37 @@
    "alle_falsch": 0.3134418324291742,
    "nur_final_richtig": 0.1301989150090416
   }
+ },
+ "explorativ_gewichtung_x_vokabular": {
+  "status": "explorativ, nicht praeregistriert",
+  "val": [
+   {
+    "gewichtung": "binaer",
+    "C": 10,
+    "macro_f1": 0.3951608799,
+    "accuracy": 0.5165762508
+   },
+   {
+    "gewichtung": "tfidf",
+    "C": 30,
+    "macro_f1": 0.4159439178,
+    "accuracy": 0.5497287523
+   }
+  ],
+  "val_delta_tfidf_binaer": [
+   0.02078303787655955,
+   -0.003651818255900907,
+   0.04360716276369909
+  ],
+  "cv_gruppiert": {
+   "binaer": {
+    "mean": 0.2347749469,
+    "std": 0.010188386
+   },
+   "tfidf": {
+    "mean": 0.2249935423,
+    "std": 0.0121370056
+   }
+  }
  }
 }
