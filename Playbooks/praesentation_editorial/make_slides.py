@@ -77,5 +77,29 @@ for sl in slides:
     sl["bullets"] = [FIX.get(b, b) for b in sl.get("bullets", [])] if "bullets" in sl else None
     if sl["bullets"] is None:
         del sl["bullets"]
+# Entschlackung: Doppelpunkt-Titel, Verstärker und Ankündigungsfloskeln raus; zwei veraltete Verweise in den Notizen korrigiert
+TITLE = {"Der Zufallssplit täuscht: Gruppiert fällt der Makro-F1 von 0,306 auf 0,194": "Nach Urteil gruppiert fällt der Makro-F1 von 0,306 auf 0,194",
+         "Vieles bringt nichts: Gewichtung, Preprocessing, Early Stopping, Themen": "Gewichtung, Preprocessing, Early Stopping und Themen bringen nichts Messbares",
+         "Text braucht Zahlen: von One-Hot über TF-IDF zu Embeddings": "Von One-Hot über TF-IDF zu Embeddings",
+         "Gesamtfazit: Wörter erfassen die Zitierrolle nur zum Teil": "Wörter erfassen die Zitierrolle nur zum Teil",
+         "Naive Bayes von Hand: Log-Form und Laplace sind Pflicht": "Naive Bayes von Hand braucht Log-Form und Laplace"}
+NOTE = [("Dann der wichtige Schritt aus Part 4:", "Dann der Schritt aus Part 4:"),
+        ("Das Diagramm zeigt den wichtigsten Befund:", "Das Diagramm zeigt:"),
+        ("Wichtig: Unter Gruppierung", "Unter Gruppierung"),
+        ("Entscheidend ist die Verteilung: cited", "cited"),
+        (" Wie gut ist das Modell auf Test?", ""),
+        ("Aber: Die Reihenfolge der Schritte ist nicht egal.", "Die Reihenfolge der Schritte ändert das Ergebnis."),
+        ("Aber es lernt die Trainingsdaten", "Es lernt die Trainingsdaten"),
+        ("nicht direkt mit Folie 11 vergleichbar", "nicht direkt mit Folie 14 vergleichbar"),
+        ("Damit zum Gesamtfazit.", "Damit zu Part 8."),
+        ("Kurzer Überblick: sieben Abschnitte, jeder Abschnitt beginnt mit dem Konzept aus der Vorlesung und endet mit unseren Zahlen.", "Sieben inhaltliche Abschnitte und das Fazit. Wo es eine Konzeptfolie gibt, steht sie vor unseren Zahlen."),
+        ("Zusammenfassung: Die Wörter", "Die Wörter")]
+for sl in slides:
+    assert sl["title"] in TITLE or sl["title"] not in TITLE
+    sl["title"] = TITLE.pop(sl["title"], sl["title"])
+    for old_, new_ in NOTE:
+        if old_ in sl["notes"]:
+            sl["notes"] = sl["notes"].replace(old_, new_); NOTE = [n for n in NOTE if n[0] != old_]
+assert not TITLE and not NOTE, (TITLE, NOTE)
 (H / "slides.json").write_text(json.dumps(dict(sections=SEC, slides=slides), ensure_ascii=False, indent=1), encoding="utf-8")
 print(len(slides))

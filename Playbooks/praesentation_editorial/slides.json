@@ -26,7 +26,7 @@
    "sec": 0,
    "title": "Inhalt",
    "kind": "toc",
-   "notes": "Kurzer Überblick: sieben Abschnitte, jeder Abschnitt beginnt mit dem Konzept aus der Vorlesung und endet mit unseren Zahlen. Unten auf jeder Folie zeigt der Fortschrittsbalken, wo wir stehen.",
+   "notes": "Sieben inhaltliche Abschnitte und das Fazit. Wo es eine Konzeptfolie gibt, steht sie vor unseren Zahlen. Unten auf jeder Folie zeigt der Fortschrittsbalken, wo wir stehen.",
    "source": ""
   },
   {
@@ -42,7 +42,7 @@
     "≈ 49 %",
     "der Texte gehören zur häufigsten Klasse cited"
    ],
-   "notes": "Gegeben ist der Text eines Urteils, gesucht ist das Label case_outcome, also die Zitierrolle: wie ein anderer Fall darin zitiert wird, etwa cited, referred to, applied oder followed. Ursprünglich sind es 10 Klassen. Ab Part 4 arbeiten wir mit 7, weil affirmed, approved und related jeweils unter 0,5 Prozent liegen. Entscheidend ist die Verteilung: cited macht ca. 49 Prozent der Rohdaten aus. Ein Modell, das immer cited sagt, sieht bei der Accuracy gut aus. Deshalb messen wir durchgehend mit Makro-F1, das alle Klassen gleich gewichtet. Vor jedem Modell steht aber die Bereinigung.",
+   "notes": "Gegeben ist der Text eines Urteils, gesucht ist das Label case_outcome, also die Zitierrolle: wie ein anderer Fall darin zitiert wird, etwa cited, referred to, applied oder followed. Ursprünglich sind es 10 Klassen. Ab Part 4 arbeiten wir mit 7, weil affirmed, approved und related jeweils unter 0,5 Prozent liegen. cited macht ca. 49 Prozent der Rohdaten aus. Ein Modell, das immer cited sagt, sieht bei der Accuracy gut aus. Deshalb messen wir durchgehend mit Makro-F1, das alle Klassen gleich gewichtet. Vor jedem Modell steht aber die Bereinigung.",
    "source": "Notebook Part 2, Zelle 10 (Label-Verteilung); Part 4, Aufgabe 1 (P4); Vorlesung 4, Folie 61/62",
    "who": "Rrecaj"
   },
@@ -55,7 +55,7 @@
     "Split 80/10/10, Seed 42, für Parts 4 bis 7"
    ],
    "chart": "G1",
-   "notes": "Der Rohdatensatz hat 24 985 Zeilen. 176 Texte fehlen, von den übrigen 24 809 Zeilen sind 6 889 überzählige Zeilen, also Wiederholungen. Es bleiben 17 920 verschiedene Texte. In Part 2 steht dafür die Zahl 7 064, denn dort zählen die überzähligen NaN-Zeilen mit, in Part 4 ohne NaN sind es 6 889. Dann der wichtige Schritt aus Part 4: 1 014 verschiedene Texte tragen mehr als ein Label. Das sind Texte, nicht Zeilen. Diese Widersprüche entfernen wir komplett, sonst könnte derselbe Text in Training und Test liegen. Übrig bleiben 16 906 Texte. Der Zufallssplit 80/10/10 mit Seed 42 gilt unverändert in den Parts 4 bis 7. Wie wir daraus Tokens machen, zeigt das Preprocessing. Part 8 zeigt später: Die 1 014 Texte waren keine Annotationsfehler, derselbe Absatz zitiert verschiedene Fälle.",
+   "notes": "Der Rohdatensatz hat 24 985 Zeilen. 176 Texte fehlen, von den übrigen 24 809 Zeilen sind 6 889 überzählige Zeilen, also Wiederholungen. Es bleiben 17 920 verschiedene Texte. In Part 2 steht dafür die Zahl 7 064, denn dort zählen die überzähligen NaN-Zeilen mit, in Part 4 ohne NaN sind es 6 889. Dann der Schritt aus Part 4: 1 014 verschiedene Texte tragen mehr als ein Label. Das sind Texte, nicht Zeilen. Diese Widersprüche entfernen wir komplett, sonst könnte derselbe Text in Training und Test liegen. Übrig bleiben 16 906 Texte. Der Zufallssplit 80/10/10 mit Seed 42 gilt unverändert in den Parts 4 bis 7. Wie wir daraus Tokens machen, zeigt das Preprocessing. Part 8 zeigt später: Die 1 014 Texte waren keine Annotationsfehler, derselbe Absatz zitiert verschiedene Fälle.",
    "source": "Notebook Part 2, Zelle 10, 15; Part 4, Zelle 5 (P2), 7 (P3); Part 8, E1",
    "who": "Rrecaj"
   },
@@ -69,7 +69,7 @@
     "Negationen wie not bleiben"
    ],
    "chart": "G2",
-   "notes": "Part 2 ist das Preprocessing. An 1 000 Texten haben wir jeden Schritt einzeln gemessen. Das Diagramm zeigt die NLTK-Kette: Der Rohtext hat 549 143 Tokens und 20 124 Typen, ohne Satzzeichen 476 547, ohne Zahlen 447 792, ohne Stoppwörter noch 233 639 Tokens bei 14 256 Typen. spaCy ist eine eigene Kette mit anderer Stoppwortliste, 326 statt 198 Wörter: Mit Lemma kommen wir auf 217 185 Tokens und 12 780 Typen. Wir nehmen spaCy für die Funktion, weil WordNet ohne Wortart alles als Nomen behandelt. Negationen behalten wir bewusst, denn not entitled bedeutet etwas anderes als entitled. Die Funktionen liegen zentral in nlp_utils. Aber: Die Reihenfolge der Schritte ist nicht egal.",
+   "notes": "Part 2 ist das Preprocessing. An 1 000 Texten haben wir jeden Schritt einzeln gemessen. Das Diagramm zeigt die NLTK-Kette: Der Rohtext hat 549 143 Tokens und 20 124 Typen, ohne Satzzeichen 476 547, ohne Zahlen 447 792, ohne Stoppwörter noch 233 639 Tokens bei 14 256 Typen. spaCy ist eine eigene Kette mit anderer Stoppwortliste, 326 statt 198 Wörter: Mit Lemma kommen wir auf 217 185 Tokens und 12 780 Typen. Wir nehmen spaCy für die Funktion, weil WordNet ohne Wortart alles als Nomen behandelt. Negationen behalten wir bewusst, denn not entitled bedeutet etwas anderes als entitled. Die Funktionen liegen zentral in nlp_utils. Die Reihenfolge der Schritte ändert das Ergebnis.",
    "source": "Notebook Part 2, Zellen 20 bis 22; Vorlesung 2, Folien 74 bis 77",
    "who": "Rrecaj"
   },
@@ -148,14 +148,14 @@
   },
   {
    "sec": 2,
-   "title": "Naive Bayes von Hand: Log-Form und Laplace sind Pflicht",
+   "title": "Naive Bayes von Hand braucht Log-Form und Laplace",
    "bullets": [
     "7 Klassen, die 1 000 häufigsten Wörter aus Train (global)",
     "Produkt statt Log: Underflow, Val-Makro-F1 0,183 statt 0,245",
     "Ohne Glättung: Val-Makro-F1 nur 0,090"
    ],
    "chart": "G4",
-   "notes": "Danke. Ich übernehme mit Part 4, Naive Bayes, von Hand gebaut nach Folie 50. Wir nutzen die bereinigten 16 906 Texte, nach dem Klassenfilter bleiben 16 630 in sieben Klassen, dazu die 1 000 häufigsten Wörter aus Train. Alle Entscheidungen fallen auf der Validierung, der Test kommt nur einmal am Ende. Das Diagramm zeigt zwei davon. Das direkte Produkt läuft bei 42,7 Prozent der Dokumente in Underflow, der Makro-F1 sinkt von 0,245 auf 0,183. Ohne Glättung fällt er auf 0,090. Also: Log-Form und Laplace plus eins. Wie gut ist das Modell auf Test?",
+   "notes": "Danke. Ich übernehme mit Part 4, Naive Bayes, von Hand gebaut nach Folie 50. Wir nutzen die bereinigten 16 906 Texte, nach dem Klassenfilter bleiben 16 630 in sieben Klassen, dazu die 1 000 häufigsten Wörter aus Train. Alle Entscheidungen fallen auf der Validierung, der Test kommt nur einmal am Ende. Das Diagramm zeigt zwei davon. Das direkte Produkt läuft bei 42,7 Prozent der Dokumente in Underflow, der Makro-F1 sinkt von 0,245 auf 0,183. Ohne Glättung fällt er auf 0,090. Also: Log-Form und Laplace plus eins.",
    "source": "Notebook Part 4, Zellen 19 bis 25 (P6, P8, P9); Vorlesung 4, Folien 47, 50, 53",
    "who": "Tahir-Sukumar"
   },
@@ -240,7 +240,7 @@
     "Schlecht kalibriert: 30,5 % mit p > 0,9, davon 59 % richtig"
    ],
    "chart": "G10",
-   "notes": "Auf Test erreicht das Lab-Netz einen Makro-F1 von 0,277, die kleinere Variante 128/64 kommt auf 0,295, jeweils gemittelt über fünf Seeds. Mit Seed 42 ist das Netz in sechs von sieben Klassen besser als Naive Bayes. Aber es lernt die Trainingsdaten fast auswendig: Train-Accuracy 0,998, Test 0,41, auch mit alpha 1,0. Die Vorabprüfung mit dem Standard-alpha zeigte schon, dass der Val-Verlust ab Epoche 2 am niedrigsten ist und dann von 1,48 auf 4,77 steigt. Außerdem ist das Netz schlecht kalibriert: Nur 30,5 Prozent der Vorhersagen sind sehr sicher, und davon stimmen nur 59 Prozent. Das word2vec-Netz im Diagramm rechts kommt gleich in Part 6. Jetzt alle Klassifikatoren nebeneinander.",
+   "notes": "Auf Test erreicht das Lab-Netz einen Makro-F1 von 0,277, die kleinere Variante 128/64 kommt auf 0,295, jeweils gemittelt über fünf Seeds. Mit Seed 42 ist das Netz in sechs von sieben Klassen besser als Naive Bayes. Es lernt die Trainingsdaten fast auswendig: Train-Accuracy 0,998, Test 0,41, auch mit alpha 1,0. Die Vorabprüfung mit dem Standard-alpha zeigte schon, dass der Val-Verlust ab Epoche 2 am niedrigsten ist und dann von 1,48 auf 4,77 steigt. Außerdem ist das Netz schlecht kalibriert: Nur 30,5 Prozent der Vorhersagen sind sehr sicher, und davon stimmen nur 59 Prozent. Das word2vec-Netz im Diagramm rechts kommt gleich in Part 6. Jetzt alle Klassifikatoren nebeneinander.",
    "source": "Notebook Part 5, Zellen 12 bis 17, 27; Part 5 Vorab V5; Vorlesung 5, Folie 59",
    "who": "Tahir-Sukumar"
   },
@@ -259,7 +259,7 @@
   },
   {
    "sec": 4,
-   "title": "Text braucht Zahlen: von One-Hot über TF-IDF zu Embeddings",
+   "title": "Von One-Hot über TF-IDF zu Embeddings",
    "kind": "cards",
    "cards": [
     {
@@ -310,7 +310,7 @@
     "Part 8: standardisierte Eingabe, alpha 1: Val-Makro-F1 0,302"
    ],
    "chart": "G7",
-   "notes": "Danke. Ich übernehme mit Part 6. Hier bekommt das Netz statt Binärvektoren dichte Wortbedeutungen, und wir sehen, warum das nicht hilft. Wir nehmen das vortrainierte Google-News-word2vec und mitteln die Vektoren aller Wörter eines Urteils. Die Eingabe schrumpft auf 300 Werte, das Netz hat 56 007 statt 145 607 Parameter. Das Diagramm zeigt den wichtigsten Befund: Mit alpha 1,0 aus Part 5 sagt das Netz nur noch cited voraus, Makro-F1 0,090. Die Kurve gehört zur Token-Quelle A, die Part-4-Tokens; das Endmodell nutzt die Originalformen B. Wir haben alpha neu gewählt, 0,0001 war mit 0,260 am besten. Die Regularisierung hängt also von der Eingabe ab. Part 8, E7: Auf standardisierten Vektoren kollabiert dasselbe Netz mit alpha 1 nicht mehr, Val-Makro-F1 im Mittel 0,302 statt 0,090. Die Ursache war also die Skala der Eingaben; Standardisieren wäre die bessere Abhilfe gewesen als alpha zu senken.",
+   "notes": "Danke. Ich übernehme mit Part 6. Hier bekommt das Netz statt Binärvektoren dichte Wortbedeutungen, und wir sehen, warum das nicht hilft. Wir nehmen das vortrainierte Google-News-word2vec und mitteln die Vektoren aller Wörter eines Urteils. Die Eingabe schrumpft auf 300 Werte, das Netz hat 56 007 statt 145 607 Parameter. Das Diagramm zeigt: Mit alpha 1,0 aus Part 5 sagt das Netz nur noch cited voraus, Makro-F1 0,090. Die Kurve gehört zur Token-Quelle A, die Part-4-Tokens; das Endmodell nutzt die Originalformen B. Wir haben alpha neu gewählt, 0,0001 war mit 0,260 am besten. Die Regularisierung hängt also von der Eingabe ab. Part 8, E7: Auf standardisierten Vektoren kollabiert dasselbe Netz mit alpha 1 nicht mehr, Val-Makro-F1 im Mittel 0,302 statt 0,090. Die Ursache war also die Skala der Eingaben; Standardisieren wäre die bessere Abhilfe gewesen als alpha zu senken.",
    "source": "Notebook Part 6 Vorab, V5, V6, V8; Part 6, Zelle 11; Vorlesung 6, Folien 61, 77/78; Part 8, E7",
    "who": "Dimitriadis"
   },
@@ -397,13 +397,13 @@
     "Themenanteile: Makro-F1 0,154, „immer cited“ 0,090 (Val)"
    ],
    "chart": "G9",
-   "notes": "Das Diagramm zeigt zehn der 15 Topics, die Balken sind Seed 0, der Mittelwert c_v 0,481 über drei Seeds. Gut lesbar sind Insolvenz mit c_v 0,662 und Migration mit 0,604, dazu Beweisprivileg, Native Title und Steuer. Schwach ist die Vertragsauslegung mit 0,35. Die Namen sind unsere Deutung. Die Topics hängen kaum mit den Klassen zusammen: NMI misst, wie viel ein Topic über die Klasse verrät, 0 heißt nichts: 0,007 auf Train und 0,021 auf Val. Eine logistische Regression auf den Themenanteilen erreicht Makro-F1 0,154 gegen 0,090 für immer cited. Das ist Validierung, nicht Test, also nicht direkt mit Folie 11 vergleichbar. Unsere Entscheidung: LDA zum Erkunden, nicht zur Vorhersage der Zitierrolle. Damit zum Gesamtfazit.",
+   "notes": "Das Diagramm zeigt zehn der 15 Topics, die Balken sind Seed 0, der Mittelwert c_v 0,481 über drei Seeds. Gut lesbar sind Insolvenz mit c_v 0,662 und Migration mit 0,604, dazu Beweisprivileg, Native Title und Steuer. Schwach ist die Vertragsauslegung mit 0,35. Die Namen sind unsere Deutung. Die Topics hängen kaum mit den Klassen zusammen: NMI misst, wie viel ein Topic über die Klasse verrät, 0 heißt nichts: 0,007 auf Train und 0,021 auf Val. Eine logistische Regression auf den Themenanteilen erreicht Makro-F1 0,154 gegen 0,090 für immer cited. Das ist Validierung, nicht Test, also nicht direkt mit Folie 14 vergleichbar. Unsere Entscheidung: LDA zum Erkunden, nicht zur Vorhersage der Zitierrolle. Damit zu Part 8.",
    "source": "Notebook Part 7, Zellen 4, 7, 16 bis 19; Vorlesung 7, Folien 84/85, 93",
    "who": "Dimitriadis"
   },
   {
    "sec": 6,
-   "title": "Der Zufallssplit täuscht: Gruppiert fällt der Makro-F1 von 0,306 auf 0,194",
+   "title": "Nach Urteil gruppiert fällt der Makro-F1 von 0,306 auf 0,194",
    "bullets": [
     "Die 1 014 „Widersprüche“ sind keine Fehler: derselbe Absatz zitiert verschiedene Fälle",
     "33,6 % der Test-Texte teilen mindestens die Hälfte ihrer 12-Wort-Abschnitte mit Train",
@@ -422,12 +422,12 @@
     "Gruppierte CV: Vorsprung nur +0,03, aber in allen 5 Folds"
    ],
    "chart": "P2",
-   "notes": "Die stärkste Maßnahme in Part 8 ist die Repräsentation, nicht das Modell: Vokabular von 1 000 auf alle Wörter bringt plus 0,074, 1–3-Gramme plus 0,124 gegen die Referenz R0. Im retrospektiven Test erreicht A-FINAL 0,353, Naive Bayes 0,223, das Netz 0,277. Wichtig: Unter Gruppierung schrumpft der Vorsprung auf 0,235 gegen 0,206, bleibt aber in allen fünf Folds positiv. Lange N-Gramme erkennen teilweise überlappende Ausschnitte wieder.",
+   "notes": "Die stärkste Maßnahme in Part 8 ist die Repräsentation, nicht das Modell: Vokabular von 1 000 auf alle Wörter bringt plus 0,074, 1–3-Gramme plus 0,124 gegen die Referenz R0. Im retrospektiven Test erreicht A-FINAL 0,353, Naive Bayes 0,223, das Netz 0,277. Unter Gruppierung schrumpft der Vorsprung auf 0,235 gegen 0,206, bleibt aber in allen fünf Folds positiv. Lange N-Gramme erkennen teilweise überlappende Ausschnitte wieder.",
    "source": "Part 8, E3 (Abschnitt 3 und 12.1); Test einmal ausgeführt, retrospektiv"
   },
   {
    "sec": 6,
-   "title": "Vieles bringt nichts: Gewichtung, Preprocessing, Early Stopping, Themen",
+   "title": "Gewichtung, Preprocessing, Early Stopping und Themen bringen nichts Messbares",
    "kind": "grid",
    "grid": [
     [
@@ -460,7 +460,7 @@
   },
   {
    "sec": 7,
-   "title": "Gesamtfazit: Wörter erfassen die Zitierrolle nur zum Teil",
+   "title": "Wörter erfassen die Zitierrolle nur zum Teil",
    "bullets": [
     "Beleg: fast gleiche Top-Wörter, Kosinus über 0,99, NMI 0,007",
     "Netze sind überangepasst: Train-Accuracy 0,97 bis 0,998, Test 0,38 bis 0,43",
@@ -471,7 +471,7 @@
     "0,353",
     "höchster Test-Makro-F1 (LogReg mit N-Grammen); Netze 0,295, Naive Bayes 0,223"
    ],
-   "notes": "Zusammenfassung: Die Wörter tragen vor allem das Rechtsgebiet. Die Zitierrolle erfassen N-Gramme nur zum Teil, der größte Gewinn kommt aus der Repräsentation, und ein Teil davon ist Wiedererkennung überlappender Ausschnitte. Der Rauschpegel der Seeds ist so groß wie viele Unterschiede. Methodisch gelernt: Makro-F1 melden, nach Urteil splitten, Test zuletzt.",
+   "notes": "Die Wörter tragen vor allem das Rechtsgebiet. Die Zitierrolle erfassen N-Gramme nur zum Teil, der größte Gewinn kommt aus der Repräsentation, und ein Teil davon ist Wiedererkennung überlappender Ausschnitte. Der Rauschpegel der Seeds ist so groß wie viele Unterschiede. Methodisch gelernt: Makro-F1 melden, nach Urteil splitten, Test zuletzt.",
    "source": "Notebooks Part 4 bis 8; Gesamtübersicht Abschnitt 8; Part 8 Abschnitt 12",
    "who": "Dimitriadis"
   },
