@@ -293,3 +293,24 @@ Hinweis: Part 7 steht auf Val, die anderen Zeilen auf Test. Netzwerkzahlen sind 
 - **KI-Kennzeichnung:** Die Handreichung zur KI-Nutzung verlangt, LLM-generierte Teile zu kennzeichnen; in Notebooks und Docs steht dazu bisher nichts. Entscheidung beim User.
 - **Randwerte:** Part 5 alpha = 1,0 liegt am Rand des geprüften Bereichs; Part 6 V8 (Vorsprung 0,0147 bei Rauschen 0,0119) und Part 5 V9 sind knappe Entscheidungen.
 - **Part-7-Vergleich zu den Klassifikatoren** nutzt Val statt Test.
+
+
+---
+
+## 11. Part 8: Retrospektive Evaluation (eigene Untersuchung)
+
+Keine Lab-Aufgabe. Plan (vorher committet): `Docs/Part8_Versuchsplan.md`; Bericht: `Docs/Part8_Retrospektive_Evaluation.md`; Prüfungsfragen und Folienvorschläge: `Docs/Part8_Pruefungsfragen_und_Antworten.md`; Notebooks `results/Part8_*.ipynb`; Zahlen in `results/files/part8_decisions.json` und `results/part8/`; Code `nlp_utils/part8.py`, Tests `tests/test_part8.py`. Die Ergebnisse von Part 2 bis 7 oben bleiben unverändert; Part 8 ordnet sie neu ein.
+
+| Befund | Zahl |
+|---|---|
+| Reproduktion Naive Bayes / Netz Seed 42 | exakt (0,312 / 0,223; 0,416 / 0,280) |
+| „Label-Konflikte“: verschiedene zitierte Fälle | 1 011 von 1 014; 0 Paare mit zwei Labels |
+| Zielfall im Text gefunden | 99,8 % |
+| Leakage im Part-4-Split (Test-Texte mit ≥ 50 % überlappenden 12-Wort-Abschnitten) | 33,6 % |
+| gleiche Pipeline, zufällige gegen gruppierte CV | 0,306 gegen 0,194 Makro-F1 |
+| A-FINAL (LogReg, Lemma 1–3-Gramme, alle Wörter), Test retrospektiv | 0,353 / Accuracy 0,490 |
+| A-FINAL gegen R0, gruppierte CV | 0,235 gegen 0,206 (alle 5 Folds positiv) |
+| Kontextfenster ±50 gegen ganzen Text (Zitierpaare, Val) | 0,238 gegen 0,271 |
+| ohne Effekt | Preprocessing, Klassengewichtung, Early Stopping, LDA als Zusatz |
+| word2vec standardisiert, alpha 1 (Val) | 0,302 statt Kollaps 0,090 |
+| nicht ausgeführt | Transformer (keine GPU), menschliche Annotation (Vorlage bereit) |
