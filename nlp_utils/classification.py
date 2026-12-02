@@ -19,11 +19,13 @@ TEXT_COL, LABEL_COL = "case_text", "case_outcome"
 N_FEATURES = 1000
 
 
-def load_part4_splits(data_dir, seed: int = 42, min_val_support: int = 30):
+def load_part4_splits(data_dir, seed: int = 42, min_val_support: int = 30, drop_labels=()):
     """Train/Val/Test (80/10/10, Seed 42) mit Part-4-Bereinigung und den 7 Klassen mit >= 30 Val-Beispielen.
 
     P2: Widersprüche raus, Duplikate auf ein Exemplar. P4: seltene Klassen weglassen. Tokens aus Part-2-Preprocessing
     (Cache ``tokens_part4.pkl`` im Datenordner). Gibt ``(tr, va, te, keep)`` zurück.
+    ``drop_labels`` (Part 4a, z. B. ``("cited",)``) entfernt diese Klassen erst nach der Split-Zuordnung:
+    alle übrigen Texte landen damit im selben Split wie in Part 4.
     """
     data_dir = pathlib.Path(data_dir)
     df = load_dataset("legal_text_classification.csv", data_dir=data_dir)
@@ -46,7 +48,7 @@ def load_part4_splits(data_dir, seed: int = 42, min_val_support: int = 30):
 
     tr, va, te = (data[data.split == s].reset_index(drop=True) for s in ("train", "val", "test"))
     vc = va[LABEL_COL].value_counts()
-    keep = sorted(vc[vc >= min_val_support].index)
+    keep = sorted(c for c in vc[vc >= min_val_support].index if c not in set(drop_labels))
     tr, va, te = (x[x[LABEL_COL].isin(keep)].reset_index(drop=True) for x in (tr, va, te))
     return tr, va, te, keep
 
