@@ -7,7 +7,7 @@ matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 
 OUT = Path(__file__).parent / "grafiken"
-CREAM, INK, TERRA, MUTED, SAND = "#F5F0E6", "#1C1B19", "#B5532F", "#A39B8B", "#D8D0BE"
+CREAM, INK, TERRA, MUTED, SAND = "#F5F0E6", "#1C1B19", "#B5532F", "#6F695C", "#D8D0BE"
 plt.rcParams.update({
     "font.family": ["Carlito", "DejaVu Sans"], "font.size": 13, "text.color": INK,
     "axes.labelcolor": INK, "xtick.color": INK, "ytick.color": INK,

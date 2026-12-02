@@ -17,7 +17,7 @@
    "bullets": [
     "Abschlusspräsentation NLP · Gruppe 1F",
     "Rrecaj · Tahir-Sukumar · Dimitriadis",
-    "Kaggle Legal Text Classification · Parts 2 bis 8 · 9.12."
+    "Kaggle Legal Text Classification · Parts 2 bis 8 · 9. Dezember"
    ],
    "notes": "Begrüßung. 20 Minuten, danach 10 Minuten Fragen. Roter Faden: Wir sagen vorher, wie ein Urteil einen anderen Fall zitiert, und messen, was Wörter dafür leisten. Part 8 ist unsere eigene Nachuntersuchung.",
    "source": ""
@@ -36,7 +36,7 @@
     "Text: case_text, Label: case_outcome (Zitierrolle)",
     "10 Klassen, ab Part 4 auf 7 reduziert",
     "cited ist mit ca. 49 % die häufigste Klasse",
-    "Deshalb Makro-F1 als Maß, Accuracy allein täuscht"
+    "Deshalb Makro-F1 als Maß: Accuracy allein täuscht"
    ],
    "stat": [
     "≈ 49 %",
@@ -249,7 +249,7 @@
    "title": "Netze führen beim Makro-F1, die Accuracy von „immer cited“ erreicht bis Part 6 keiner",
    "bullets": [
     "Höchster Makro-F1: Netz 128/64 (0,295), Abstand zum Lab-Netz im Rauschen",
-    "Alle Accuracies unter 0,447 für „immer cited“",
+    "Jede Accuracy liegt unter den 0,447 von „immer cited“",
     "Seed-Streuung ca. 0,01 bis 0,02, ähnlich groß wie viele Unterschiede"
    ],
    "chart": "G5",
@@ -463,13 +463,13 @@
    "title": "Gesamtfazit: Wörter erfassen die Zitierrolle nur zum Teil",
    "bullets": [
     "Beleg: fast gleiche Top-Wörter, Kosinus über 0,99, NMI 0,007",
-    "Netze überanpassen: Train-Accuracy 0,97 bis 0,998, Test 0,38 bis 0,43",
+    "Netze sind überangepasst: Train-Accuracy 0,97 bis 0,998, Test 0,38 bis 0,43",
     "Zufallssplit überschätzt: gruppiert 0,194 statt 0,306",
     "Gelernt: Rauschpegel messen, Makro-F1 melden, nach Urteil splitten, Test zuletzt"
    ],
    "stat": [
     "0,353",
-    "höchster Test-Makro-F1 (LogReg, 1–3-Gramme); Netze 0,295, Naive Bayes 0,223"
+    "höchster Test-Makro-F1 (LogReg mit N-Grammen); Netze 0,295, Naive Bayes 0,223"
    ],
    "notes": "Zusammenfassung: Die Wörter tragen vor allem das Rechtsgebiet. Die Zitierrolle erfassen N-Gramme nur zum Teil, der größte Gewinn kommt aus der Repräsentation, und ein Teil davon ist Wiedererkennung überlappender Ausschnitte. Der Rauschpegel der Seeds ist so groß wie viele Unterschiede. Methodisch gelernt: Makro-F1 melden, nach Urteil splitten, Test zuletzt.",
    "source": "Notebooks Part 4 bis 8; Gesamtübersicht Abschnitt 8; Part 8 Abschnitt 12",
