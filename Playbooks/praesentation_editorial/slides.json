@@ -246,7 +246,7 @@
   },
   {
    "sec": 3,
-   "title": "Netze führen beim Makro-F1, keiner erreicht die Accuracy von „immer cited“",
+   "title": "Netze führen beim Makro-F1, die Accuracy von „immer cited“ erreicht bis Part 6 keiner",
    "bullets": [
     "Höchster Makro-F1: Netz 128/64 (0,295), Abstand zum Lab-Netz im Rauschen",
     "Alle Accuracies unter 0,447 für „immer cited“",
@@ -431,12 +431,12 @@
    "kind": "grid",
    "grid": [
     [
-     "±0,001",
-     "Klassengewichtung (Undersampling −0,126)"
+     "≤ 0,002",
+     "Klassengewichtung und Oversampling; Undersampling −0,126"
     ],
     [
-     "±0,011",
-     "größte Preprocessing-Differenz, im Rauschen"
+     "+0,011",
+     "größte Preprocessing-Differenz (Stemming), im Rauschen"
     ],
     [
      "0,278",
@@ -479,6 +479,20 @@
    "sec": 7,
    "title": "Vielen Dank, wir freuen uns auf Ihre Fragen",
    "kind": "end",
+   "stats": [
+    [
+     "0,353",
+     "bester Test-Makro-F1"
+    ],
+    [
+     "0,306 → 0,194",
+     "Zufalls- gegen gruppierten Split"
+    ],
+    [
+     "0,302",
+     "word2vec, standardisiert"
+    ]
+   ],
    "bullets": [
     "Gruppe 1F: Rrecaj, Tahir-Sukumar, Dimitriadis",
     "Parts 2 bis 8: Daten, Sprachmodelle, Klassifikation, Embeddings, Topics, Retrospektive"

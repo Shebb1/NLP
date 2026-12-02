@@ -8,6 +8,7 @@ const OUT = process.argv[2] || path.join(__dirname, "..", "..", "results", "Absc
 const CREAM = "F5F0E6", INK = "1C1B19", TERRA = "B5532F", MUTED = "6F695C", CARD = "EDE6D6", TRACK = "D8D0BE";
 const HEAD = "Cambria", BODY = "Calibri";
 const N = D.slides.length, W = 13.333, MX = 0.6, CW = W - 2 * MX;
+const SEC_WHO = ["Rrecaj", "Rrecaj", "Tahir-Sukumar", "Tahir-Sukumar", "Dimitriadis", "Dimitriadis", "N. N.", "Dimitriadis"];
 const SEC_DESC = ["Aufgabe, Bereinigung, Vorverarbeitung", "Unigram, Bigram, Perplexität", "Naive Bayes, Metriken, Baseline", "Neuron, Training, Überanpassung", "One-Hot, TF-IDF, word2vec", "LDA, Kohärenz, Themen", "Gruppierter Split, N-Gramme, Nulleffekte", "Gesamtbild und Lehren"];
 
 const pres = new pptxgen();
@@ -40,6 +41,7 @@ function progress(s, i) {
     s.addShape(pres.ShapeType.rect, { x, y, w, h: 0.045, fill: { color: TRACK }, line: { color: TRACK, width: 0 }, objectName: "Fortschritt Spur" });
     const done = Math.min(Math.max(i - secStart[k] + 1, 0), secCount[k]);
     if (done > 0) s.addShape(pres.ShapeType.rect, { x, y, w: w * done / secCount[k], h: 0.045, fill: { color: TERRA }, line: { color: TERRA, width: 0 }, objectName: "Fortschritt Füllung" });
+    if (done > 0 && done < secCount[k] + 1 && k === D.slides[i].sec) s.addShape(pres.ShapeType.ellipse, { x: x + w * done / secCount[k] - 0.07, y: y - 0.05, w: 0.14, h: 0.14, fill: { color: TERRA }, line: { color: CREAM, width: 1.5 }, objectName: "Fortschritt Marke" });
     x += w + gap;
   });
   const cur = D.slides[i].sec;
@@ -64,7 +66,7 @@ function frame(i, sl) {
 
 // Aufzählung mit Terrakotta-Punkten; Höhe geschätzt aus der Zeilenzahl
 function bullets(s, items, x, y, w, size = 20, maxY = 6.4) {
-  const cpl = Math.floor(w * 72 / (size * 0.47));
+  const cpl = Math.floor(w * 72 / (size * 0.52));
   let cy = y;
   items.forEach(t => {
     const lines = Math.ceil(t.length / cpl), h = lines * size * 1.25 / 72;
@@ -93,7 +95,7 @@ function tocSlide(i, sl) {
     const col = k < 4 ? 0 : 1, row = k % 4, x = MX + col * (colW + 0.6), y = 2.5 + row * rowH;
     dot(s, x, y + 0.1);
     s.addText(name.toUpperCase(), { x: x + 0.3, y, w: colW - 1.6, h: 0.3, fontFace: BODY, fontSize: 14, bold: true, charSpacing: 3, color: INK, margin: 0, valign: "top", objectName: "Inhalt Abschnitt" });
-    s.addText(SEC_DESC[k], { x: x + 0.3, y: y + 0.32, w: colW - 1.6, h: 0.4, fontFace: HEAD, fontSize: 14, color: MUTED, margin: 0, valign: "top", objectName: "Inhalt Beschreibung" });
+    s.addText(SEC_DESC[k] + "  ·  " + SEC_WHO[k], { x: x + 0.3, y: y + 0.32, w: colW - 1.6, h: 0.4, fontFace: HEAD, fontSize: 14, color: MUTED, margin: 0, valign: "top", objectName: "Inhalt Beschreibung" });
     const a = secStart[k] + 1, b = secStart[k] + secCount[k];
     s.addText(a === b ? pad2(a) : `${pad2(a)}–${pad2(b)}`, { x: x + colW - 1.3, y, w: 1.3, h: 0.34, align: "right", fontFace: HEAD, fontSize: 20, bold: true, color: TERRA, margin: 0, valign: "top", objectName: "Inhalt Seiten" });
     s.addShape(pres.ShapeType.line, { x, y: y + 0.82, w: colW, h: 0, line: { color: TRACK, width: 0.75 } });
@@ -145,7 +147,11 @@ function endSlide(i, sl) {
   star(s, W - MX - 1.1, 0.5, 1.1);
   s.addText(sl.title, { x: MX, y: 1.9, w: 11, h: 1.9, fontFace: HEAD, fontSize: 48, bold: true, color: INK, valign: "top", margin: 0, objectName: "Titel" });
   rule(s, 4.1);
-  sl.bullets.forEach((b, k) => { dot(s, MX, 4.55 + k * 0.6 + 0.09); s.addText(b, { x: MX + 0.3, y: 4.47 + k * 0.6, w: 11, h: 0.4, fontFace: BODY, fontSize: 20, color: INK, margin: 0, valign: "middle", objectName: "Schlusszeile" }); });
+  (sl.stats || []).forEach((st, k) => { const w = (CW - 0.6) / 3, x = MX + k * (w + 0.3);
+    s.addShape(pres.ShapeType.roundRect, { x, y: 4.4, w, h: 1.25, rectRadius: 0.1, fill: { color: CARD }, line: { color: CARD, width: 0 }, objectName: "Kennzahl Karte" });
+    s.addText(st[0], { x: x + 0.3, y: 4.5, w: w - 0.6, h: 0.65, fontFace: HEAD, fontSize: 30, bold: true, color: TERRA, margin: 0, valign: "middle", objectName: "Kennzahl" });
+    s.addText(st[1], { x: x + 0.3, y: 5.15, w: w - 0.6, h: 0.35, fontFace: BODY, fontSize: 14, color: INK, margin: 0, objectName: "Kennzahl Text" }); });
+  sl.bullets.slice(0, 1).forEach((b, k) => { dot(s, MX, 5.95 + k * 0.6 + 0.09); s.addText(b, { x: MX + 0.3, y: 5.87 + k * 0.6, w: 11, h: 0.4, fontFace: BODY, fontSize: 20, color: INK, margin: 0, valign: "middle", objectName: "Schlusszeile" }); });
   progress(s, i);
   s.addNotes(sl.notes);
 }
