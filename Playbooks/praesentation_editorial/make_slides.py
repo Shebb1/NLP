@@ -16,7 +16,7 @@ def S(sec, title, **kw):
 SEC = ["Daten & Vorverarbeitung", "Sprachmodelle", "Klassifikation", "Neuronale Netze", "Repräsentationen", "Topic Modeling", "Retrospektive (Part 8)", "Fazit"]
 slides = [
  S(0, "Wörter tragen das Rechtsgebiet, die Zitierrolle nur zum Teil", kind="title",
-   bullets=["Abschlusspräsentation NLP · Gruppe 1F", "Rrecaj · Tahir-Sukumar · Dimitriadis", "Kaggle Legal Text Classification · Parts 2 bis 8 · 9.12."],
+   bullets=["Abschlusspräsentation NLP · Gruppe 1F", "Rrecaj · Tahir-Sukumar · Dimitriadis", "Kaggle Legal Text Classification · Parts 2 bis 8 · 9. Dezember"],
    notes="Begrüßung. 20 Minuten, danach 10 Minuten Fragen. Roter Faden: Wir sagen vorher, wie ein Urteil einen anderen Fall zitiert, und messen, was Wörter dafür leisten. Part 8 ist unsere eigene Nachuntersuchung.", source=""),
  S(0, "Inhalt", kind="toc", notes="Kurzer Überblick: sieben Abschnitte, jeder Abschnitt beginnt mit dem Konzept aus der Vorlesung und endet mit unseren Zahlen. Unten auf jeder Folie zeigt der Fortschrittsbalken, wo wir stehen.", source=""),
  S(0, old[2]["title"], bullets=old[2]["bullets"], stat=["≈ 49 %", "der Texte gehören zur häufigsten Klasse cited"], notes=notes(2), source=old[2]["source"], who="Rrecaj"),
@@ -65,10 +65,17 @@ slides = [
    ["≤ 0,002", "Klassengewichtung und Oversampling; Undersampling −0,126"], ["+0,011", "größte Preprocessing-Differenz (Stemming), im Rauschen"], ["0,278", "Netz mit Early Stopping, vorher 0,277"],
    ["+0,004", "LDA-Themen als Zusatzmerkmal"], ["−0,033", "Kontextfenster ±50 um den Zielfall statt ganzer Text"], ["0,174", "Makro-F1 allein aus dem Fall-Titel: Wiedererkennung"]],
    notes="Alles, was wir zusätzlich geprüft haben, liegt im Rauschen oder schadet: Klassengewichtung und Oversampling verschieben nur zwischen Klassen, Undersampling wirft 95 Prozent der Daten weg. Preprocessing-Varianten, Early Stopping und LDA-Themen als Zusatzmerkmale bringen nichts Messbares. Der Kontext um den Zielfall hilft nicht, die Hypothese H2 ist nicht bestätigt. Der Titel allein erreicht 0,174, ein Teil der Leistung ist Wiedererkennung bekannter Fälle. Nicht ausgeführt wurden Transformer und die menschliche Annotation.", source="Part 8, E2, E4 bis E7 (Abschnitte 4 bis 8); Transformer und Annotation nicht ausgeführt"),
- S(7, "Gesamtfazit: Wörter erfassen die Zitierrolle nur zum Teil", bullets=["Beleg: fast gleiche Top-Wörter, Kosinus über 0,99, NMI 0,007", "Netze überanpassen: Train-Accuracy 0,97 bis 0,998, Test 0,38 bis 0,43", "Zufallssplit überschätzt: gruppiert 0,194 statt 0,306", "Gelernt: Rauschpegel messen, Makro-F1 melden, nach Urteil splitten, Test zuletzt"], stat=["0,353", "höchster Test-Makro-F1 (LogReg, 1–3-Gramme); Netze 0,295, Naive Bayes 0,223"],
+ S(7, "Gesamtfazit: Wörter erfassen die Zitierrolle nur zum Teil", bullets=["Beleg: fast gleiche Top-Wörter, Kosinus über 0,99, NMI 0,007", "Netze sind überangepasst: Train-Accuracy 0,97 bis 0,998, Test 0,38 bis 0,43", "Zufallssplit überschätzt: gruppiert 0,194 statt 0,306", "Gelernt: Rauschpegel messen, Makro-F1 melden, nach Urteil splitten, Test zuletzt"], stat=["0,353", "höchster Test-Makro-F1 (LogReg mit N-Grammen); Netze 0,295, Naive Bayes 0,223"],
    notes="Zusammenfassung: Die Wörter tragen vor allem das Rechtsgebiet. Die Zitierrolle erfassen N-Gramme nur zum Teil, der größte Gewinn kommt aus der Repräsentation, und ein Teil davon ist Wiedererkennung überlappender Ausschnitte. Der Rauschpegel der Seeds ist so groß wie viele Unterschiede. Methodisch gelernt: Makro-F1 melden, nach Urteil splitten, Test zuletzt.", source="Notebooks Part 4 bis 8; Gesamtübersicht Abschnitt 8; Part 8 Abschnitt 12", who="Dimitriadis"),
  S(7, "Vielen Dank, wir freuen uns auf Ihre Fragen", kind="end", stats=[["0,353","bester Test-Makro-F1"],["0,306 → 0,194","Zufalls- gegen gruppierten Split"],["0,302","word2vec, standardisiert"]], bullets=["Gruppe 1F: Rrecaj, Tahir-Sukumar, Dimitriadis", "Parts 2 bis 8: Daten, Sprachmodelle, Klassifikation, Embeddings, Topics, Retrospektive"],
    notes="Dank und Überleitung zu den Fragen. Prüfungsfragen und Antworten liegen in Docs/Pruefungsfragen_Praesentation.md und Docs/Part8_Pruefungsfragen_und_Antworten.md.", source=""),
 ]
+# Sprachlicher Feinschliff an übernommenen Stichpunkten (Stufe 3)
+FIX = {"Deshalb Makro-F1 als Maß, Accuracy allein täuscht": "Deshalb Makro-F1 als Maß: Accuracy allein täuscht",
+       "Alle Accuracies unter 0,447 für „immer cited“": "Jede Accuracy liegt unter den 0,447 von „immer cited“"}
+for sl in slides:
+    sl["bullets"] = [FIX.get(b, b) for b in sl.get("bullets", [])] if "bullets" in sl else None
+    if sl["bullets"] is None:
+        del sl["bullets"]
 (H / "slides.json").write_text(json.dumps(dict(sections=SEC, slides=slides), ensure_ascii=False, indent=1), encoding="utf-8")
 print(len(slides))
