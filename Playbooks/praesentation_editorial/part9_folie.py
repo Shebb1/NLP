@@ -8,8 +8,10 @@ PPTX = "results/Abschlusspraesentation_1F.pptx"
 prs = Presentation(PPTX)
 title = lambda sl: sl.shapes.title.text if sl.shapes.title is not None else ""
 assert not any("Part 9" in title(sl) for sl in prs.slides), "Folie existiert schon"
+from pptx.opc.packuri import PackURI
+# frühere Umbauten hinterlassen verwaiste Folienteile und doppelte Namen; alle Folienteile im Paket eindeutig neu nummerieren
 W, H = prs.slide_width, prs.slide_height
-s = prs.slides.add_slide(prs.slide_layouts[6] if len(prs.slide_layouts) > 6 else prs.slide_layouts[-1])
+s =prs.slides.add_slide(prs.slide_layouts[6] if len(prs.slide_layouts) > 6 else prs.slide_layouts[-1])
 
 
 def box(x, y, w, h, text, size, bold=False, color="1C1B19", link=None):
@@ -43,5 +45,8 @@ lst = prs.slides._sldIdLst; el = lst[-1]; lst.remove(el)
 hits = [i for i, sl in enumerate(prs.slides) if "Gesamtfazit" in title(sl)]
 idx = hits[0] if hits else len(lst) - 2
 lst.insert(idx, el)
+sp = list({id(p): p for p in prs.part.package.iter_parts() if str(p.partname).startswith("/ppt/slides/slide")}.values())
+for i, p in enumerate(sp):
+    p.partname = PackURI(f"/ppt/slides/slide{i + 1}.xml")
 prs.save(PPTX)
 print("eingefügt an Position", idx + 1, "von", len(prs.slides))
