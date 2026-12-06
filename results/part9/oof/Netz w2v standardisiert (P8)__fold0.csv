@@ -1,0 +1,3019 @@
+zeile,y,pred
+43,referred to,considered
+44,referred to,referred to
+45,referred to,referred to
+46,cited,cited
+47,cited,cited
+48,cited,referred to
+49,considered,applied
+50,cited,applied
+51,considered,discussed
+52,cited,referred to
+53,considered,followed
+54,considered,followed
+55,considered,referred to
+56,distinguished,considered
+57,cited,cited
+58,applied,followed
+59,considered,cited
+60,cited,referred to
+61,cited,discussed
+62,considered,discussed
+63,referred to,considered
+64,referred to,discussed
+65,referred to,referred to
+66,referred to,referred to
+67,cited,cited
+68,cited,cited
+69,cited,cited
+70,cited,referred to
+71,cited,followed
+72,cited,applied
+73,cited,cited
+74,cited,applied
+75,cited,followed
+76,cited,referred to
+77,cited,applied
+78,applied,referred to
+79,considered,cited
+80,cited,cited
+81,referred to,cited
+82,referred to,cited
+83,applied,cited
+84,referred to,cited
+85,referred to,applied
+86,referred to,cited
+87,referred to,referred to
+88,referred to,cited
+89,referred to,cited
+90,applied,applied
+91,cited,applied
+92,applied,referred to
+93,cited,referred to
+94,cited,referred to
+95,cited,followed
+96,cited,cited
+97,cited,cited
+860,applied,cited
+861,cited,cited
+862,cited,referred to
+863,cited,cited
+864,cited,cited
+865,cited,cited
+866,cited,cited
+867,cited,cited
+868,considered,referred to
+869,applied,applied
+870,considered,referred to
+871,considered,cited
+872,applied,cited
+873,followed,applied
+874,considered,cited
+875,followed,considered
+876,followed,cited
+877,considered,cited
+878,followed,referred to
+879,followed,considered
+880,followed,cited
+881,cited,cited
+882,cited,cited
+883,cited,cited
+884,cited,referred to
+885,cited,referred to
+886,cited,followed
+887,cited,applied
+888,cited,applied
+889,followed,followed
+890,cited,followed
+891,cited,cited
+892,referred to,cited
+893,cited,referred to
+894,cited,cited
+895,referred to,referred to
+896,cited,distinguished
+897,referred to,followed
+898,referred to,discussed
+899,referred to,referred to
+900,referred to,followed
+901,referred to,cited
+902,applied,cited
+903,cited,referred to
+904,cited,followed
+905,referred to,discussed
+906,applied,applied
+907,cited,referred to
+908,applied,considered
+909,cited,cited
+910,cited,cited
+911,cited,discussed
+912,followed,cited
+913,followed,cited
+914,followed,referred to
+915,cited,cited
+916,cited,cited
+917,considered,cited
+918,considered,cited
+919,referred to,applied
+920,applied,applied
+921,cited,followed
+922,discussed,distinguished
+923,discussed,distinguished
+924,applied,referred to
+925,applied,cited
+926,cited,cited
+927,cited,cited
+928,cited,referred to
+929,discussed,cited
+930,discussed,discussed
+931,discussed,considered
+932,followed,considered
+933,followed,distinguished
+934,followed,considered
+935,cited,referred to
+936,cited,applied
+937,cited,cited
+938,cited,cited
+939,discussed,cited
+940,followed,considered
+941,discussed,discussed
+942,cited,followed
+943,cited,followed
+944,cited,considered
+945,cited,cited
+946,followed,cited
+947,cited,followed
+948,cited,cited
+949,cited,considered
+950,cited,referred to
+951,cited,discussed
+952,considered,applied
+953,considered,referred to
+954,cited,referred to
+955,considered,considered
+956,considered,referred to
+957,considered,referred to
+958,cited,referred to
+959,cited,referred to
+960,considered,referred to
+961,considered,referred to
+962,cited,referred to
+963,considered,considered
+964,considered,referred to
+965,considered,referred to
+1014,applied,considered
+1015,referred to,cited
+1016,applied,cited
+1017,discussed,cited
+1018,referred to,applied
+1019,cited,applied
+1020,cited,referred to
+1021,applied,referred to
+1022,considered,cited
+1023,considered,cited
+1024,cited,applied
+1025,cited,cited
+1026,cited,cited
+1027,cited,cited
+1028,cited,cited
+1029,cited,cited
+1030,followed,discussed
+1031,followed,distinguished
+1032,cited,distinguished
+1033,followed,distinguished
+1034,followed,discussed
+1035,cited,cited
+1036,followed,discussed
+1037,cited,referred to
+1038,cited,considered
+1039,cited,referred to
+1040,followed,cited
+1041,cited,cited
+1042,cited,cited
+1043,referred to,cited
+1044,cited,cited
+1045,cited,considered
+1046,considered,considered
+1047,followed,cited
+1048,followed,cited
+1049,applied,cited
+1050,referred to,followed
+1051,referred to,cited
+1052,followed,cited
+1053,referred to,cited
+1054,cited,followed
+1055,cited,referred to
+1056,cited,considered
+1057,cited,discussed
+1058,cited,cited
+1059,cited,cited
+1060,cited,followed
+1061,considered,referred to
+1062,referred to,referred to
+1063,referred to,referred to
+1064,referred to,applied
+1065,referred to,applied
+1066,referred to,considered
+1067,referred to,applied
+1068,referred to,referred to
+1069,referred to,referred to
+1070,referred to,referred to
+1071,followed,referred to
+1072,followed,discussed
+1073,cited,referred to
+1074,referred to,referred to
+1075,referred to,applied
+1076,cited,cited
+1077,followed,applied
+1078,cited,referred to
+1079,distinguished,followed
+1080,referred to,cited
+1081,referred to,cited
+1082,referred to,cited
+1083,referred to,cited
+1084,referred to,cited
+1085,cited,cited
+1086,referred to,cited
+1087,cited,referred to
+1088,followed,discussed
+1089,referred to,discussed
+1090,considered,cited
+1091,applied,considered
+1092,considered,cited
+1093,referred to,referred to
+1094,referred to,followed
+1095,cited,cited
+1096,referred to,cited
+1097,cited,referred to
+1098,cited,cited
+1099,cited,cited
+1100,referred to,cited
+1101,followed,cited
+1102,cited,cited
+1103,referred to,followed
+1104,referred to,referred to
+1105,applied,applied
+1106,referred to,applied
+1107,referred to,cited
+1108,referred to,applied
+1109,cited,followed
+1110,considered,applied
+1111,considered,referred to
+1258,followed,followed
+1259,applied,cited
+1260,cited,followed
+1261,cited,followed
+1262,cited,considered
+1263,cited,applied
+1264,followed,followed
+1265,cited,cited
+1266,applied,distinguished
+1267,cited,applied
+1268,cited,followed
+1269,cited,considered
+1270,cited,followed
+1271,followed,distinguished
+1272,applied,considered
+1273,cited,considered
+1274,cited,considered
+1275,cited,followed
+1276,cited,cited
+1277,cited,referred to
+1278,cited,referred to
+1279,cited,followed
+1280,applied,cited
+1281,cited,cited
+1282,cited,referred to
+1283,cited,referred to
+1284,cited,cited
+1285,cited,cited
+1286,cited,cited
+1287,cited,cited
+1288,cited,referred to
+1289,cited,applied
+1290,cited,referred to
+1291,cited,cited
+1292,referred to,considered
+1293,referred to,referred to
+1294,referred to,referred to
+1295,referred to,cited
+1296,referred to,cited
+1297,referred to,cited
+1298,referred to,cited
+1299,referred to,cited
+1300,cited,cited
+1301,applied,followed
+1302,cited,discussed
+1303,applied,cited
+1304,cited,cited
+1305,cited,cited
+1306,cited,referred to
+1307,cited,referred to
+1308,cited,referred to
+1309,considered,followed
+1310,cited,cited
+1311,cited,considered
+1312,referred to,cited
+1313,cited,cited
+1314,referred to,considered
+1315,referred to,cited
+1316,cited,cited
+1317,cited,discussed
+1318,referred to,cited
+1319,cited,applied
+1320,cited,cited
+1321,cited,cited
+1322,applied,cited
+1323,cited,cited
+1324,cited,cited
+1325,referred to,cited
+1326,cited,cited
+1327,cited,referred to
+1328,cited,followed
+1329,cited,referred to
+1330,cited,applied
+1331,cited,referred to
+1332,cited,referred to
+1333,cited,cited
+1334,distinguished,discussed
+1335,cited,cited
+1336,referred to,cited
+1337,cited,cited
+1338,cited,referred to
+1339,applied,distinguished
+1340,cited,discussed
+1341,applied,distinguished
+1342,considered,applied
+1343,cited,referred to
+1344,referred to,cited
+1345,cited,cited
+1346,distinguished,referred to
+1347,cited,cited
+1348,referred to,applied
+1349,applied,cited
+1350,cited,applied
+1351,referred to,cited
+1352,applied,referred to
+1353,cited,applied
+1354,cited,cited
+1355,cited,applied
+1356,referred to,considered
+1357,followed,referred to
+1358,discussed,referred to
+1359,cited,cited
+1360,followed,cited
+1361,cited,cited
+1362,discussed,distinguished
+1363,discussed,cited
+1364,cited,cited
+1365,cited,cited
+1366,followed,cited
+1367,distinguished,considered
+1368,referred to,followed
+1369,cited,considered
+1370,cited,cited
+1524,considered,considered
+1525,referred to,cited
+1526,referred to,cited
+1527,discussed,considered
+1528,referred to,referred to
+1529,referred to,cited
+1530,applied,applied
+1531,cited,cited
+1532,applied,referred to
+1533,applied,referred to
+1534,considered,cited
+1535,discussed,cited
+1536,referred to,followed
+1537,cited,applied
+1538,followed,applied
+1539,cited,cited
+1540,cited,cited
+1541,cited,cited
+1542,applied,cited
+1543,cited,referred to
+1544,cited,cited
+1545,cited,cited
+1546,cited,cited
+1547,cited,cited
+1548,cited,cited
+1549,applied,cited
+1550,applied,referred to
+1551,cited,cited
+1552,cited,cited
+1553,followed,cited
+1554,cited,cited
+1555,cited,referred to
+1556,followed,applied
+1557,cited,referred to
+1558,followed,applied
+1559,cited,applied
+1560,cited,referred to
+1561,referred to,cited
+1562,cited,applied
+1563,followed,cited
+1564,followed,cited
+1565,followed,cited
+1566,cited,cited
+1567,cited,applied
+1568,distinguished,followed
+1632,cited,cited
+1633,cited,cited
+1634,applied,applied
+1635,cited,cited
+1636,cited,cited
+1637,followed,discussed
+1638,cited,referred to
+1639,cited,referred to
+1640,cited,referred to
+1641,referred to,referred to
+1642,applied,distinguished
+1643,referred to,referred to
+1644,referred to,cited
+1645,referred to,cited
+1646,referred to,referred to
+1647,referred to,discussed
+1648,cited,cited
+1649,discussed,cited
+1650,discussed,distinguished
+1651,cited,cited
+1652,discussed,applied
+1653,cited,cited
+1654,cited,applied
+1655,cited,cited
+1656,discussed,cited
+1657,referred to,referred to
+1658,referred to,referred to
+1659,referred to,referred to
+1660,applied,followed
+1661,cited,followed
+1662,applied,cited
+1663,cited,followed
+1664,cited,cited
+1665,cited,cited
+1666,discussed,followed
+1667,discussed,referred to
+1668,discussed,referred to
+1669,referred to,referred to
+1670,discussed,applied
+1671,followed,cited
+1672,discussed,referred to
+1673,applied,cited
+1674,cited,cited
+1675,applied,cited
+1676,followed,discussed
+1677,discussed,referred to
+1678,discussed,referred to
+1679,followed,cited
+1680,followed,cited
+1681,followed,applied
+1682,applied,applied
+1683,discussed,followed
+1684,discussed,distinguished
+1685,distinguished,cited
+1686,discussed,referred to
+1687,discussed,cited
+1688,cited,considered
+1689,applied,cited
+1828,referred to,considered
+1829,referred to,followed
+1830,referred to,cited
+1831,referred to,referred to
+1832,referred to,cited
+1833,referred to,cited
+1834,referred to,cited
+1835,cited,cited
+1836,cited,cited
+1837,cited,applied
+1838,cited,referred to
+1839,cited,cited
+1840,referred to,cited
+1841,referred to,cited
+1842,cited,referred to
+1843,referred to,cited
+1844,cited,cited
+1845,discussed,cited
+1846,cited,cited
+1847,cited,cited
+1848,distinguished,cited
+1849,distinguished,cited
+1850,cited,referred to
+1851,cited,cited
+1852,cited,cited
+1853,followed,applied
+1854,cited,cited
+1855,cited,cited
+1856,followed,applied
+1857,cited,cited
+1858,cited,followed
+1859,discussed,cited
+1860,cited,cited
+1861,cited,cited
+1862,referred to,cited
+1863,discussed,followed
+1864,discussed,followed
+1865,discussed,discussed
+1866,cited,cited
+1867,discussed,discussed
+1868,cited,followed
+1869,cited,applied
+2468,cited,cited
+2469,cited,cited
+2470,cited,cited
+2471,applied,referred to
+2472,applied,referred to
+2473,cited,referred to
+2474,applied,cited
+2475,applied,cited
+2476,applied,considered
+2477,applied,applied
+2478,followed,applied
+2479,followed,followed
+2480,considered,referred to
+2481,cited,cited
+2482,cited,cited
+2483,considered,referred to
+2484,followed,cited
+2485,cited,cited
+2486,applied,cited
+2487,followed,referred to
+2488,followed,considered
+2489,applied,referred to
+2490,applied,cited
+2491,cited,referred to
+2492,cited,cited
+2493,cited,cited
+2494,cited,referred to
+2495,cited,cited
+2496,followed,considered
+2497,followed,referred to
+2498,distinguished,followed
+2499,cited,referred to
+2500,followed,referred to
+2501,followed,cited
+2502,cited,referred to
+2503,applied,referred to
+2504,applied,referred to
+2505,applied,cited
+2506,applied,cited
+2507,applied,referred to
+2508,cited,cited
+2509,applied,referred to
+2510,applied,cited
+2511,cited,referred to
+2512,applied,cited
+2513,cited,cited
+2514,cited,referred to
+2515,cited,considered
+2516,cited,followed
+2517,considered,cited
+2518,cited,referred to
+2519,applied,cited
+2520,referred to,cited
+2521,cited,cited
+2522,cited,cited
+2523,cited,cited
+2524,cited,considered
+2525,cited,cited
+2526,referred to,considered
+2527,referred to,referred to
+2528,referred to,cited
+2529,referred to,followed
+2530,referred to,cited
+2573,referred to,referred to
+2574,cited,cited
+2575,cited,cited
+2576,cited,referred to
+2577,cited,cited
+2578,cited,cited
+2579,cited,cited
+2580,cited,considered
+2581,applied,followed
+2582,applied,followed
+2583,applied,referred to
+2584,followed,applied
+2585,applied,cited
+2586,considered,cited
+2587,followed,cited
+2588,followed,referred to
+2589,followed,cited
+2590,followed,cited
+2591,applied,cited
+2592,referred to,referred to
+2593,referred to,cited
+2594,referred to,followed
+2595,followed,cited
+2596,referred to,cited
+2597,referred to,cited
+2598,referred to,followed
+2599,cited,cited
+2600,cited,cited
+2601,cited,cited
+2602,applied,cited
+2603,applied,cited
+2604,referred to,referred to
+2605,cited,cited
+2606,followed,cited
+2772,cited,cited
+2773,applied,cited
+2774,applied,cited
+2775,cited,referred to
+2776,cited,cited
+2777,applied,cited
+2778,applied,considered
+2779,cited,cited
+2780,followed,applied
+2781,considered,followed
+2782,followed,referred to
+2783,cited,cited
+2784,followed,followed
+2785,followed,cited
+2786,followed,followed
+2787,followed,cited
+2788,considered,followed
+2789,considered,cited
+2790,cited,applied
+2791,applied,referred to
+2792,cited,referred to
+2793,cited,cited
+2794,applied,cited
+2795,applied,cited
+2796,followed,discussed
+2797,applied,applied
+2798,cited,cited
+2799,considered,cited
+2800,followed,cited
+2801,applied,discussed
+2802,considered,applied
+2803,followed,cited
+2804,followed,referred to
+2805,applied,applied
+2806,applied,discussed
+2807,followed,followed
+2808,followed,applied
+2809,considered,cited
+2810,cited,cited
+2811,considered,discussed
+2812,applied,cited
+2813,followed,considered
+2814,discussed,cited
+2815,referred to,referred to
+2816,referred to,referred to
+2817,distinguished,followed
+2818,cited,cited
+2819,discussed,followed
+2820,followed,cited
+2821,cited,cited
+2822,followed,referred to
+3054,referred to,applied
+3055,referred to,referred to
+3056,referred to,referred to
+3057,referred to,referred to
+3058,referred to,referred to
+3059,referred to,cited
+3060,referred to,referred to
+3061,referred to,referred to
+3062,referred to,referred to
+3063,referred to,referred to
+3064,referred to,applied
+3065,referred to,discussed
+3066,cited,cited
+3067,considered,referred to
+3068,referred to,considered
+3069,discussed,referred to
+3070,applied,referred to
+3071,distinguished,followed
+3072,cited,cited
+3073,cited,followed
+3074,cited,cited
+3075,cited,referred to
+3076,considered,cited
+3077,cited,followed
+3078,referred to,referred to
+3079,considered,referred to
+3080,cited,referred to
+3081,followed,cited
+3082,followed,cited
+3083,followed,referred to
+3084,followed,distinguished
+3085,followed,cited
+3086,applied,followed
+3087,considered,distinguished
+3088,followed,cited
+3089,followed,cited
+3090,applied,applied
+3091,applied,referred to
+3092,followed,considered
+3093,referred to,distinguished
+3094,considered,cited
+3095,considered,applied
+3096,followed,referred to
+3097,distinguished,cited
+3098,cited,cited
+3099,followed,cited
+3207,referred to,distinguished
+3208,applied,cited
+3209,applied,distinguished
+3210,applied,applied
+3211,cited,cited
+3212,cited,distinguished
+3213,applied,applied
+3214,applied,cited
+3215,cited,applied
+3216,applied,followed
+3217,cited,considered
+3218,cited,followed
+3219,referred to,cited
+3220,referred to,cited
+3221,cited,cited
+3222,cited,discussed
+3223,referred to,cited
+3224,referred to,applied
+3225,cited,cited
+3226,referred to,cited
+3227,followed,followed
+3228,cited,followed
+3229,cited,referred to
+3230,cited,cited
+3231,cited,referred to
+3232,cited,followed
+3233,cited,cited
+3234,cited,applied
+3235,cited,cited
+3236,cited,cited
+3237,cited,discussed
+3238,cited,discussed
+3239,cited,considered
+3240,cited,distinguished
+3241,cited,cited
+3242,cited,discussed
+3243,cited,considered
+3244,cited,cited
+3245,cited,applied
+3246,cited,cited
+3247,cited,cited
+3248,applied,cited
+3249,cited,followed
+4047,referred to,referred to
+4048,referred to,considered
+4049,referred to,cited
+4050,cited,considered
+4051,cited,considered
+4052,cited,considered
+4053,cited,referred to
+4054,cited,considered
+4055,cited,referred to
+4056,applied,cited
+4057,applied,referred to
+4058,applied,applied
+4059,cited,applied
+4060,cited,cited
+4061,considered,considered
+4062,considered,referred to
+4063,cited,considered
+4064,cited,considered
+4065,cited,cited
+4066,considered,cited
+4067,applied,referred to
+4068,cited,referred to
+4069,applied,applied
+4070,cited,referred to
+4071,cited,followed
+4072,cited,cited
+4073,cited,cited
+4074,cited,considered
+4075,cited,cited
+4076,cited,referred to
+4077,referred to,cited
+4078,cited,referred to
+4079,cited,followed
+4080,cited,referred to
+4081,discussed,followed
+4082,discussed,followed
+4083,cited,cited
+4084,referred to,considered
+4085,referred to,cited
+4086,cited,cited
+4087,followed,considered
+4088,referred to,followed
+4089,referred to,cited
+4090,cited,followed
+4091,cited,referred to
+4092,cited,followed
+4093,referred to,referred to
+4094,referred to,applied
+4095,cited,cited
+4096,referred to,cited
+4097,referred to,cited
+4098,cited,cited
+4099,discussed,cited
+4100,cited,followed
+4101,cited,considered
+4102,cited,cited
+4103,cited,cited
+4104,cited,applied
+4105,followed,cited
+4106,cited,cited
+4107,cited,cited
+4284,referred to,referred to
+4285,followed,applied
+4286,cited,cited
+4287,applied,applied
+4288,applied,applied
+4289,applied,applied
+4290,cited,referred to
+4291,applied,applied
+4292,cited,cited
+4293,cited,cited
+4294,applied,cited
+4295,cited,cited
+4296,applied,followed
+4297,cited,considered
+4298,applied,cited
+4299,cited,applied
+4300,cited,cited
+4301,cited,applied
+4302,cited,followed
+4303,applied,cited
+4304,cited,referred to
+4305,cited,cited
+4306,cited,referred to
+4307,cited,referred to
+4308,cited,cited
+4309,applied,applied
+4310,applied,cited
+4311,applied,cited
+4312,cited,applied
+4313,cited,discussed
+4314,cited,cited
+4315,applied,cited
+4316,applied,followed
+4317,applied,applied
+4318,applied,applied
+4319,applied,cited
+4320,cited,applied
+4321,cited,cited
+4322,cited,cited
+4323,cited,cited
+4324,cited,cited
+4325,cited,cited
+4326,cited,cited
+4327,cited,considered
+4328,cited,cited
+4329,cited,followed
+4645,cited,referred to
+4646,cited,cited
+4647,distinguished,cited
+4648,followed,applied
+4649,considered,followed
+4650,applied,cited
+4651,considered,cited
+4652,cited,considered
+4653,cited,referred to
+4654,distinguished,referred to
+4655,cited,referred to
+4656,cited,referred to
+4657,cited,cited
+4658,distinguished,referred to
+4659,cited,cited
+4660,cited,applied
+4661,discussed,followed
+4662,cited,followed
+4663,distinguished,cited
+4664,discussed,cited
+4665,followed,followed
+4666,cited,cited
+4667,considered,cited
+4668,distinguished,cited
+4669,cited,cited
+4670,cited,cited
+4671,discussed,cited
+4672,followed,cited
+4673,cited,followed
+4674,referred to,cited
+4675,referred to,cited
+4676,referred to,cited
+4677,cited,followed
+4678,applied,cited
+4679,cited,considered
+4680,cited,cited
+4681,cited,followed
+4682,discussed,followed
+4683,followed,followed
+4684,applied,applied
+4685,cited,cited
+4686,cited,cited
+4687,distinguished,cited
+4688,cited,cited
+4689,cited,considered
+4690,followed,followed
+4691,cited,cited
+4692,cited,cited
+4693,cited,cited
+4694,cited,cited
+4695,cited,cited
+4861,considered,referred to
+4862,considered,considered
+4863,cited,cited
+4864,considered,considered
+4865,applied,cited
+4866,considered,referred to
+4867,applied,followed
+4868,cited,discussed
+4869,cited,cited
+4870,cited,referred to
+4871,referred to,considered
+4872,referred to,considered
+4873,referred to,applied
+4874,referred to,referred to
+4875,applied,cited
+4876,cited,applied
+4877,referred to,applied
+4878,cited,applied
+4879,referred to,referred to
+4880,referred to,cited
+4881,referred to,referred to
+4882,cited,distinguished
+4883,cited,cited
+4884,referred to,cited
+4885,referred to,cited
+4886,referred to,cited
+4887,referred to,referred to
+4888,referred to,applied
+4889,cited,referred to
+4890,referred to,referred to
+4891,referred to,distinguished
+4892,applied,followed
+4893,referred to,referred to
+4894,referred to,cited
+4895,cited,referred to
+4896,applied,followed
+4897,cited,followed
+4898,referred to,cited
+4899,referred to,referred to
+4900,cited,cited
+4901,cited,followed
+4902,cited,referred to
+4903,referred to,referred to
+4904,cited,cited
+4905,cited,followed
+4906,referred to,cited
+4907,considered,cited
+4908,considered,applied
+4909,referred to,cited
+4910,referred to,cited
+4911,referred to,cited
+4912,applied,discussed
+4913,distinguished,followed
+5129,referred to,cited
+5130,referred to,distinguished
+5131,referred to,cited
+5132,referred to,referred to
+5133,referred to,cited
+5134,followed,cited
+5135,referred to,referred to
+5136,referred to,cited
+5137,referred to,referred to
+5138,followed,distinguished
+5139,followed,applied
+5140,applied,considered
+5141,followed,considered
+5142,referred to,followed
+5143,applied,cited
+5144,referred to,considered
+5145,referred to,cited
+5146,distinguished,referred to
+5147,followed,referred to
+5148,discussed,followed
+5149,cited,followed
+5150,cited,cited
+5151,cited,cited
+5152,cited,cited
+5153,cited,applied
+5154,cited,followed
+5155,cited,considered
+5156,cited,applied
+5157,followed,cited
+5158,cited,referred to
+5159,cited,cited
+5160,discussed,cited
+5161,followed,referred to
+5162,cited,cited
+5163,followed,applied
+5164,cited,considered
+5165,cited,cited
+5166,discussed,applied
+5167,followed,followed
+5168,followed,cited
+5169,discussed,cited
+5170,followed,considered
+5171,discussed,applied
+5172,cited,considered
+5173,cited,cited
+5174,referred to,cited
+5175,referred to,cited
+5176,referred to,cited
+5177,followed,cited
+5178,cited,referred to
+5179,followed,cited
+5180,followed,applied
+5181,followed,followed
+5182,followed,considered
+5183,followed,cited
+5184,cited,followed
+5185,cited,followed
+5186,cited,discussed
+5187,cited,cited
+5188,cited,cited
+5189,followed,followed
+5190,discussed,applied
+5191,discussed,considered
+5192,referred to,referred to
+5193,discussed,cited
+5194,discussed,considered
+5195,discussed,applied
+5196,discussed,considered
+5197,discussed,cited
+5198,discussed,considered
+5199,referred to,followed
+5200,referred to,referred to
+5201,discussed,referred to
+5202,discussed,applied
+5203,referred to,cited
+5204,followed,considered
+5205,followed,referred to
+5206,discussed,referred to
+5207,cited,considered
+5208,considered,cited
+5209,considered,cited
+5210,followed,cited
+5211,referred to,considered
+5212,applied,cited
+5213,cited,cited
+5214,cited,cited
+5215,applied,applied
+5216,distinguished,followed
+5217,followed,applied
+5218,discussed,considered
+5219,referred to,cited
+5220,discussed,cited
+5221,followed,applied
+5222,discussed,followed
+5223,cited,applied
+5224,cited,cited
+5225,distinguished,referred to
+5226,followed,cited
+5227,followed,considered
+5228,discussed,discussed
+5229,considered,referred to
+5230,discussed,cited
+5231,discussed,cited
+5232,discussed,cited
+5233,distinguished,followed
+5234,considered,cited
+5235,cited,cited
+5236,distinguished,discussed
+5237,followed,cited
+5238,followed,applied
+5239,cited,cited
+5240,cited,followed
+5241,distinguished,applied
+5242,cited,referred to
+5354,followed,followed
+5355,cited,applied
+5356,cited,cited
+5357,followed,cited
+5358,cited,considered
+5359,applied,referred to
+5360,cited,referred to
+5361,cited,cited
+5362,applied,applied
+5363,referred to,referred to
+5364,cited,followed
+5365,referred to,cited
+5366,referred to,referred to
+5367,referred to,referred to
+5368,cited,followed
+5369,cited,cited
+5370,followed,followed
+5371,distinguished,followed
+5372,referred to,applied
+5373,referred to,cited
+5374,cited,cited
+5375,referred to,applied
+5376,cited,applied
+5377,referred to,referred to
+5378,applied,followed
+5379,cited,referred to
+5380,applied,cited
+5381,applied,applied
+5382,applied,applied
+5383,applied,followed
+5384,cited,applied
+5385,applied,applied
+5386,cited,cited
+5387,cited,followed
+5388,applied,cited
+5389,discussed,referred to
+5390,applied,applied
+5391,cited,cited
+5392,cited,followed
+5393,cited,referred to
+5394,applied,referred to
+5395,cited,distinguished
+5396,cited,followed
+5397,referred to,applied
+5398,applied,referred to
+5399,cited,cited
+5400,considered,applied
+5401,cited,cited
+5402,cited,cited
+5403,applied,followed
+5404,applied,cited
+5405,cited,cited
+5406,cited,cited
+5407,discussed,referred to
+5873,referred to,referred to
+5874,referred to,cited
+5875,referred to,referred to
+5876,cited,referred to
+5877,referred to,referred to
+5878,cited,referred to
+5879,discussed,applied
+5880,referred to,referred to
+5881,referred to,cited
+5882,distinguished,considered
+5883,discussed,cited
+5884,cited,cited
+5885,applied,cited
+5886,distinguished,distinguished
+5887,cited,cited
+5888,referred to,considered
+5889,discussed,applied
+5890,applied,followed
+5891,considered,followed
+5892,considered,referred to
+5893,cited,cited
+5894,distinguished,applied
+5895,considered,cited
+5896,considered,cited
+5897,applied,referred to
+5898,applied,followed
+5899,followed,referred to
+5900,cited,cited
+5901,cited,applied
+5902,cited,cited
+5903,cited,cited
+5904,cited,followed
+5905,referred to,referred to
+5906,referred to,referred to
+5907,referred to,cited
+5908,cited,cited
+5909,referred to,applied
+5910,cited,referred to
+5911,cited,referred to
+5912,cited,referred to
+5913,followed,considered
+5914,applied,cited
+5915,applied,cited
+5916,followed,cited
+5917,cited,cited
+5918,followed,referred to
+5919,cited,cited
+5920,referred to,cited
+5921,cited,cited
+5922,cited,cited
+5923,cited,applied
+5924,applied,applied
+6038,cited,cited
+6039,cited,referred to
+6040,cited,cited
+6041,cited,cited
+6042,cited,cited
+6043,applied,cited
+6044,discussed,considered
+6045,cited,applied
+6046,cited,cited
+6047,cited,applied
+6048,cited,cited
+6049,applied,considered
+6050,cited,followed
+6051,applied,applied
+6052,applied,referred to
+6053,cited,considered
+6054,followed,followed
+6055,applied,cited
+6056,referred to,referred to
+6057,cited,applied
+6058,cited,cited
+6059,cited,applied
+6060,cited,cited
+6061,referred to,applied
+6062,referred to,cited
+6063,considered,cited
+6064,cited,cited
+6065,applied,cited
+6066,applied,referred to
+6067,applied,cited
+6068,applied,applied
+6069,referred to,referred to
+6070,distinguished,applied
+6071,referred to,discussed
+6072,cited,referred to
+6073,cited,cited
+6074,cited,considered
+6075,cited,referred to
+6076,cited,cited
+6077,cited,applied
+6078,cited,cited
+6079,cited,referred to
+6080,referred to,referred to
+6081,cited,referred to
+6082,cited,cited
+6083,applied,applied
+6084,cited,followed
+6085,cited,cited
+6086,cited,considered
+6087,cited,cited
+6088,followed,cited
+6089,distinguished,distinguished
+6090,applied,cited
+6091,cited,referred to
+6092,cited,cited
+6093,followed,cited
+6094,followed,cited
+6095,followed,cited
+6096,followed,cited
+6097,distinguished,cited
+6098,cited,referred to
+6099,cited,considered
+6100,considered,cited
+6101,considered,cited
+6540,referred to,cited
+6541,cited,referred to
+6542,cited,followed
+6543,cited,cited
+6544,applied,referred to
+6545,cited,considered
+6546,referred to,cited
+6547,cited,followed
+6548,applied,followed
+6549,followed,cited
+6550,referred to,cited
+6551,referred to,cited
+6552,considered,cited
+6553,referred to,cited
+6554,applied,discussed
+6555,cited,referred to
+6556,applied,cited
+6557,referred to,cited
+6558,applied,applied
+6559,cited,considered
+6560,considered,considered
+6561,followed,followed
+6562,cited,cited
+6563,cited,followed
+6564,cited,cited
+6565,cited,cited
+6566,applied,followed
+6567,considered,cited
+6568,cited,cited
+6569,cited,followed
+6570,cited,discussed
+6571,cited,followed
+6572,cited,cited
+6573,cited,followed
+6574,cited,cited
+6575,considered,cited
+6576,cited,referred to
+6577,cited,cited
+6578,considered,cited
+6579,cited,followed
+6580,cited,cited
+6581,cited,cited
+6582,referred to,followed
+6583,cited,followed
+6584,cited,cited
+6585,considered,referred to
+6586,cited,cited
+6587,cited,applied
+6588,cited,cited
+6589,referred to,applied
+6590,cited,cited
+6591,considered,cited
+6592,distinguished,referred to
+6593,discussed,referred to
+6594,cited,considered
+6595,referred to,considered
+6596,followed,considered
+6597,distinguished,referred to
+6598,followed,cited
+6599,followed,cited
+6600,followed,applied
+6601,cited,cited
+6602,applied,cited
+6603,applied,distinguished
+6604,distinguished,referred to
+6605,applied,referred to
+6606,cited,referred to
+6607,considered,applied
+6608,cited,referred to
+6609,applied,applied
+6610,cited,cited
+6611,applied,cited
+6612,cited,cited
+6613,cited,referred to
+6614,cited,considered
+6615,cited,considered
+6616,cited,cited
+6617,cited,cited
+6618,cited,cited
+6619,cited,cited
+6620,cited,referred to
+6621,cited,referred to
+6622,cited,applied
+6623,cited,cited
+6624,cited,cited
+6625,cited,cited
+6626,applied,cited
+6627,followed,applied
+6628,cited,cited
+6629,cited,referred to
+6630,followed,cited
+6631,cited,cited
+6632,cited,cited
+6633,cited,followed
+6634,applied,cited
+6635,applied,cited
+6636,cited,cited
+6637,cited,applied
+6638,cited,cited
+6639,referred to,cited
+6640,referred to,cited
+6641,applied,considered
+6642,referred to,followed
+6643,followed,followed
+6644,applied,referred to
+6645,applied,cited
+6646,referred to,followed
+6647,referred to,applied
+6648,referred to,cited
+6649,cited,cited
+6823,referred to,followed
+6824,considered,cited
+6825,referred to,referred to
+6826,discussed,considered
+6827,cited,referred to
+6828,cited,considered
+6829,referred to,applied
+6830,cited,referred to
+6831,cited,cited
+6832,applied,considered
+6833,cited,applied
+6834,considered,considered
+6835,applied,cited
+6836,cited,applied
+6837,cited,followed
+6838,cited,considered
+6839,cited,cited
+6840,distinguished,applied
+6841,cited,referred to
+6842,cited,cited
+6843,cited,followed
+6844,cited,applied
+6845,cited,cited
+6846,cited,cited
+6847,cited,cited
+6848,cited,applied
+6849,applied,cited
+6850,cited,referred to
+6851,referred to,considered
+6852,followed,cited
+6853,discussed,cited
+6854,discussed,applied
+6855,discussed,followed
+6856,cited,applied
+6857,discussed,followed
+6858,cited,considered
+6859,cited,followed
+6860,cited,cited
+6968,cited,followed
+6969,cited,cited
+6970,applied,followed
+6971,applied,applied
+6972,applied,cited
+6973,applied,cited
+6974,cited,cited
+6975,cited,cited
+6976,applied,followed
+6977,cited,cited
+6978,cited,cited
+6979,cited,cited
+6980,referred to,referred to
+6981,referred to,referred to
+6982,referred to,referred to
+6983,cited,applied
+6984,cited,cited
+6985,referred to,referred to
+6986,referred to,cited
+6987,cited,applied
+6988,considered,cited
+6989,referred to,cited
+6990,cited,applied
+6991,cited,applied
+6992,cited,followed
+6993,referred to,referred to
+6994,referred to,cited
+6995,referred to,discussed
+6996,cited,referred to
+6997,cited,applied
+6998,cited,cited
+6999,cited,discussed
+7000,applied,distinguished
+7001,cited,distinguished
+7002,applied,referred to
+7003,referred to,discussed
+7004,referred to,cited
+7005,cited,cited
+7006,referred to,applied
+7007,cited,discussed
+7008,referred to,followed
+7009,cited,cited
+7010,cited,followed
+7011,cited,cited
+7012,cited,cited
+7013,cited,cited
+7014,cited,cited
+7015,cited,cited
+7016,referred to,cited
+7017,cited,followed
+7018,cited,cited
+7019,cited,referred to
+7020,referred to,cited
+7021,applied,followed
+7022,applied,referred to
+7023,distinguished,applied
+7024,cited,referred to
+7025,cited,cited
+7026,considered,applied
+7027,considered,referred to
+7028,considered,applied
+7029,referred to,cited
+7030,considered,applied
+7031,considered,applied
+7032,considered,cited
+7033,cited,cited
+7034,considered,applied
+7035,cited,referred to
+7036,considered,distinguished
+7037,considered,cited
+7038,cited,cited
+7039,considered,referred to
+7040,considered,cited
+7041,considered,referred to
+7042,applied,cited
+7043,cited,cited
+7044,referred to,followed
+7045,cited,referred to
+7046,referred to,cited
+7047,applied,cited
+7048,referred to,referred to
+7049,referred to,applied
+7050,applied,considered
+7051,referred to,followed
+7052,referred to,referred to
+7053,followed,followed
+7054,referred to,cited
+7055,referred to,referred to
+7056,referred to,applied
+7057,referred to,cited
+7058,referred to,referred to
+7059,referred to,referred to
+7060,referred to,cited
+7061,cited,cited
+7062,cited,cited
+7063,applied,referred to
+7064,cited,referred to
+7065,applied,considered
+7066,cited,referred to
+7067,cited,cited
+7068,cited,followed
+7069,discussed,distinguished
+7070,discussed,followed
+7071,followed,cited
+7072,cited,cited
+7073,followed,cited
+7074,applied,followed
+7075,cited,cited
+7076,applied,cited
+7077,applied,cited
+7078,applied,cited
+7079,considered,cited
+7080,considered,referred to
+7081,considered,cited
+7082,considered,discussed
+7083,considered,referred to
+7084,considered,referred to
+7085,considered,referred to
+7086,considered,discussed
+7087,considered,cited
+7088,applied,cited
+7089,cited,cited
+7299,considered,applied
+7300,considered,cited
+7301,referred to,followed
+7302,referred to,followed
+7303,distinguished,followed
+7304,referred to,followed
+7305,cited,cited
+7306,followed,cited
+7307,applied,cited
+7308,applied,applied
+7309,followed,cited
+7310,followed,cited
+7311,applied,cited
+7312,cited,cited
+7313,cited,cited
+7314,applied,referred to
+7315,cited,applied
+7316,referred to,referred to
+7317,referred to,followed
+7318,referred to,applied
+7319,referred to,cited
+7320,referred to,followed
+7321,referred to,followed
+7322,cited,cited
+7323,cited,cited
+7324,cited,referred to
+7325,cited,considered
+7326,cited,cited
+7327,cited,followed
+7328,cited,referred to
+7329,cited,cited
+7330,cited,cited
+7331,cited,cited
+7332,followed,applied
+7333,discussed,cited
+7334,distinguished,distinguished
+7335,distinguished,cited
+7336,followed,cited
+7337,cited,referred to
+7338,cited,cited
+7339,cited,referred to
+7340,distinguished,applied
+7341,cited,referred to
+7342,cited,cited
+7343,followed,considered
+7344,cited,cited
+7345,cited,cited
+7346,followed,referred to
+7347,cited,cited
+7348,cited,applied
+7349,cited,applied
+7350,applied,cited
+7351,referred to,cited
+7352,applied,applied
+7353,cited,followed
+7354,cited,distinguished
+7355,cited,cited
+7356,cited,followed
+7765,applied,cited
+7766,applied,followed
+7767,cited,referred to
+7768,cited,followed
+7769,cited,cited
+7770,referred to,referred to
+7771,referred to,referred to
+7772,referred to,cited
+7773,cited,followed
+7774,cited,referred to
+7775,referred to,applied
+7776,referred to,cited
+7777,referred to,followed
+7778,discussed,referred to
+7779,discussed,referred to
+7780,referred to,cited
+7781,discussed,referred to
+7782,referred to,referred to
+7783,discussed,cited
+7784,referred to,cited
+7785,referred to,referred to
+7786,referred to,referred to
+7787,referred to,cited
+7788,referred to,referred to
+7789,referred to,cited
+7790,referred to,followed
+7791,cited,referred to
+7792,discussed,applied
+7793,cited,considered
+7794,cited,considered
+7795,cited,cited
+7796,applied,applied
+7797,discussed,applied
+7798,considered,applied
+7799,distinguished,cited
+7891,considered,considered
+7892,cited,referred to
+7893,cited,cited
+7894,cited,cited
+7895,considered,applied
+7896,cited,applied
+7897,cited,referred to
+7898,referred to,applied
+7899,cited,cited
+7900,cited,cited
+7901,considered,followed
+7902,cited,cited
+7903,referred to,referred to
+7904,referred to,cited
+7905,referred to,cited
+7906,referred to,cited
+7907,referred to,applied
+7908,considered,cited
+7909,applied,referred to
+7910,applied,cited
+7911,considered,referred to
+7912,followed,cited
+7913,cited,cited
+7914,applied,applied
+7915,applied,applied
+7916,applied,cited
+7917,followed,cited
+7918,followed,cited
+7919,followed,referred to
+7920,applied,applied
+7921,cited,cited
+7922,considered,cited
+7923,followed,cited
+7924,followed,cited
+7925,followed,referred to
+7926,followed,cited
+7927,followed,applied
+7928,followed,referred to
+7929,followed,applied
+7930,cited,applied
+7931,applied,referred to
+7932,followed,cited
+7933,followed,applied
+7934,applied,cited
+7935,cited,applied
+7936,cited,followed
+7937,applied,applied
+7938,discussed,cited
+7939,discussed,applied
+8369,cited,applied
+8370,cited,cited
+8371,referred to,referred to
+8372,referred to,referred to
+8373,cited,referred to
+8374,referred to,cited
+8375,referred to,referred to
+8376,referred to,applied
+8377,referred to,referred to
+8378,referred to,referred to
+8379,followed,followed
+8380,discussed,referred to
+8381,cited,cited
+8382,cited,considered
+8383,cited,cited
+8384,cited,referred to
+8385,referred to,considered
+8386,referred to,cited
+8387,referred to,referred to
+8388,referred to,discussed
+8389,followed,followed
+8390,cited,applied
+8391,cited,followed
+8392,cited,referred to
+8393,cited,referred to
+8394,cited,cited
+8395,cited,cited
+8396,cited,cited
+8397,cited,followed
+8398,cited,referred to
+8399,cited,cited
+8400,cited,referred to
+8401,cited,referred to
+8402,cited,discussed
+8403,cited,referred to
+8404,cited,discussed
+8405,cited,cited
+8406,cited,followed
+8407,cited,cited
+8408,cited,cited
+8409,cited,followed
+8410,referred to,followed
+8411,referred to,cited
+8412,referred to,applied
+8413,referred to,cited
+8414,referred to,followed
+8415,referred to,followed
+8416,referred to,applied
+8417,referred to,applied
+8621,cited,cited
+8622,cited,cited
+8623,cited,applied
+8624,referred to,referred to
+8625,referred to,applied
+8626,cited,referred to
+8627,referred to,distinguished
+8628,cited,discussed
+8629,cited,distinguished
+8630,cited,applied
+8631,applied,followed
+8632,followed,followed
+8633,referred to,referred to
+8634,referred to,considered
+8635,cited,followed
+8636,applied,cited
+8637,considered,referred to
+8638,applied,referred to
+8639,applied,applied
+8640,applied,referred to
+8641,cited,applied
+8642,cited,considered
+8643,cited,followed
+8644,cited,referred to
+8645,cited,followed
+8646,cited,considered
+8647,cited,considered
+8648,cited,followed
+8649,cited,cited
+8650,cited,cited
+8651,referred to,followed
+8652,cited,followed
+8653,considered,applied
+8654,considered,referred to
+8655,considered,referred to
+8656,applied,applied
+8657,referred to,cited
+8658,referred to,cited
+8659,followed,applied
+8660,referred to,cited
+8661,distinguished,cited
+8662,followed,applied
+8663,cited,applied
+8664,cited,followed
+8665,cited,referred to
+8666,cited,applied
+8667,cited,applied
+8668,cited,followed
+8669,cited,followed
+8670,cited,referred to
+8671,cited,referred to
+8672,cited,cited
+8673,cited,followed
+8901,cited,cited
+8902,cited,followed
+8903,cited,referred to
+8904,cited,applied
+8905,cited,cited
+8906,followed,cited
+8907,cited,cited
+8908,cited,cited
+8909,considered,applied
+8910,cited,referred to
+8911,applied,followed
+8912,cited,applied
+8913,cited,cited
+8914,cited,referred to
+8915,cited,cited
+8916,followed,followed
+8917,followed,followed
+8918,discussed,discussed
+8919,considered,cited
+8920,referred to,cited
+8921,referred to,referred to
+8922,cited,referred to
+8923,cited,cited
+8924,cited,applied
+8925,cited,applied
+8926,cited,cited
+8927,cited,cited
+8928,cited,applied
+8929,cited,cited
+8930,cited,referred to
+8931,cited,referred to
+8932,cited,cited
+8933,cited,cited
+8934,cited,cited
+8935,cited,cited
+8936,cited,distinguished
+8937,referred to,discussed
+8938,cited,cited
+8939,cited,cited
+8940,cited,cited
+8941,cited,discussed
+8942,cited,cited
+8943,cited,referred to
+8944,cited,cited
+8945,cited,cited
+8946,cited,cited
+8947,applied,distinguished
+9012,cited,cited
+9013,cited,cited
+9014,referred to,followed
+9015,distinguished,discussed
+9016,followed,applied
+9017,referred to,cited
+9018,distinguished,cited
+9019,distinguished,referred to
+9020,followed,cited
+9021,considered,cited
+9022,considered,distinguished
+9023,followed,referred to
+9024,applied,referred to
+9025,applied,applied
+9026,followed,cited
+9027,followed,considered
+9028,applied,cited
+9029,cited,cited
+9030,considered,cited
+9031,considered,cited
+9032,cited,cited
+9033,applied,followed
+9034,cited,referred to
+9035,applied,cited
+9036,cited,cited
+9037,cited,cited
+9038,cited,cited
+9039,referred to,cited
+9040,cited,cited
+9041,cited,applied
+9042,cited,cited
+9043,cited,referred to
+9044,cited,cited
+9045,cited,cited
+9046,distinguished,cited
+9047,cited,cited
+9048,cited,cited
+9049,referred to,referred to
+9050,referred to,cited
+9051,considered,considered
+9052,cited,referred to
+9053,followed,referred to
+9054,followed,referred to
+9055,referred to,cited
+9056,cited,followed
+9057,cited,applied
+9058,cited,applied
+9059,discussed,applied
+9060,distinguished,applied
+9061,distinguished,cited
+9062,followed,applied
+9063,followed,applied
+9064,cited,applied
+9065,cited,followed
+9066,cited,cited
+9067,applied,cited
+9068,cited,cited
+9069,cited,cited
+9070,cited,referred to
+9071,cited,referred to
+9072,considered,referred to
+9073,considered,referred to
+9074,cited,referred to
+9075,cited,cited
+9076,referred to,referred to
+9077,referred to,referred to
+9078,referred to,referred to
+9079,discussed,applied
+9080,referred to,referred to
+9081,referred to,cited
+9082,referred to,referred to
+9083,cited,applied
+9084,cited,applied
+9085,cited,cited
+9086,cited,referred to
+9087,referred to,referred to
+9088,referred to,followed
+9089,applied,followed
+9090,applied,considered
+9091,applied,cited
+9092,referred to,followed
+9093,cited,cited
+9094,followed,followed
+9095,followed,cited
+9096,distinguished,considered
+9097,referred to,referred to
+9098,referred to,followed
+9099,distinguished,considered
+9100,referred to,referred to
+9101,followed,cited
+9102,distinguished,applied
+9103,referred to,followed
+9104,referred to,cited
+9105,referred to,cited
+9106,referred to,cited
+9107,referred to,cited
+9108,cited,cited
+9109,applied,followed
+9110,followed,cited
+9111,cited,referred to
+9112,considered,referred to
+9113,cited,cited
+9114,followed,followed
+9115,cited,cited
+9116,applied,referred to
+9117,applied,cited
+9118,applied,cited
+9119,cited,cited
+9120,considered,discussed
+9121,cited,applied
+9122,applied,applied
+9123,referred to,applied
+9124,applied,applied
+9125,considered,cited
+9126,referred to,cited
+9127,cited,considered
+9128,cited,distinguished
+9129,followed,cited
+9130,cited,applied
+9131,cited,referred to
+9132,followed,applied
+9377,cited,cited
+9378,cited,cited
+9379,cited,cited
+9380,cited,cited
+9381,cited,cited
+9382,cited,applied
+9383,cited,referred to
+9384,cited,applied
+9385,cited,followed
+9386,cited,cited
+9387,cited,applied
+9388,cited,referred to
+9389,cited,applied
+9390,cited,applied
+9391,cited,applied
+9392,cited,applied
+9393,cited,cited
+9394,referred to,applied
+9395,referred to,cited
+9396,referred to,applied
+9397,referred to,applied
+9398,referred to,cited
+9399,referred to,applied
+9400,applied,cited
+9401,discussed,distinguished
+9402,discussed,cited
+9403,cited,cited
+9404,referred to,applied
+9405,applied,referred to
+9406,followed,cited
+9407,followed,applied
+9408,applied,applied
+9409,discussed,applied
+9410,cited,cited
+9411,discussed,cited
+9412,cited,discussed
+9413,cited,cited
+9414,applied,discussed
+9415,discussed,referred to
+9416,referred to,applied
+9417,cited,followed
+9418,cited,cited
+9419,cited,cited
+9420,cited,discussed
+9421,followed,applied
+9422,distinguished,cited
+9423,cited,applied
+9424,followed,applied
+9425,followed,cited
+9426,cited,considered
+9427,applied,applied
+9428,followed,cited
+9429,applied,considered
+9430,followed,cited
+9431,distinguished,referred to
+9432,referred to,followed
+9433,applied,referred to
+9434,referred to,considered
+9435,cited,referred to
+9436,applied,referred to
+9437,cited,referred to
+9438,cited,cited
+9439,referred to,cited
+9440,distinguished,cited
+9441,distinguished,referred to
+9442,referred to,referred to
+9443,cited,followed
+9444,cited,followed
+9445,referred to,cited
+9446,cited,cited
+9447,cited,applied
+9448,applied,referred to
+9449,applied,referred to
+9450,cited,cited
+9451,followed,cited
+9452,followed,cited
+9453,applied,cited
+9454,followed,applied
+9455,considered,cited
+9456,followed,cited
+9457,discussed,referred to
+9458,applied,discussed
+9459,applied,discussed
+9460,cited,cited
+9461,discussed,applied
+9462,cited,applied
+9463,cited,applied
+9464,applied,considered
+9465,applied,considered
+9466,cited,referred to
+9467,cited,applied
+9468,cited,applied
+9469,referred to,discussed
+9470,cited,followed
+9471,cited,considered
+9472,referred to,referred to
+9473,cited,cited
+9474,cited,cited
+9475,cited,referred to
+9476,cited,cited
+9477,cited,cited
+9478,cited,cited
+9479,cited,followed
+9480,followed,cited
+9481,cited,cited
+9482,referred to,referred to
+9483,referred to,referred to
+9484,referred to,referred to
+9485,applied,considered
+9486,applied,considered
+9487,referred to,cited
+9488,applied,referred to
+9489,referred to,applied
+9490,referred to,cited
+9491,referred to,applied
+9492,distinguished,applied
+9493,referred to,applied
+9494,referred to,applied
+9495,referred to,cited
+9496,cited,cited
+9497,cited,cited
+9498,applied,cited
+9499,applied,referred to
+9500,applied,followed
+9501,applied,referred to
+9502,applied,referred to
+9503,applied,referred to
+9504,followed,cited
+9505,followed,cited
+9506,cited,cited
+9507,cited,cited
+9508,cited,cited
+9509,applied,cited
+9510,cited,distinguished
+9511,applied,cited
+9512,applied,considered
+9513,followed,discussed
+9514,distinguished,applied
+9515,distinguished,cited
+9516,distinguished,cited
+9517,discussed,considered
+9518,referred to,referred to
+9519,cited,referred to
+9520,cited,cited
+9521,cited,referred to
+9522,considered,cited
+9523,cited,cited
+9524,considered,cited
+9525,considered,considered
+9526,cited,cited
+9527,followed,followed
+9528,cited,referred to
+9529,cited,cited
+9530,cited,referred to
+9531,followed,applied
+9532,cited,considered
+9533,referred to,referred to
+9534,referred to,referred to
+9535,cited,applied
+9536,cited,applied
+9537,considered,discussed
+9538,referred to,applied
+9539,applied,distinguished
+9540,applied,applied
+9541,cited,followed
+9542,cited,distinguished
+9543,considered,followed
+9544,cited,followed
+9545,cited,discussed
+9546,applied,cited
+9547,applied,cited
+9548,cited,applied
+9549,cited,considered
+9550,cited,applied
+9551,followed,referred to
+9552,applied,applied
+9553,cited,cited
+9554,cited,cited
+9555,referred to,cited
+9556,referred to,cited
+9557,referred to,cited
+9558,referred to,referred to
+9559,cited,considered
+9560,applied,followed
+9561,applied,referred to
+9562,followed,followed
+9563,cited,followed
+9564,cited,referred to
+9565,considered,considered
+9566,followed,cited
+9567,followed,referred to
+9568,cited,followed
+9569,followed,applied
+9570,cited,referred to
+9571,cited,cited
+9572,cited,cited
+9573,cited,applied
+9574,cited,referred to
+9575,cited,followed
+9576,cited,referred to
+9577,followed,followed
+9578,distinguished,followed
+9579,followed,cited
+9580,referred to,cited
+9581,cited,referred to
+9582,cited,followed
+9583,cited,followed
+9584,cited,followed
+9585,cited,cited
+9586,cited,referred to
+9587,applied,referred to
+9588,cited,referred to
+9589,cited,referred to
+9590,applied,referred to
+9591,applied,followed
+9592,applied,referred to
+9593,cited,cited
+9594,cited,referred to
+9595,applied,referred to
+9596,referred to,referred to
+9597,referred to,referred to
+9598,applied,applied
+9599,referred to,discussed
+9600,applied,discussed
+9601,discussed,referred to
+9602,discussed,discussed
+9603,discussed,discussed
+9604,applied,discussed
+9605,applied,referred to
+9606,cited,referred to
+9607,discussed,discussed
+9663,cited,cited
+9664,followed,applied
+9665,cited,considered
+9666,referred to,referred to
+9667,referred to,applied
+9668,referred to,referred to
+9669,followed,cited
+9670,followed,cited
+9671,cited,followed
+9672,cited,cited
+9673,cited,cited
+9674,followed,referred to
+9675,followed,cited
+9676,referred to,cited
+9677,followed,applied
+9678,considered,followed
+9679,followed,cited
+9680,considered,cited
+9681,followed,followed
+9682,considered,cited
+9683,followed,cited
+9684,followed,cited
+9685,considered,followed
+9686,cited,cited
+9687,followed,followed
+9688,cited,cited
+9689,cited,cited
+9690,cited,cited
+9691,cited,cited
+9692,applied,referred to
+9693,cited,cited
+9694,cited,considered
+9695,cited,applied
+9696,cited,cited
+9697,considered,referred to
+9698,considered,referred to
+9699,applied,applied
+9700,referred to,cited
+9701,applied,applied
+9702,cited,cited
+9703,followed,applied
+9704,referred to,cited
+9705,followed,cited
+9706,cited,cited
+9707,considered,cited
+9708,followed,followed
+9709,followed,followed
+9710,followed,applied
+9711,followed,cited
+9712,cited,followed
+9713,cited,cited
+9918,discussed,cited
+9919,cited,applied
+9920,discussed,applied
+9921,cited,referred to
+9922,referred to,referred to
+9923,discussed,considered
+9924,discussed,cited
+9925,discussed,considered
+9926,discussed,cited
+9927,discussed,cited
+9928,discussed,followed
+9929,cited,cited
+9930,discussed,followed
+9931,discussed,distinguished
+9932,discussed,discussed
+9933,cited,referred to
+9934,discussed,followed
+9935,cited,applied
+9936,cited,referred to
+9937,cited,applied
+9938,followed,followed
+9939,cited,applied
+9940,cited,considered
+9941,applied,applied
+9942,cited,cited
+9943,considered,referred to
+9944,applied,referred to
+9945,discussed,applied
+9946,applied,applied
+9947,considered,cited
+9948,considered,cited
+9949,considered,referred to
+9950,discussed,referred to
+9951,discussed,cited
+9952,referred to,cited
+9953,distinguished,referred to
+9954,cited,cited
+9955,followed,cited
+9956,referred to,considered
+9957,referred to,cited
+9958,referred to,cited
+9959,referred to,considered
+9960,referred to,cited
+9961,referred to,cited
+9962,referred to,referred to
+9963,cited,referred to
+9964,cited,referred to
+9965,cited,cited
+9966,cited,applied
+9967,cited,cited
+9968,applied,cited
+9969,cited,cited
+9970,cited,cited
+9971,cited,cited
+9972,considered,distinguished
+9973,cited,cited
+9974,considered,distinguished
+10348,cited,cited
+10349,cited,cited
+10350,cited,referred to
+10351,cited,referred to
+10352,cited,followed
+10353,cited,referred to
+10354,referred to,referred to
+10355,referred to,cited
+10356,referred to,distinguished
+10357,referred to,cited
+10358,discussed,applied
+10359,discussed,applied
+10360,referred to,cited
+10361,cited,cited
+10362,cited,cited
+10363,cited,cited
+10364,referred to,referred to
+10365,discussed,cited
+10366,discussed,cited
+10367,cited,cited
+10368,followed,cited
+10369,cited,cited
+10370,applied,cited
+10371,distinguished,applied
+10372,followed,cited
+10373,considered,cited
+10374,referred to,cited
+10375,distinguished,followed
+10376,discussed,followed
+10377,discussed,followed
+10378,cited,applied
+10379,cited,referred to
+10380,cited,cited
+10381,cited,cited
+10382,followed,cited
+10383,followed,applied
+10384,cited,discussed
+10385,applied,considered
+10386,cited,followed
+10387,considered,referred to
+10388,cited,referred to
+10389,cited,cited
+10390,cited,discussed
+10391,cited,discussed
+10392,cited,cited
+10393,considered,distinguished
+10394,considered,considered
+10395,discussed,referred to
+10396,referred to,considered
+10397,cited,referred to
+10398,cited,referred to
+10399,applied,applied
+10400,cited,cited
+10401,cited,referred to
+10402,cited,cited
+10403,followed,considered
+10404,cited,referred to
+10405,cited,cited
+10406,cited,referred to
+10407,cited,referred to
+10408,cited,cited
+10409,cited,cited
+10410,cited,referred to
+10411,cited,referred to
+10412,cited,discussed
+10413,cited,followed
+10414,cited,cited
+10415,cited,referred to
+10416,cited,cited
+10417,cited,referred to
+10418,cited,followed
+10419,cited,applied
+10420,cited,cited
+10421,applied,followed
+10422,applied,referred to
+10423,applied,cited
+10424,discussed,referred to
+10425,cited,referred to
+10426,discussed,cited
+10427,discussed,applied
+10428,cited,applied
+10429,considered,cited
+10430,followed,followed
+10431,cited,followed
+10432,followed,cited
+10433,cited,applied
+10434,referred to,cited
+10435,referred to,cited
+10436,applied,cited
+10437,applied,followed
+10438,applied,cited
+10439,referred to,cited
+10440,referred to,followed
+10441,cited,referred to
+10442,cited,followed
+10443,cited,followed
+10959,referred to,referred to
+10960,considered,cited
+10961,cited,distinguished
+10962,considered,considered
+10963,considered,applied
+10964,considered,referred to
+10965,applied,considered
+10966,considered,considered
+10967,considered,considered
+10968,considered,considered
+10969,applied,considered
+10970,applied,applied
+10971,followed,considered
+10972,applied,referred to
+10973,referred to,applied
+10974,cited,cited
+10975,cited,cited
+10976,cited,cited
+10977,cited,cited
+10978,cited,cited
+10979,applied,cited
+10980,cited,cited
+10981,cited,applied
+10982,cited,cited
+10983,cited,cited
+10984,cited,applied
+10985,cited,cited
+10986,cited,cited
+10987,cited,cited
+10988,cited,referred to
+10989,cited,cited
+10990,applied,cited
+10991,applied,discussed
+10992,cited,followed
+10993,followed,followed
+10994,cited,applied
+10995,cited,cited
+10996,cited,applied
+10997,discussed,referred to
+10998,cited,cited
+10999,cited,applied
+11000,discussed,cited
+11001,discussed,referred to
+11002,cited,considered
+11003,cited,considered
+11004,applied,cited
+11005,cited,cited
+11006,cited,cited
+11007,cited,referred to
+11888,cited,referred to
+11889,cited,cited
+11890,considered,referred to
+11891,referred to,distinguished
+11892,referred to,cited
+11893,cited,cited
+11894,applied,referred to
+11895,considered,followed
+11896,cited,cited
+11897,distinguished,applied
+11898,considered,cited
+11899,cited,cited
+11900,distinguished,applied
+11901,considered,cited
+11902,cited,applied
+11903,cited,discussed
+11904,cited,cited
+11905,cited,cited
+11906,cited,applied
+11907,cited,cited
+11908,cited,cited
+11909,cited,considered
+11910,cited,cited
+11911,cited,cited
+11912,cited,considered
+11913,cited,cited
+11914,cited,considered
+11915,followed,cited
+11916,cited,cited
+11917,cited,referred to
+11918,cited,applied
+11919,cited,cited
+11920,cited,cited
+11921,referred to,applied
+11922,cited,followed
+11923,cited,cited
+11924,cited,cited
+11925,referred to,cited
+11926,cited,cited
+11927,cited,cited
+11928,discussed,cited
+11929,distinguished,cited
+11930,cited,cited
+11931,cited,considered
+11932,applied,applied
+11933,referred to,considered
+11934,considered,cited
+11935,followed,cited
+11936,discussed,cited
+11937,followed,cited
+11938,distinguished,distinguished
+11939,discussed,discussed
+11940,referred to,cited
+11941,distinguished,applied
+12461,referred to,applied
+12462,discussed,cited
+12463,referred to,cited
+12464,referred to,cited
+12465,referred to,considered
+12466,referred to,referred to
+12467,discussed,referred to
+12468,discussed,followed
+12469,cited,followed
+12470,discussed,considered
+12471,cited,referred to
+12472,cited,followed
+12473,discussed,distinguished
+12474,cited,cited
+12475,cited,applied
+12476,considered,discussed
+12477,applied,distinguished
+12478,considered,cited
+12479,referred to,cited
+12480,cited,cited
+12481,cited,followed
+12482,discussed,applied
+12483,followed,applied
+12484,cited,considered
+12485,cited,cited
+12486,followed,followed
+12487,cited,cited
+12488,considered,cited
+12489,followed,cited
+12490,considered,followed
+12491,considered,applied
+12492,cited,followed
+12493,cited,cited
+12494,cited,cited
+12495,cited,referred to
+12496,cited,cited
+12497,cited,followed
+12498,cited,cited
+12499,cited,cited
+12500,cited,cited
+12501,cited,cited
+12502,cited,applied
+12503,cited,followed
+12504,applied,applied
+12505,followed,cited
+12506,referred to,considered
+12507,referred to,discussed
+12508,considered,followed
+12509,followed,followed
+12510,considered,cited
+12511,followed,cited
+12512,followed,cited
+12513,cited,distinguished
+12619,considered,followed
+12620,referred to,cited
+12621,referred to,cited
+12622,followed,referred to
+12623,followed,cited
+12624,cited,cited
+12625,cited,applied
+12626,cited,distinguished
+12627,discussed,applied
+12628,referred to,cited
+12629,applied,cited
+12630,referred to,followed
+12631,discussed,cited
+12632,discussed,cited
+12633,referred to,followed
+12634,discussed,cited
+12635,referred to,cited
+12636,discussed,applied
+12637,followed,followed
+12638,followed,discussed
+12639,cited,cited
+12640,distinguished,referred to
+12641,followed,cited
+12642,followed,cited
+12643,cited,cited
+12644,cited,cited
+12645,applied,cited
+12646,cited,referred to
+12647,cited,followed
+12648,discussed,considered
+12649,cited,referred to
+12650,discussed,cited
+12651,cited,cited
+12652,cited,referred to
+12653,referred to,applied
+12654,referred to,discussed
+12655,referred to,followed
+12656,referred to,cited
+12657,cited,cited
+12658,referred to,applied
+12659,referred to,cited
+12660,cited,cited
+12661,cited,cited
+12662,applied,cited
+12663,cited,applied
+12664,cited,followed
+12665,cited,referred to
+12666,cited,applied
+12667,cited,cited
+12668,cited,followed
+12669,cited,cited
+12670,cited,considered
+12671,considered,followed
+12672,applied,cited
+12712,considered,cited
+12713,considered,referred to
+12714,cited,referred to
+12715,distinguished,considered
+12716,cited,cited
+12717,referred to,cited
+12718,referred to,cited
+12719,cited,referred to
+12720,applied,applied
+12721,referred to,followed
+12722,discussed,considered
+12723,discussed,cited
+12724,discussed,discussed
+12725,cited,referred to
+12726,distinguished,followed
+12727,referred to,distinguished
+12728,discussed,followed
+12729,referred to,followed
+12730,discussed,cited
+12731,referred to,cited
+12732,discussed,distinguished
+12733,referred to,cited
+12734,referred to,cited
+12735,referred to,referred to
+12736,cited,cited
+12737,referred to,distinguished
+12738,discussed,cited
+12739,referred to,followed
+12740,discussed,referred to
+12741,discussed,referred to
+12742,referred to,distinguished
+12743,referred to,applied
+12744,referred to,discussed
+12745,discussed,distinguished
+12746,referred to,applied
+12747,cited,cited
+12748,cited,cited
+12749,cited,referred to
+12750,cited,followed
+12751,cited,followed
+12752,cited,referred to
+12753,cited,cited
+12754,cited,cited
+12755,cited,referred to
+12756,referred to,referred to
+12757,cited,cited
+12758,cited,cited
+12759,cited,referred to
+12760,referred to,cited
+12761,discussed,referred to
+12762,discussed,considered
+12763,cited,referred to
+12764,referred to,cited
+12765,cited,cited
+12766,discussed,followed
+12900,referred to,cited
+12901,referred to,cited
+12902,referred to,cited
+12903,referred to,discussed
+12904,referred to,followed
+12905,cited,considered
+12906,referred to,considered
+12907,referred to,applied
+12908,referred to,cited
+12909,discussed,applied
+12910,applied,considered
+12911,cited,cited
+12912,cited,referred to
+12913,cited,referred to
+12914,cited,cited
+12915,cited,referred to
+12916,considered,referred to
+12917,cited,applied
+12918,cited,cited
+12919,cited,cited
+12920,cited,referred to
+12921,cited,discussed
+12922,cited,referred to
+12923,cited,cited
+12924,applied,followed
+12925,applied,discussed
+12926,applied,followed
+12927,applied,cited
+12928,applied,applied
+12929,cited,applied
+12930,applied,followed
+12931,cited,cited
+12932,cited,referred to
+12933,cited,cited
+12934,cited,referred to
+12935,discussed,cited
+12936,cited,cited
+12937,cited,cited
+12938,cited,cited
+12939,cited,cited
+12940,cited,applied
+12941,cited,followed
+12942,referred to,applied
+12943,referred to,cited
+12944,referred to,cited
+12945,referred to,applied
+12946,referred to,applied
+12947,considered,considered
+12948,followed,applied
+12949,considered,followed
+12950,considered,cited
+13316,cited,referred to
+13317,considered,cited
+13318,cited,cited
+13319,cited,cited
+13320,applied,cited
+13418,cited,cited
+13419,cited,cited
+13420,cited,cited
+13421,cited,applied
+13422,cited,cited
+13423,applied,applied
+13424,followed,referred to
+13425,cited,referred to
+13426,cited,cited
+13427,cited,followed
+13428,cited,cited
+13429,followed,cited
+13430,cited,cited
+13431,cited,referred to
+13432,cited,followed
+13435,considered,considered
+13436,referred to,cited
+13437,referred to,cited
+13438,cited,cited
+13439,followed,distinguished
+13440,cited,referred to
+13441,cited,followed
+13442,referred to,referred to
+13443,cited,referred to
+13444,followed,applied
+13445,followed,considered
+13446,considered,cited
+13447,considered,cited
+13464,applied,followed
+13465,applied,cited
+13466,considered,considered
+13467,cited,cited
+13468,referred to,cited
+13469,referred to,considered
+13470,referred to,cited
+13471,cited,considered
+13472,distinguished,discussed
+13473,considered,cited
+13474,cited,applied
+13475,distinguished,referred to
+13494,applied,cited
+13495,cited,cited
+13496,cited,referred to
+13497,cited,applied
+13498,applied,followed
+13508,distinguished,cited
+13509,followed,applied
+13510,referred to,cited
+13511,referred to,referred to
+13512,referred to,followed
+13513,cited,cited
+13514,applied,applied
+13515,cited,cited
+13516,discussed,referred to
+13541,referred to,distinguished
+13542,referred to,cited
+13543,applied,referred to
+13544,cited,applied
+13545,cited,followed
+13546,cited,cited
+13547,cited,applied
+13548,cited,cited
+13549,cited,cited
+13550,cited,cited
+13638,applied,referred to
+13639,distinguished,cited
+13640,referred to,referred to
+13641,cited,followed
+13642,followed,cited
+13655,referred to,referred to
+13656,considered,considered
+13657,cited,cited
+13658,followed,referred to
+13659,followed,considered
+13660,referred to,cited
+13661,cited,cited
+13678,cited,cited
+13679,cited,cited
+13680,cited,applied
+13681,cited,cited
+13682,cited,considered
+13683,cited,discussed
+13684,cited,considered
+13685,cited,cited
+13686,considered,cited
+13711,cited,cited
+13712,cited,cited
+13713,discussed,referred to
+13714,cited,referred to
+13727,applied,followed
+13728,cited,applied
+13729,cited,cited
+13730,cited,applied
+13837,applied,considered
+13838,referred to,referred to
+13839,referred to,considered
+13840,applied,cited
+13862,applied,applied
+13863,cited,applied
+13864,applied,applied
+13865,applied,cited
+13866,cited,cited
+13867,cited,cited
+13868,cited,cited
+13869,cited,cited
+13870,cited,referred to
+13871,cited,followed
+13872,cited,followed
+13873,cited,cited
+13910,applied,cited
+13911,cited,referred to
+13912,discussed,followed
+13913,applied,followed
+13914,followed,followed
+13915,referred to,cited
+13916,referred to,cited
+13917,discussed,considered
+13918,cited,followed
+13919,discussed,cited
+13943,applied,referred to
+13944,cited,applied
+13945,referred to,cited
+13946,referred to,cited
+13947,cited,considered
+13948,considered,followed
+13949,applied,applied
+13974,referred to,cited
+13975,referred to,distinguished
+13976,applied,considered
+13977,distinguished,cited
+13978,discussed,referred to
+13979,cited,cited
+13980,referred to,cited
+13981,cited,followed
+13982,cited,followed
+13983,discussed,followed
+13984,cited,followed
+13985,discussed,cited
+13986,applied,considered
+13987,followed,cited
+13988,cited,cited
+14002,applied,referred to
+14003,followed,cited
+14004,referred to,considered
+14005,applied,cited
+14006,referred to,cited
+14007,discussed,discussed
+14008,applied,cited
+14009,applied,cited
+14079,referred to,referred to
+14080,referred to,referred to
+14081,referred to,cited
+14082,cited,cited
+14083,applied,cited
+14093,followed,applied
+14094,followed,cited
+14095,considered,followed
+14096,cited,applied
+14097,referred to,referred to
+14098,cited,cited
+14099,cited,cited
+14100,cited,referred to
+14165,cited,cited
+14166,referred to,cited
+14167,applied,cited
+14168,cited,referred to
+14169,distinguished,cited
+14170,cited,followed
+14171,cited,referred to
+14172,cited,referred to
+14173,cited,cited
+14174,applied,referred to
+14175,referred to,cited
+14199,referred to,referred to
+14200,cited,applied
+14201,cited,cited
+14202,cited,applied
+14203,cited,cited
+14204,cited,referred to
+14205,cited,cited
+14215,cited,cited
+14216,cited,cited
+14217,cited,applied
+14218,cited,applied
+14219,cited,cited
+14220,cited,cited
+14221,considered,applied
+14222,considered,distinguished
+14223,cited,cited
+14224,considered,followed
+14225,applied,distinguished
+14226,applied,cited
+14227,cited,applied
+14228,cited,cited
+14229,followed,discussed
+14230,cited,followed
+14231,cited,cited
+14232,considered,cited
+14261,referred to,referred to
+14262,referred to,cited
+14263,considered,followed
+14264,cited,referred to
+14265,discussed,referred to
+14309,cited,applied
+14310,applied,followed
+14311,referred to,cited
+14312,referred to,referred to
+14313,cited,considered
+14330,referred to,applied
+14331,referred to,followed
+14332,referred to,referred to
+14333,discussed,applied
+14364,referred to,cited
+14365,cited,followed
+14366,cited,applied
+14367,discussed,cited
+14368,cited,applied
+14369,referred to,cited
+14370,referred to,cited
+14395,cited,referred to
+14396,cited,cited
+14397,cited,applied
+14398,cited,cited
+14415,cited,referred to
+14416,cited,cited
+14417,cited,followed
+14418,cited,applied
+14419,cited,cited
+14426,cited,applied
+14427,applied,cited
+14428,cited,referred to
+14429,cited,cited
+14430,referred to,applied
+14431,referred to,applied
+14432,applied,followed
+14468,cited,cited
+14469,applied,cited
+14470,cited,cited
+14471,cited,applied
+14472,cited,distinguished
+14473,cited,cited
+14474,referred to,followed
+14475,referred to,discussed
+14476,followed,cited
+14477,applied,cited
+14478,applied,applied
+14479,applied,cited
+14480,cited,cited
+14481,cited,cited
+14482,followed,discussed
+14483,cited,cited
+14484,applied,cited
+14485,considered,applied
+14486,referred to,referred to
+14487,distinguished,cited
+14488,referred to,referred to
+14489,cited,cited
+14490,applied,cited
+14491,cited,cited
+14492,considered,discussed
+14493,cited,referred to
+14494,referred to,cited
+14495,cited,cited
+14496,cited,cited
+14497,cited,cited
+14498,cited,referred to
+14499,cited,followed
+14500,applied,applied
+14501,referred to,referred to
+14510,referred to,cited
+14511,applied,cited
+14512,followed,followed
+14541,cited,cited
+14542,followed,considered
+14543,applied,applied
+14544,referred to,cited
+14545,cited,cited
+14546,cited,cited
+14592,cited,cited
+14593,cited,followed
+14594,cited,cited
+14595,discussed,referred to
+14596,discussed,referred to
+14597,followed,referred to
+14598,applied,considered
+14599,cited,cited
+14600,cited,followed
+14601,considered,cited
+14602,cited,cited
+14603,referred to,followed
+14604,referred to,referred to
+14605,applied,considered
+14606,referred to,referred to
+14674,applied,cited
+14675,referred to,considered
+14676,cited,cited
+14677,cited,cited
+14678,referred to,referred to
+14679,cited,cited
+14778,cited,cited
+14779,cited,cited
+14780,cited,referred to
+14781,considered,cited
+14782,cited,referred to
+14783,cited,applied
+14784,considered,cited
+14858,referred to,cited
+14859,discussed,discussed
+14860,cited,cited
+14861,referred to,applied
+14881,applied,considered
+14882,discussed,applied
+14883,cited,distinguished
+14884,cited,cited
+14885,referred to,considered
+14886,cited,considered
+14890,cited,cited
+14891,cited,cited
+14892,followed,considered
+14893,applied,considered
+14894,cited,cited
+14895,cited,referred to
+14896,cited,cited
+14897,cited,cited
+14913,referred to,referred to
+14914,cited,considered
+14915,cited,referred to
+14916,cited,cited
+14917,cited,cited
+14918,cited,applied
+14919,cited,applied
