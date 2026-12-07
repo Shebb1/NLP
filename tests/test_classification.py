@@ -30,3 +30,26 @@ def test_evaluate_macro_and_micro():
     assert cm.values.tolist() == [[1, 1], [0, 2]]
     assert np.isclose(s["accuracy"], 0.75) and np.isclose(s["micro_f1"], 0.75)
     assert np.isclose(per.loc["a", "f1"], 2 / 3) and np.isclose(per.loc["b", "f1"], 0.8)
+
+
+def test_part4a_drop_cited_keeps_split(tmp_path):
+    """Part 4a: 'cited' fällt nach der Split-Zuordnung weg, alle übrigen Texte bleiben im selben Split."""
+    import pickle
+
+    import pandas as pd
+
+    from nlp_utils.classification import load_part4_splits
+
+    d = tmp_path / "legal-text-classification"
+    d.mkdir()
+    labels = ["cited", "applied", "referred to"] * 200
+    texts = [f"text {i}" for i in range(len(labels))]
+    pd.DataFrame({"case_text": texts, "case_outcome": labels}).to_csv(d / "legal_text_classification.csv", index=False)
+    (d / "tokens_part4.pkl").write_bytes(pickle.dumps((len(texts), [t.split() for t in texts])))  # Cache: kein spaCy nötig
+
+    full = load_part4_splits(d, min_val_support=1)
+    drop = load_part4_splits(d, min_val_support=1, drop_labels=("cited",))
+    assert drop[3] == ["applied", "referred to"]
+    for a, b in zip(full[:3], drop[:3]):
+        assert "cited" not in set(b["case_outcome"])
+        assert b["case_text"].tolist() == a.loc[a["case_outcome"] != "cited", "case_text"].tolist()
