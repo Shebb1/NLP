@@ -1,0 +1,1932 @@
+{
+ "umgebung": {
+  "python": "3.12.15",
+  "sklearn": "1.9.1",
+  "numpy": "2.5.4",
+  "pandas": "3.0.6",
+  "scipy": "1.18.1",
+  "gensim": "4.4.0",
+  "cpu": "Intel64 Family 6 Model 154 Stepping 4, GenuineIntel",
+  "os": "Windows-11-10.0.26300-SP0",
+  "dataset_sha256": "1c7dd2035974d9e0c0ab702bef393239ecec8293080a0e95fcf34728ad21e33b"
+ },
+ "klassen": [
+  "applied",
+  "cited",
+  "considered",
+  "discussed",
+  "distinguished",
+  "followed",
+  "referred to"
+ ],
+ "aufbau": {
+  "daten": "Train+Val von Part 4 (7 Klassen)",
+  "zeilen": 14965,
+  "folds": "GroupKFold(5)",
+  "gruppen": "Bloecke a 100 case_id, Union ueber identische Texte (Part 8, Zelle 23)",
+  "n_gruppen": 253,
+  "konfigurationen": "fest, auf Val in Part 4 bis 8 gewaehlt; keine Suche in den Folds",
+  "seed_netze": 0,
+  "selektionsverzerrung": "Hyperparameter auf Val gewaehlt, Val-Zeilen liegen in den Folds",
+  "nested_cv": "verworfen: Aufwand (ca. 400 Netz-Fits)"
+ },
+ "folds": [
+  {
+   "train": 11947,
+   "eval": 3018,
+   "gruppen_eval": 51,
+   "anteil_ge_50": 0.04705102717031146
+  },
+  {
+   "train": 11955,
+   "eval": 3010,
+   "gruppen_eval": 51,
+   "anteil_ge_50": 0.05714285714285714
+  },
+  {
+   "train": 11986,
+   "eval": 2979,
+   "gruppen_eval": 50,
+   "anteil_ge_50": 0.054380664652567974
+  },
+  {
+   "train": 11985,
+   "eval": 2980,
+   "gruppen_eval": 51,
+   "anteil_ge_50": 0.05
+  },
+  {
+   "train": 11987,
+   "eval": 2978,
+   "gruppen_eval": 50,
+   "anteil_ge_50": 0.04566823371390195
+  }
+ ],
+ "modellvergleich": {
+  "modelle": [
+   {
+    "modell": "Mehrheit",
+    "macro_f1": 0.0887605662,
+    "f1_std": 0.0017868062,
+    "f1_min": 0.086663103,
+    "f1_max": 0.0908355184,
+    "accuracy": 0.4507627511,
+    "macro_p": 0.0643946787,
+    "macro_r": 0.1428571429,
+    "f1_applied": 0.0,
+    "f1_cited": 0.6214361384,
+    "f1_considered": 0.0,
+    "f1_discussed": 0.0,
+    "f1_distinguished": 0.0,
+    "f1_followed": 0.0,
+    "f1_referred to": 0.0,
+    "sek_je_fold": 0.0,
+    "sek_gesamt": 0.0
+   },
+   {
+    "modell": "Netz w2v roh (P6)",
+    "macro_f1": 0.182748279,
+    "f1_std": 0.007839179,
+    "f1_min": 0.1709501286,
+    "f1_max": 0.190503874,
+    "accuracy": 0.3092618922,
+    "macro_p": 0.1835630352,
+    "macro_r": 0.1852903843,
+    "f1_applied": 0.1615925059,
+    "f1_cited": 0.4957290574,
+    "f1_considered": 0.1069602831,
+    "f1_discussed": 0.0902255639,
+    "f1_distinguished": 0.0632054176,
+    "f1_followed": 0.145323741,
+    "f1_referred to": 0.22636584,
+    "sek_je_fold": 342.16,
+    "sek_gesamt": 1710.8
+   },
+   {
+    "modell": "Netz w2v standardisiert (P8)",
+    "macro_f1": 0.1893563623,
+    "f1_std": 0.0028539402,
+    "f1_min": 0.1844938391,
+    "f1_max": 0.1918194773,
+    "accuracy": 0.3334990681,
+    "macro_p": 0.1957376851,
+    "macro_r": 0.1883211071,
+    "f1_applied": 0.1696377228,
+    "f1_cited": 0.5203494566,
+    "f1_considered": 0.1091077208,
+    "f1_discussed": 0.0890804598,
+    "f1_distinguished": 0.0724637681,
+    "f1_followed": 0.1279654925,
+    "f1_referred to": 0.2427983539,
+    "sek_je_fold": 27.82,
+    "sek_gesamt": 139.1
+   },
+   {
+    "modell": "Naive Bayes (P4)",
+    "macro_f1": 0.1929909789,
+    "f1_std": 0.0059943889,
+    "f1_min": 0.1832298983,
+    "f1_max": 0.1972598268,
+    "accuracy": 0.2694388742,
+    "macro_p": 0.1953303233,
+    "macro_r": 0.2076168309,
+    "f1_applied": 0.1719197708,
+    "f1_cited": 0.4249933622,
+    "f1_considered": 0.1229141229,
+    "f1_discussed": 0.1310861423,
+    "f1_distinguished": 0.0978189028,
+    "f1_followed": 0.1563953488,
+    "f1_referred to": 0.2491510277,
+    "sek_je_fold": 2.54,
+    "sek_gesamt": 12.7
+   },
+   {
+    "modell": "R0 LogReg binär Top-1000",
+    "macro_f1": 0.2058477959,
+    "f1_std": 0.0041749531,
+    "f1_min": 0.2014833822,
+    "f1_max": 0.2115757706,
+    "accuracy": 0.3781292328,
+    "macro_p": 0.21479331,
+    "macro_r": 0.2084869638,
+    "f1_applied": 0.1598857959,
+    "f1_cited": 0.5804318226,
+    "f1_considered": 0.1090909091,
+    "f1_discussed": 0.1254040078,
+    "f1_distinguished": 0.1064021641,
+    "f1_followed": 0.1317114094,
+    "f1_referred to": 0.2296691569,
+    "sek_je_fold": 9.18,
+    "sek_gesamt": 45.9
+   },
+   {
+    "modell": "Netz binär 128/64/128 (P5)",
+    "macro_f1": 0.2134115218,
+    "f1_std": 0.0119176741,
+    "f1_min": 0.1962316232,
+    "f1_max": 0.2283320965,
+    "accuracy": 0.3618954103,
+    "macro_p": 0.2272837682,
+    "macro_r": 0.2110991328,
+    "f1_applied": 0.1852895149,
+    "f1_cited": 0.5497715631,
+    "f1_considered": 0.1237209302,
+    "f1_discussed": 0.1335168617,
+    "f1_distinguished": 0.1114551084,
+    "f1_followed": 0.1511846559,
+    "f1_referred to": 0.2534844824,
+    "sek_je_fold": 149.06,
+    "sek_gesamt": 745.3
+   },
+   {
+    "modell": "LogReg TF-IDF 1–3-Gramme",
+    "macro_f1": 0.214969741,
+    "f1_std": 0.0124825625,
+    "f1_min": 0.1967972613,
+    "f1_max": 0.2272229307,
+    "accuracy": 0.4495869661,
+    "macro_p": 0.3250575696,
+    "macro_r": 0.2123288953,
+    "f1_applied": 0.2291805463,
+    "f1_cited": 0.6296129613,
+    "f1_considered": 0.109947644,
+    "f1_discussed": 0.0984924623,
+    "f1_distinguished": 0.0480349345,
+    "f1_followed": 0.1541541542,
+    "f1_referred to": 0.2353223101,
+    "sek_je_fold": 120.0,
+    "sek_gesamt": 600.0
+   },
+   {
+    "modell": "Netz binär 128/64 (P5)",
+    "macro_f1": 0.2270745149,
+    "f1_std": 0.0153620711,
+    "f1_min": 0.2032701007,
+    "f1_max": 0.2417275873,
+    "accuracy": 0.3759989554,
+    "macro_p": 0.2429683212,
+    "macro_r": 0.2239028056,
+    "f1_applied": 0.2055636896,
+    "f1_cited": 0.565890411,
+    "f1_considered": 0.1290322581,
+    "f1_discussed": 0.1248120301,
+    "f1_distinguished": 0.1426533524,
+    "f1_followed": 0.1757455268,
+    "f1_referred to": 0.2557205941,
+    "sek_je_fold": 99.26,
+    "sek_gesamt": 496.3
+   },
+   {
+    "modell": "A-FINAL",
+    "macro_f1": 0.2347749469,
+    "f1_std": 0.010188386,
+    "f1_min": 0.2280807876,
+    "f1_max": 0.2525579805,
+    "accuracy": 0.4139270475,
+    "macro_p": 0.2659903598,
+    "macro_r": 0.2272815037,
+    "f1_applied": 0.2041612484,
+    "f1_cited": 0.5996736129,
+    "f1_considered": 0.1263858093,
+    "f1_discussed": 0.1434019832,
+    "f1_distinguished": 0.1315789474,
+    "f1_followed": 0.1727042965,
+    "f1_referred to": 0.2698445596,
+    "sek_je_fold": 74.42,
+    "sek_gesamt": 372.1
+   }
+  ],
+  "je_fold": [
+   {
+    "modell": "Mehrheit",
+    "fold": 0,
+    "macro_f1": 0.0882141221,
+    "accuracy": 0.4466534129,
+    "balanced_acc": 0.1428571429,
+    "macro_p": 0.0638076304,
+    "macro_r": 0.1428571429,
+    "f1_applied": 0.0,
+    "f1_cited": 0.6174988548,
+    "f1_considered": 0.0,
+    "f1_discussed": 0.0,
+    "f1_distinguished": 0.0,
+    "f1_followed": 0.0,
+    "f1_referred to": 0.0
+   },
+   {
+    "modell": "Mehrheit",
+    "fold": 1,
+    "macro_f1": 0.0908355184,
+    "accuracy": 0.4661129568,
+    "balanced_acc": 0.1428571429,
+    "macro_p": 0.0665875653,
+    "macro_r": 0.1428571429,
+    "f1_applied": 0.0,
+    "f1_cited": 0.6358486291,
+    "f1_considered": 0.0,
+    "f1_discussed": 0.0,
+    "f1_distinguished": 0.0,
+    "f1_followed": 0.0,
+    "f1_referred to": 0.0
+   },
+   {
+    "modell": "Mehrheit",
+    "fold": 2,
+    "macro_f1": 0.086663103,
+    "accuracy": 0.4353810003,
+    "balanced_acc": 0.1428571429,
+    "macro_p": 0.0621972858,
+    "macro_r": 0.1428571429,
+    "f1_applied": 0.0,
+    "f1_cited": 0.6066417212,
+    "f1_considered": 0.0,
+    "f1_discussed": 0.0,
+    "f1_distinguished": 0.0,
+    "f1_followed": 0.0,
+    "f1_referred to": 0.0
+   },
+   {
+    "modell": "Mehrheit",
+    "fold": 3,
+    "macro_f1": 0.0903877036,
+    "accuracy": 0.4627516779,
+    "balanced_acc": 0.1428571429,
+    "macro_p": 0.0661073826,
+    "macro_r": 0.1428571429,
+    "f1_applied": 0.0,
+    "f1_cited": 0.6327139252,
+    "f1_considered": 0.0,
+    "f1_discussed": 0.0,
+    "f1_distinguished": 0.0,
+    "f1_followed": 0.0,
+    "f1_referred to": 0.0
+   },
+   {
+    "modell": "Mehrheit",
+    "fold": 4,
+    "macro_f1": 0.0877023837,
+    "accuracy": 0.4429147079,
+    "balanced_acc": 0.1428571429,
+    "macro_p": 0.0632735297,
+    "macro_r": 0.1428571429,
+    "f1_applied": 0.0,
+    "f1_cited": 0.6139166861,
+    "f1_considered": 0.0,
+    "f1_discussed": 0.0,
+    "f1_distinguished": 0.0,
+    "f1_followed": 0.0,
+    "f1_referred to": 0.0
+   },
+   {
+    "modell": "Naive Bayes (P4)",
+    "fold": 0,
+    "macro_f1": 0.1969083841,
+    "accuracy": 0.2750165673,
+    "balanced_acc": 0.2091090916,
+    "macro_p": 0.1969755846,
+    "macro_r": 0.2091090916,
+    "f1_applied": 0.1698113208,
+    "f1_cited": 0.4343696028,
+    "f1_considered": 0.156,
+    "f1_discussed": 0.1556886228,
+    "f1_distinguished": 0.0792951542,
+    "f1_followed": 0.1355932203,
+    "f1_referred to": 0.2476007678
+   },
+   {
+    "modell": "Naive Bayes (P4)",
+    "fold": 1,
+    "macro_f1": 0.191166599,
+    "accuracy": 0.2571428571,
+    "balanced_acc": 0.2071820392,
+    "macro_p": 0.1907149937,
+    "macro_r": 0.2071820392,
+    "f1_applied": 0.1804697157,
+    "f1_cited": 0.3945637878,
+    "f1_considered": 0.0963855422,
+    "f1_discussed": 0.1413612565,
+    "f1_distinguished": 0.1132075472,
+    "f1_followed": 0.1961783439,
+    "f1_referred to": 0.216
+   },
+   {
+    "modell": "Naive Bayes (P4)",
+    "fold": 2,
+    "macro_f1": 0.1963901861,
+    "accuracy": 0.2688821752,
+    "balanced_acc": 0.2120284214,
+    "macro_p": 0.197820509,
+    "macro_r": 0.2120284214,
+    "f1_applied": 0.1269349845,
+    "f1_cited": 0.4281842818,
+    "f1_considered": 0.1414913958,
+    "f1_discussed": 0.1662817552,
+    "f1_distinguished": 0.118466899,
+    "f1_followed": 0.1296551724,
+    "f1_referred to": 0.2637168142
+   },
+   {
+    "modell": "Naive Bayes (P4)",
+    "fold": 3,
+    "macro_f1": 0.1972598268,
+    "accuracy": 0.2785234899,
+    "balanced_acc": 0.2126640878,
+    "macro_p": 0.2023084378,
+    "macro_r": 0.2126640878,
+    "f1_applied": 0.1852433281,
+    "f1_cited": 0.4316027088,
+    "f1_considered": 0.1152263374,
+    "f1_discussed": 0.1191709845,
+    "f1_distinguished": 0.0758807588,
+    "f1_followed": 0.176182708,
+    "f1_referred to": 0.2775119617
+   },
+   {
+    "modell": "Naive Bayes (P4)",
+    "fold": 4,
+    "macro_f1": 0.1832298983,
+    "accuracy": 0.2676292814,
+    "balanced_acc": 0.1971005145,
+    "macro_p": 0.1888320913,
+    "macro_r": 0.1971005145,
+    "f1_applied": 0.1951219512,
+    "f1_cited": 0.4364276287,
+    "f1_considered": 0.1022222222,
+    "f1_discussed": 0.069124424,
+    "f1_distinguished": 0.104109589,
+    "f1_followed": 0.1412151067,
+    "f1_referred to": 0.2343883661
+   },
+   {
+    "modell": "Netz binär 128/64/128 (P5)",
+    "fold": 0,
+    "macro_f1": 0.1962316232,
+    "accuracy": 0.3628230616,
+    "balanced_acc": 0.1942260815,
+    "macro_p": 0.2052520087,
+    "macro_r": 0.1942260815,
+    "f1_applied": 0.158045977,
+    "f1_cited": 0.5642760487,
+    "f1_considered": 0.1030444965,
+    "f1_discussed": 0.1071428571,
+    "f1_distinguished": 0.0508474576,
+    "f1_followed": 0.134057971,
+    "f1_referred to": 0.2562065541
+   },
+   {
+    "modell": "Netz binär 128/64/128 (P5)",
+    "fold": 1,
+    "macro_f1": 0.2110531043,
+    "accuracy": 0.3681063123,
+    "balanced_acc": 0.2096621529,
+    "macro_p": 0.2394171477,
+    "macro_r": 0.2096621529,
+    "f1_applied": 0.2245989305,
+    "f1_cited": 0.552704577,
+    "f1_considered": 0.0766773163,
+    "f1_discussed": 0.1428571429,
+    "f1_distinguished": 0.0720720721,
+    "f1_followed": 0.1502890173,
+    "f1_referred to": 0.2581726739
+   },
+   {
+    "modell": "Netz binär 128/64/128 (P5)",
+    "fold": 2,
+    "macro_f1": 0.2283320965,
+    "accuracy": 0.3474320242,
+    "balanced_acc": 0.2286912414,
+    "macro_p": 0.2326037685,
+    "macro_r": 0.2286912414,
+    "f1_applied": 0.1428571429,
+    "f1_cited": 0.5329363603,
+    "f1_considered": 0.1544885177,
+    "f1_discussed": 0.1837270341,
+    "f1_distinguished": 0.1578947368,
+    "f1_followed": 0.1635434412,
+    "f1_referred to": 0.2628774423
+   },
+   {
+    "modell": "Netz binär 128/64/128 (P5)",
+    "fold": 3,
+    "macro_f1": 0.2115895659,
+    "accuracy": 0.3687919463,
+    "balanced_acc": 0.2072052211,
+    "macro_p": 0.2255061587,
+    "macro_r": 0.2072052211,
+    "f1_applied": 0.1841155235,
+    "f1_cited": 0.550513415,
+    "f1_considered": 0.1376344086,
+    "f1_discussed": 0.0995850622,
+    "f1_distinguished": 0.1185185185,
+    "f1_followed": 0.1495726496,
+    "f1_referred to": 0.241187384
+   },
+   {
+    "modell": "Netz binär 128/64/128 (P5)",
+    "fold": 4,
+    "macro_f1": 0.2198512191,
+    "accuracy": 0.3623237072,
+    "balanced_acc": 0.215710967,
+    "macro_p": 0.2336397575,
+    "macro_r": 0.215710967,
+    "f1_applied": 0.2058371736,
+    "f1_cited": 0.5468965517,
+    "f1_considered": 0.1287553648,
+    "f1_discussed": 0.1137123746,
+    "f1_distinguished": 0.1384615385,
+    "f1_followed": 0.1575984991,
+    "f1_referred to": 0.2476970317
+   },
+   {
+    "modell": "Netz binär 128/64 (P5)",
+    "fold": 0,
+    "macro_f1": 0.2314226312,
+    "accuracy": 0.3651424785,
+    "balanced_acc": 0.2293603594,
+    "macro_p": 0.2525258621,
+    "macro_r": 0.2293603594,
+    "f1_applied": 0.2018592297,
+    "f1_cited": 0.5549588256,
+    "f1_considered": 0.1381818182,
+    "f1_discussed": 0.1201716738,
+    "f1_distinguished": 0.1388888889,
+    "f1_followed": 0.2025316456,
+    "f1_referred to": 0.2633663366
+   },
+   {
+    "modell": "Netz binär 128/64 (P5)",
+    "fold": 1,
+    "macro_f1": 0.237605354,
+    "accuracy": 0.3950166113,
+    "balanced_acc": 0.2307576045,
+    "macro_p": 0.26375031,
+    "macro_r": 0.2307576045,
+    "f1_applied": 0.2259306804,
+    "f1_cited": 0.5836087244,
+    "f1_considered": 0.1503416856,
+    "f1_discussed": 0.1463414634,
+    "f1_distinguished": 0.1384615385,
+    "f1_followed": 0.1619256018,
+    "f1_referred to": 0.2566277837
+   },
+   {
+    "modell": "Netz binär 128/64 (P5)",
+    "fold": 2,
+    "macro_f1": 0.2032701007,
+    "accuracy": 0.3856998993,
+    "balanced_acc": 0.201229335,
+    "macro_p": 0.2207371598,
+    "macro_r": 0.201229335,
+    "f1_applied": 0.124497992,
+    "f1_cited": 0.5877838184,
+    "f1_considered": 0.0988593156,
+    "f1_discussed": 0.1205673759,
+    "f1_distinguished": 0.0985915493,
+    "f1_followed": 0.1472684086,
+    "f1_referred to": 0.2453222453
+   },
+   {
+    "modell": "Netz binär 128/64 (P5)",
+    "fold": 3,
+    "macro_f1": 0.2213469013,
+    "accuracy": 0.3718120805,
+    "balanced_acc": 0.2198277519,
+    "macro_p": 0.2298925712,
+    "macro_r": 0.2198277519,
+    "f1_applied": 0.2281481481,
+    "f1_cited": 0.5575799244,
+    "f1_considered": 0.1264637002,
+    "f1_discussed": 0.1333333333,
+    "f1_distinguished": 0.0923076923,
+    "f1_followed": 0.1680672269,
+    "f1_referred to": 0.2435282838
+   },
+   {
+    "modell": "Netz binär 128/64 (P5)",
+    "fold": 4,
+    "macro_f1": 0.2417275873,
+    "accuracy": 0.3623237072,
+    "balanced_acc": 0.2383389771,
+    "macro_p": 0.2479357028,
+    "macro_r": 0.2383389771,
+    "f1_applied": 0.2225352113,
+    "f1_cited": 0.5413479053,
+    "f1_considered": 0.1348314607,
+    "f1_discussed": 0.1040892193,
+    "f1_distinguished": 0.2322580645,
+    "f1_followed": 0.1875,
+    "f1_referred to": 0.26953125
+   },
+   {
+    "modell": "Netz w2v roh (P6)",
+    "fold": 0,
+    "macro_f1": 0.1842442447,
+    "accuracy": 0.3412856196,
+    "balanced_acc": 0.1847108203,
+    "macro_p": 0.1865900818,
+    "macro_r": 0.1847108203,
+    "f1_applied": 0.1570512821,
+    "f1_cited": 0.5295994328,
+    "f1_considered": 0.079787234,
+    "f1_discussed": 0.1149425287,
+    "f1_distinguished": 0.0129032258,
+    "f1_followed": 0.1092278719,
+    "f1_referred to": 0.2861981372
+   },
+   {
+    "modell": "Netz w2v roh (P6)",
+    "fold": 1,
+    "macro_f1": 0.1794947191,
+    "accuracy": 0.2980066445,
+    "balanced_acc": 0.1810213007,
+    "macro_p": 0.1791868067,
+    "macro_r": 0.1810213007,
+    "f1_applied": 0.1731601732,
+    "f1_cited": 0.4697026722,
+    "f1_considered": 0.0982318271,
+    "f1_discussed": 0.0632911392,
+    "f1_distinguished": 0.0537634409,
+    "f1_followed": 0.163132137,
+    "f1_referred to": 0.2351816444
+   },
+   {
+    "modell": "Netz w2v roh (P6)",
+    "fold": 2,
+    "macro_f1": 0.1709501286,
+    "accuracy": 0.3054716348,
+    "balanced_acc": 0.171996397,
+    "macro_p": 0.172878324,
+    "macro_r": 0.171996397,
+    "f1_applied": 0.1578947368,
+    "f1_cited": 0.4966542751,
+    "f1_considered": 0.1075697211,
+    "f1_discussed": 0.0846905537,
+    "f1_distinguished": 0.0243902439,
+    "f1_followed": 0.1171548117,
+    "f1_referred to": 0.2082965578
+   },
+   {
+    "modell": "Netz w2v roh (P6)",
+    "fold": 3,
+    "macro_f1": 0.190503874,
+    "accuracy": 0.2986577181,
+    "balanced_acc": 0.1969489502,
+    "macro_p": 0.1917067653,
+    "macro_r": 0.1969489502,
+    "f1_applied": 0.1454545455,
+    "f1_cited": 0.4824629774,
+    "f1_considered": 0.1357615894,
+    "f1_discussed": 0.0852459016,
+    "f1_distinguished": 0.0967741935,
+    "f1_followed": 0.182444062,
+    "f1_referred to": 0.2053838485
+   },
+   {
+    "modell": "Netz w2v roh (P6)",
+    "fold": 4,
+    "macro_f1": 0.1885484288,
+    "accuracy": 0.3028878442,
+    "balanced_acc": 0.1917744533,
+    "macro_p": 0.1874531982,
+    "macro_r": 0.1917744533,
+    "f1_applied": 0.1742857143,
+    "f1_cited": 0.4977029096,
+    "f1_considered": 0.1014492754,
+    "f1_discussed": 0.1,
+    "f1_distinguished": 0.1128205128,
+    "f1_followed": 0.1455805893,
+    "f1_referred to": 0.188
+   },
+   {
+    "modell": "Netz w2v standardisiert (P8)",
+    "fold": 0,
+    "macro_f1": 0.1895716755,
+    "accuracy": 0.3151093439,
+    "balanced_acc": 0.1895026127,
+    "macro_p": 0.1931003574,
+    "macro_r": 0.1895026127,
+    "f1_applied": 0.1846153846,
+    "f1_cited": 0.4939209726,
+    "f1_considered": 0.1047619048,
+    "f1_discussed": 0.1,
+    "f1_distinguished": 0.0533333333,
+    "f1_followed": 0.1327014218,
+    "f1_referred to": 0.2576687117
+   },
+   {
+    "modell": "Netz w2v standardisiert (P8)",
+    "fold": 1,
+    "macro_f1": 0.1899807898,
+    "accuracy": 0.3299003322,
+    "balanced_acc": 0.1885164851,
+    "macro_p": 0.1944050556,
+    "macro_r": 0.1885164851,
+    "f1_applied": 0.1379310345,
+    "f1_cited": 0.520480226,
+    "f1_considered": 0.1351981352,
+    "f1_discussed": 0.0974025974,
+    "f1_distinguished": 0.0729927007,
+    "f1_followed": 0.1346469622,
+    "f1_referred to": 0.2312138728
+   },
+   {
+    "modell": "Netz w2v standardisiert (P8)",
+    "fold": 2,
+    "macro_f1": 0.1918194773,
+    "accuracy": 0.3229271568,
+    "balanced_acc": 0.1922366348,
+    "macro_p": 0.1966029123,
+    "macro_r": 0.1922366348,
+    "f1_applied": 0.1882352941,
+    "f1_cited": 0.4939001848,
+    "f1_considered": 0.1196581197,
+    "f1_discussed": 0.1130742049,
+    "f1_distinguished": 0.0431654676,
+    "f1_followed": 0.1240601504,
+    "f1_referred to": 0.2606429192
+   },
+   {
+    "modell": "Netz w2v standardisiert (P8)",
+    "fold": 3,
+    "macro_f1": 0.1844938391,
+    "accuracy": 0.3573825503,
+    "balanced_acc": 0.1819587706,
+    "macro_p": 0.1973868391,
+    "macro_r": 0.1819587706,
+    "f1_applied": 0.1533834586,
+    "f1_cited": 0.543435663,
+    "f1_considered": 0.0583090379,
+    "f1_discussed": 0.0611353712,
+    "f1_distinguished": 0.0967741935,
+    "f1_followed": 0.1338432122,
+    "f1_referred to": 0.2445759369
+   },
+   {
+    "modell": "Netz w2v standardisiert (P8)",
+    "fold": 4,
+    "macro_f1": 0.1909160297,
+    "accuracy": 0.342175957,
+    "balanced_acc": 0.1893910323,
+    "macro_p": 0.1971932613,
+    "macro_r": 0.1893910323,
+    "f1_applied": 0.1807580175,
+    "f1_cited": 0.5449438202,
+    "f1_considered": 0.1153081511,
+    "f1_discussed": 0.0684931507,
+    "f1_distinguished": 0.1,
+    "f1_followed": 0.1113402062,
+    "f1_referred to": 0.2155688623
+   },
+   {
+    "modell": "R0 LogReg binär Top-1000",
+    "fold": 0,
+    "macro_f1": 0.2068387877,
+    "accuracy": 0.3793903247,
+    "balanced_acc": 0.209725905,
+    "macro_p": 0.2134047434,
+    "macro_r": 0.209725905,
+    "f1_applied": 0.1642036125,
+    "f1_cited": 0.5885057471,
+    "f1_considered": 0.0920716113,
+    "f1_discussed": 0.1158536585,
+    "f1_distinguished": 0.1126760563,
+    "f1_followed": 0.1235059761,
+    "f1_referred to": 0.2510548523
+   },
+   {
+    "modell": "R0 LogReg binär Top-1000",
+    "fold": 1,
+    "macro_f1": 0.2115757706,
+    "accuracy": 0.3850498339,
+    "balanced_acc": 0.2135814553,
+    "macro_p": 0.21874404,
+    "macro_r": 0.2135814553,
+    "f1_applied": 0.1571906355,
+    "f1_cited": 0.5862614752,
+    "f1_considered": 0.0923913043,
+    "f1_discussed": 0.149068323,
+    "f1_distinguished": 0.1363636364,
+    "f1_followed": 0.1377870564,
+    "f1_referred to": 0.2219679634
+   },
+   {
+    "modell": "R0 LogReg binär Top-1000",
+    "fold": 2,
+    "macro_f1": 0.2014833822,
+    "accuracy": 0.3779791876,
+    "balanced_acc": 0.2044056962,
+    "macro_p": 0.2153504146,
+    "macro_r": 0.2044056962,
+    "f1_applied": 0.1338912134,
+    "f1_cited": 0.5804150454,
+    "f1_considered": 0.1160092807,
+    "f1_discussed": 0.119873817,
+    "f1_distinguished": 0.0892857143,
+    "f1_followed": 0.1319148936,
+    "f1_referred to": 0.2389937107
+   },
+   {
+    "modell": "R0 LogReg binär Top-1000",
+    "fold": 3,
+    "macro_f1": 0.2073265604,
+    "accuracy": 0.3902684564,
+    "balanced_acc": 0.206302926,
+    "macro_p": 0.2184973107,
+    "macro_r": 0.206302926,
+    "f1_applied": 0.1835205993,
+    "f1_cited": 0.5861850444,
+    "f1_considered": 0.1413043478,
+    "f1_discussed": 0.1134751773,
+    "f1_distinguished": 0.0676328502,
+    "f1_followed": 0.1271929825,
+    "f1_referred to": 0.2319749216
+   },
+   {
+    "modell": "R0 LogReg binär Top-1000",
+    "fold": 4,
+    "macro_f1": 0.2020144785,
+    "accuracy": 0.3579583613,
+    "balanced_acc": 0.2084188365,
+    "macro_p": 0.2079700415,
+    "macro_r": 0.2084188365,
+    "f1_applied": 0.1578044597,
+    "f1_cited": 0.5599194361,
+    "f1_considered": 0.1042654028,
+    "f1_discussed": 0.1275167785,
+    "f1_distinguished": 0.1224489796,
+    "f1_followed": 0.1383647799,
+    "f1_referred to": 0.2037815126
+   },
+   {
+    "modell": "LogReg TF-IDF 1–3-Gramme",
+    "fold": 0,
+    "macro_f1": 0.2225485641,
+    "accuracy": 0.4599072233,
+    "balanced_acc": 0.2182161933,
+    "macro_p": 0.3100019643,
+    "macro_r": 0.2182161933,
+    "f1_applied": 0.2222222222,
+    "f1_cited": 0.6412342216,
+    "f1_considered": 0.1637010676,
+    "f1_discussed": 0.1071428571,
+    "f1_distinguished": 0.0235294118,
+    "f1_followed": 0.1323877069,
+    "f1_referred to": 0.2676224612
+   },
+   {
+    "modell": "LogReg TF-IDF 1–3-Gramme",
+    "fold": 1,
+    "macro_f1": 0.2272229307,
+    "accuracy": 0.4657807309,
+    "balanced_acc": 0.2216185369,
+    "macro_p": 0.3246296867,
+    "macro_r": 0.2216185369,
+    "f1_applied": 0.2668711656,
+    "f1_cited": 0.6434927697,
+    "f1_considered": 0.0726072607,
+    "f1_discussed": 0.16,
+    "f1_distinguished": 0.0404040404,
+    "f1_followed": 0.1503759398,
+    "f1_referred to": 0.2568093385
+   },
+   {
+    "modell": "LogReg TF-IDF 1–3-Gramme",
+    "fold": 2,
+    "macro_f1": 0.1967972613,
+    "accuracy": 0.4320241692,
+    "balanced_acc": 0.1990528859,
+    "macro_p": 0.3272236072,
+    "macro_r": 0.1990528859,
+    "f1_applied": 0.1800391389,
+    "f1_cited": 0.6160815402,
+    "f1_considered": 0.0941828255,
+    "f1_discussed": 0.0404040404,
+    "f1_distinguished": 0.0879120879,
+    "f1_followed": 0.1243243243,
+    "f1_referred to": 0.2346368715
+   },
+   {
+    "modell": "LogReg TF-IDF 1–3-Gramme",
+    "fold": 3,
+    "macro_f1": 0.2206231146,
+    "accuracy": 0.4583892617,
+    "balanced_acc": 0.2167019707,
+    "macro_p": 0.3529836173,
+    "macro_r": 0.2167019707,
+    "f1_applied": 0.2462562396,
+    "f1_cited": 0.633398383,
+    "f1_considered": 0.1784386617,
+    "f1_discussed": 0.0786516854,
+    "f1_distinguished": 0.0224719101,
+    "f1_followed": 0.1695760599,
+    "f1_referred to": 0.2155688623
+   },
+   {
+    "modell": "LogReg TF-IDF 1–3-Gramme",
+    "fold": 4,
+    "macro_f1": 0.2076568347,
+    "accuracy": 0.4318334453,
+    "balanced_acc": 0.2060548898,
+    "macro_p": 0.3104489725,
+    "macro_r": 0.2060548898,
+    "f1_applied": 0.2204213938,
+    "f1_cited": 0.6132723112,
+    "f1_considered": 0.0573248408,
+    "f1_discussed": 0.1025641026,
+    "f1_distinguished": 0.0638297872,
+    "f1_followed": 0.1925925926,
+    "f1_referred to": 0.2035928144
+   },
+   {
+    "modell": "A-FINAL",
+    "fold": 0,
+    "macro_f1": 0.2298927333,
+    "accuracy": 0.4158383035,
+    "balanced_acc": 0.2220670583,
+    "macro_p": 0.2619186421,
+    "macro_r": 0.2220670583,
+    "f1_applied": 0.179245283,
+    "f1_cited": 0.6040435459,
+    "f1_considered": 0.1570996979,
+    "f1_discussed": 0.1368821293,
+    "f1_distinguished": 0.0909090909,
+    "f1_followed": 0.1559454191,
+    "f1_referred to": 0.2851239669
+   },
+   {
+    "modell": "A-FINAL",
+    "fold": 1,
+    "macro_f1": 0.2525579805,
+    "accuracy": 0.4292358804,
+    "balanced_acc": 0.2410053351,
+    "macro_p": 0.2891112965,
+    "macro_r": 0.2410053351,
+    "f1_applied": 0.2215568862,
+    "f1_cited": 0.6163913992,
+    "f1_considered": 0.1333333333,
+    "f1_discussed": 0.1937984496,
+    "f1_distinguished": 0.131147541,
+    "f1_followed": 0.2025316456,
+    "f1_referred to": 0.2691466083
+   },
+   {
+    "modell": "A-FINAL",
+    "fold": 2,
+    "macro_f1": 0.2293192289,
+    "accuracy": 0.4021483719,
+    "balanced_acc": 0.2223543137,
+    "macro_p": 0.2620994906,
+    "macro_r": 0.2223543137,
+    "f1_applied": 0.1619585687,
+    "f1_cited": 0.5831218274,
+    "f1_considered": 0.1290322581,
+    "f1_discussed": 0.1357142857,
+    "f1_distinguished": 0.1428571429,
+    "f1_followed": 0.1696428571,
+    "f1_referred to": 0.2829076621
+   },
+   {
+    "modell": "A-FINAL",
+    "fold": 3,
+    "macro_f1": 0.2340240041,
+    "accuracy": 0.4275167785,
+    "balanced_acc": 0.226869021,
+    "macro_p": 0.2712833298,
+    "macro_r": 0.226869021,
+    "f1_applied": 0.2520458265,
+    "f1_cited": 0.605930908,
+    "f1_considered": 0.15,
+    "f1_discussed": 0.1338912134,
+    "f1_distinguished": 0.0754716981,
+    "f1_followed": 0.1558441558,
+    "f1_referred to": 0.2649842271
+   },
+   {
+    "modell": "A-FINAL",
+    "fold": 4,
+    "macro_f1": 0.2280807876,
+    "accuracy": 0.3948959033,
+    "balanced_acc": 0.2241117908,
+    "macro_p": 0.2455390399,
+    "macro_r": 0.2241117908,
+    "f1_applied": 0.2,
+    "f1_cited": 0.588006483,
+    "f1_considered": 0.0693333333,
+    "f1_discussed": 0.1180811808,
+    "f1_distinguished": 0.1944444444,
+    "f1_followed": 0.180293501,
+    "f1_referred to": 0.2464065708
+   }
+  ],
+  "konfusion": {
+   "Mehrheit": [
+    [
+     0,
+     1670,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     6746,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     1176,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     780,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     431,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     1431,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     2731,
+     0,
+     0,
+     0,
+     0,
+     0
+    ]
+   ],
+   "Naive Bayes (P4)": [
+    [
+     300,
+     418,
+     146,
+     162,
+     118,
+     264,
+     262
+    ],
+    [
+     756,
+     2401,
+     509,
+     544,
+     395,
+     842,
+     1299
+    ],
+    [
+     169,
+     251,
+     151,
+     155,
+     92,
+     177,
+     181
+    ],
+    [
+     107,
+     138,
+     96,
+     140,
+     94,
+     100,
+     105
+    ],
+    [
+     33,
+     97,
+     62,
+     47,
+     74,
+     55,
+     63
+    ],
+    [
+     183,
+     389,
+     118,
+     93,
+     122,
+     269,
+     257
+    ],
+    [
+     272,
+     859,
+     199,
+     215,
+     187,
+     302,
+     697
+    ]
+   ],
+   "Netz binär 128/64/128 (P5)": [
+    [
+     296,
+     742,
+     113,
+     86,
+     21,
+     160,
+     252
+    ],
+    [
+     553,
+     3971,
+     362,
+     210,
+     64,
+     462,
+     1124
+    ],
+    [
+     151,
+     507,
+     133,
+     87,
+     27,
+     101,
+     170
+    ],
+    [
+     82,
+     284,
+     79,
+     97,
+     20,
+     77,
+     141
+    ],
+    [
+     37,
+     191,
+     45,
+     38,
+     36,
+     29,
+     55
+    ],
+    [
+     182,
+     640,
+     98,
+     68,
+     16,
+     201,
+     226
+    ],
+    [
+     224,
+     1365,
+     144,
+     87,
+     31,
+     198,
+     682
+    ]
+   ],
+   "Netz binär 128/64 (P5)": [
+    [
+     351,
+     700,
+     168,
+     85,
+     29,
+     138,
+     199
+    ],
+    [
+     635,
+     4131,
+     432,
+     171,
+     65,
+     409,
+     903
+    ],
+    [
+     143,
+     534,
+     154,
+     65,
+     39,
+     99,
+     142
+    ],
+    [
+     105,
+     293,
+     96,
+     83,
+     29,
+     51,
+     123
+    ],
+    [
+     47,
+     170,
+     49,
+     27,
+     50,
+     25,
+     63
+    ],
+    [
+     183,
+     652,
+     120,
+     46,
+     25,
+     221,
+     184
+    ],
+    [
+     281,
+     1374,
+     192,
+     73,
+     33,
+     141,
+     637
+    ]
+   ],
+   "Netz w2v roh (P6)": [
+    [
+     276,
+     645,
+     172,
+     99,
+     40,
+     161,
+     277
+    ],
+    [
+     714,
+     3308,
+     572,
+     307,
+     169,
+     533,
+     1143
+    ],
+    [
+     127,
+     485,
+     136,
+     84,
+     46,
+     116,
+     182
+    ],
+    [
+     118,
+     265,
+     95,
+     72,
+     40,
+     64,
+     126
+    ],
+    [
+     48,
+     160,
+     37,
+     48,
+     28,
+     41,
+     69
+    ],
+    [
+     178,
+     572,
+     118,
+     87,
+     46,
+     202,
+     228
+    ],
+    [
+     285,
+     1165,
+     237,
+     119,
+     86,
+     232,
+     607
+    ]
+   ],
+   "Netz w2v standardisiert (P8)": [
+    [
+     295,
+     712,
+     137,
+     78,
+     19,
+     174,
+     255
+    ],
+    [
+     711,
+     3663,
+     359,
+     209,
+     97,
+     572,
+     1135
+    ],
+    [
+     150,
+     513,
+     118,
+     56,
+     30,
+     111,
+     198
+    ],
+    [
+     108,
+     300,
+     71,
+     62,
+     27,
+     90,
+     122
+    ],
+    [
+     57,
+     186,
+     37,
+     26,
+     25,
+     38,
+     62
+    ],
+    [
+     210,
+     659,
+     104,
+     66,
+     20,
+     178,
+     194
+    ],
+    [
+     277,
+     1300,
+     161,
+     115,
+     41,
+     188,
+     649
+    ]
+   ],
+   "R0 LogReg binär Top-1000": [
+    [
+     224,
+     844,
+     94,
+     107,
+     74,
+     130,
+     197
+    ],
+    [
+     407,
+     4476,
+     284,
+     237,
+     245,
+     355,
+     742
+    ],
+    [
+     104,
+     557,
+     108,
+     86,
+     75,
+     91,
+     155
+    ],
+    [
+     68,
+     325,
+     66,
+     97,
+     59,
+     62,
+     103
+    ],
+    [
+     23,
+     188,
+     38,
+     33,
+     59,
+     36,
+     54
+    ],
+    [
+     126,
+     746,
+     96,
+     76,
+     65,
+     157,
+     165
+    ],
+    [
+     180,
+     1541,
+     118,
+     131,
+     101,
+     122,
+     538
+    ]
+   ],
+   "LogReg TF-IDF 1–3-Gramme": [
+    [
+     344,
+     1035,
+     36,
+     28,
+     2,
+     89,
+     136
+    ],
+    [
+     349,
+     5596,
+     103,
+     50,
+     1,
+     157,
+     490
+    ],
+    [
+     148,
+     770,
+     84,
+     19,
+     2,
+     56,
+     97
+    ],
+    [
+     107,
+     450,
+     41,
+     49,
+     6,
+     39,
+     88
+    ],
+    [
+     38,
+     291,
+     17,
+     15,
+     11,
+     20,
+     39
+    ],
+    [
+     162,
+     951,
+     37,
+     23,
+     3,
+     154,
+     101
+    ],
+    [
+     184,
+     1937,
+     34,
+     31,
+     2,
+     52,
+     491
+    ]
+   ],
+   "A-FINAL": [
+    [
+     314,
+     871,
+     72,
+     69,
+     11,
+     152,
+     181
+    ],
+    [
+     477,
+     4777,
+     210,
+     126,
+     42,
+     310,
+     804
+    ],
+    [
+     144,
+     579,
+     114,
+     74,
+     17,
+     92,
+     156
+    ],
+    [
+     93,
+     355,
+     54,
+     94,
+     28,
+     52,
+     104
+    ],
+    [
+     30,
+     222,
+     23,
+     32,
+     40,
+     30,
+     54
+    ],
+    [
+     152,
+     795,
+     64,
+     52,
+     19,
+     205,
+     144
+    ],
+    [
+     196,
+     1587,
+     91,
+     84,
+     20,
+     102,
+     651
+    ]
+   ]
+  },
+  "rangfolge": [
+   {
+    "modell": "A-FINAL",
+    "zufallssplit_test": 0.352600764,
+    "gruppiert_cv": 0.2347749469,
+    "rang_alt": 1.0,
+    "rang_gruppiert": 1.0,
+    "differenz": -0.1178258171
+   },
+   {
+    "modell": "LogReg TF-IDF 1–3-Gramme",
+    "zufallssplit_test": null,
+    "gruppiert_cv": 0.214969741,
+    "rang_alt": null,
+    "rang_gruppiert": 3.0,
+    "differenz": null
+   },
+   {
+    "modell": "Mehrheit",
+    "zufallssplit_test": 0.0883224659,
+    "gruppiert_cv": 0.0887605662,
+    "rang_alt": 7.0,
+    "rang_gruppiert": 9.0,
+    "differenz": 0.0004381003
+   },
+   {
+    "modell": "Naive Bayes (P4)",
+    "zufallssplit_test": 0.2234186451,
+    "gruppiert_cv": 0.1929909789,
+    "rang_alt": 6.0,
+    "rang_gruppiert": 6.0,
+    "differenz": -0.0304276662
+   },
+   {
+    "modell": "Netz binär 128/64 (P5)",
+    "zufallssplit_test": 0.2952514094,
+    "gruppiert_cv": 0.2270745149,
+    "rang_alt": 2.0,
+    "rang_gruppiert": 2.0,
+    "differenz": -0.0681768945
+   },
+   {
+    "modell": "Netz binär 128/64/128 (P5)",
+    "zufallssplit_test": 0.2772565312,
+    "gruppiert_cv": 0.2134115218,
+    "rang_alt": 3.0,
+    "rang_gruppiert": 4.0,
+    "differenz": -0.0638450094
+   },
+   {
+    "modell": "Netz w2v roh (P6)",
+    "zufallssplit_test": 0.2586582553,
+    "gruppiert_cv": 0.182748279,
+    "rang_alt": 4.0,
+    "rang_gruppiert": 8.0,
+    "differenz": -0.0759099762
+   },
+   {
+    "modell": "Netz w2v standardisiert (P8)",
+    "zufallssplit_test": null,
+    "gruppiert_cv": 0.1893563623,
+    "rang_alt": null,
+    "rang_gruppiert": 7.0,
+    "differenz": null
+   },
+   {
+    "modell": "R0 LogReg binär Top-1000",
+    "zufallssplit_test": 0.2480471041,
+    "gruppiert_cv": 0.2058477959,
+    "rang_alt": 5.0,
+    "rang_gruppiert": 5.0,
+    "differenz": -0.0421993082
+   }
+  ]
+ },
+ "paarvergleiche": [
+  {
+   "neu": "A-FINAL",
+   "gegen": "R0 LogReg binär Top-1000",
+   "delta_gepoolt": 0.0293078845,
+   "ci_lo": 0.0191394281,
+   "ci_hi": 0.039059375,
+   "delta_folds_min": 0.0230539456,
+   "delta_folds_max": 0.0409822099,
+   "folds_positiv": 5,
+   "hilfreich_nach_P8_kriterium": true
+  },
+  {
+   "neu": "A-FINAL",
+   "gegen": "Netz binär 128/64/128 (P5)",
+   "delta_gepoolt": 0.0199039058,
+   "ci_lo": 0.0095245225,
+   "ci_hi": 0.0310175053,
+   "delta_folds_min": 0.0009871324,
+   "delta_folds_max": 0.0415048762,
+   "folds_positiv": 5,
+   "hilfreich_nach_P8_kriterium": true
+  },
+  {
+   "neu": "A-FINAL",
+   "gegen": "Naive Bayes (P4)",
+   "delta_gepoolt": 0.0419245399,
+   "ci_lo": 0.0291278162,
+   "ci_hi": 0.0547407913,
+   "delta_folds_min": 0.0329290427,
+   "delta_folds_max": 0.0613913814,
+   "folds_positiv": 5,
+   "hilfreich_nach_P8_kriterium": true
+  },
+  {
+   "neu": "A-FINAL",
+   "gegen": "LogReg TF-IDF 1–3-Gramme",
+   "delta_gepoolt": 0.0204293492,
+   "ci_lo": 0.0111088135,
+   "ci_hi": 0.0302877805,
+   "delta_folds_min": 0.0073441692,
+   "delta_folds_max": 0.0325219676,
+   "folds_positiv": 5,
+   "hilfreich_nach_P8_kriterium": true
+  },
+  {
+   "neu": "Netz binär 128/64/128 (P5)",
+   "gegen": "Naive Bayes (P4)",
+   "delta_gepoolt": 0.0220206341,
+   "ci_lo": 0.0102283742,
+   "ci_hi": 0.0331822019,
+   "delta_folds_min": -0.0006767609,
+   "delta_folds_max": 0.0366213209,
+   "folds_positiv": 4,
+   "hilfreich_nach_P8_kriterium": true
+  },
+  {
+   "neu": "Netz binär 128/64/128 (P5)",
+   "gegen": "R0 LogReg binär Top-1000",
+   "delta_gepoolt": 0.0094039787,
+   "ci_lo": -2.94613e-05,
+   "ci_hi": 0.0190395823,
+   "delta_folds_min": -0.0106071646,
+   "delta_folds_max": 0.0268487143,
+   "folds_positiv": 3,
+   "hilfreich_nach_P8_kriterium": false
+  },
+  {
+   "neu": "Netz binär 128/64 (P5)",
+   "gegen": "Netz binär 128/64/128 (P5)",
+   "delta_gepoolt": 0.0129992494,
+   "ci_lo": 0.0032069659,
+   "ci_hi": 0.0227761517,
+   "delta_folds_min": -0.0250619958,
+   "delta_folds_max": 0.0351910081,
+   "folds_positiv": 4,
+   "hilfreich_nach_P8_kriterium": false
+  },
+  {
+   "neu": "Netz w2v standardisiert (P8)",
+   "gegen": "Netz w2v roh (P6)",
+   "delta_gepoolt": 0.0060000808,
+   "ci_lo": -0.0035544614,
+   "ci_hi": 0.0159101903,
+   "delta_folds_min": -0.0060100349,
+   "delta_folds_max": 0.0208693486,
+   "folds_positiv": 4,
+   "hilfreich_nach_P8_kriterium": false
+  },
+  {
+   "neu": "Netz w2v standardisiert (P8)",
+   "gegen": "Netz binär 128/64/128 (P5)",
+   "delta_gepoolt": -0.0252885917,
+   "ci_lo": -0.0348565165,
+   "ci_hi": -0.0147379895,
+   "delta_folds_min": -0.0365126192,
+   "delta_folds_max": -0.0066599476,
+   "folds_positiv": 0,
+   "hilfreich_nach_P8_kriterium": false
+  },
+  {
+   "neu": "Netz w2v roh (P6)",
+   "gegen": "Naive Bayes (P4)",
+   "delta_gepoolt": -0.0092680384,
+   "ci_lo": -0.0211332585,
+   "ci_hi": 0.0026162215,
+   "delta_folds_min": -0.0254400575,
+   "delta_folds_max": 0.0053185305,
+   "folds_positiv": 1,
+   "hilfreich_nach_P8_kriterium": false
+  }
+ ],
+ "diagnose_zusammengefasst": [
+  {
+   "modell": "Mehrheit",
+   "makro_f1_7": 0.0887765912,
+   "makro_f1_zusammengefasst": 0.1292447427,
+   "accuracy_7": 0.4507851654,
+   "accuracy_zusammengefasst": 0.6332776478,
+   "f1_cited_oder_referred": 0.7754684559
+  },
+  {
+   "modell": "Netz w2v roh (P6)",
+   "makro_f1_7": 0.1842003441,
+   "makro_f1_zusammengefasst": 0.2054248065,
+   "accuracy_7": 0.3093217508,
+   "accuracy_zusammengefasst": 0.4635482793,
+   "f1_cited_oder_referred": 0.6652413277
+  },
+  {
+   "modell": "Netz w2v standardisiert (P8)",
+   "makro_f1_7": 0.1902004249,
+   "makro_f1_zusammengefasst": 0.2104878298,
+   "accuracy_7": 0.3334447043,
+   "accuracy_zusammengefasst": 0.4961577013,
+   "f1_cited_oder_referred": 0.6946718147
+  },
+  {
+   "modell": "Naive Bayes (P4)",
+   "makro_f1_7": 0.1934683825,
+   "makro_f1_zusammengefasst": 0.2170611722,
+   "accuracy_7": 0.2694286669,
+   "accuracy_zusammengefasst": 0.4136318076,
+   "f1_cited_oder_referred": 0.6222327454
+  },
+  {
+   "modell": "R0 LogReg binär Top-1000",
+   "makro_f1_7": 0.206085038,
+   "makro_f1_zusammengefasst": 0.2263791783,
+   "accuracy_7": 0.3781490144,
+   "accuracy_zusammengefasst": 0.5307049783,
+   "f1_cited_oder_referred": 0.7257807838
+  },
+  {
+   "modell": "Netz binär 128/64/128 (P5)",
+   "makro_f1_7": 0.2154890166,
+   "makro_f1_zusammengefasst": 0.2375998009,
+   "accuracy_7": 0.361911126,
+   "accuracy_zusammengefasst": 0.5282325426,
+   "f1_cited_oder_referred": 0.7204317345
+  },
+  {
+   "modell": "LogReg TF-IDF 1–3-Gramme",
+   "makro_f1_7": 0.2149635732,
+   "makro_f1_zusammengefasst": 0.2359346972,
+   "accuracy_7": 0.4496491814,
+   "accuracy_zusammengefasst": 0.6118275977,
+   "f1_cited_oder_referred": 0.7757984418
+  },
+  {
+   "modell": "Netz binär 128/64 (P5)",
+   "makro_f1_7": 0.228488266,
+   "makro_f1_zusammengefasst": 0.2495575347,
+   "accuracy_7": 0.3760106916,
+   "accuracy_zusammengefasst": 0.52816572,
+   "f1_cited_oder_referred": 0.7195383515
+  },
+  {
+   "modell": "A-FINAL",
+   "makro_f1_7": 0.2353929225,
+   "makro_f1_zusammengefasst": 0.2552694475,
+   "accuracy_7": 0.4139659205,
+   "accuracy_zusammengefasst": 0.5737387237,
+   "f1_cited_oder_referred": 0.7533844004
+  }
+ ],
+ "diagnose_ohne_cited_gruppiert": [
+  {
+   "modell": "Mehrheit",
+   "macro_f1": 0.0830798095,
+   "accuracy": 0.3322306643
+  },
+  {
+   "modell": "Naive Bayes (P4)",
+   "macro_f1": 0.2347756142,
+   "accuracy": 0.2848953254
+  },
+  {
+   "modell": "R0 LogReg binär Top-1000",
+   "macro_f1": 0.2370208068,
+   "accuracy": 0.2939847846
+  },
+  {
+   "modell": "A-FINAL",
+   "macro_f1": 0.2905802588,
+   "accuracy": 0.3608287721
+  }
+ ],
+ "gruppierung_empfindlichkeit": [
+  {
+   "block": 20,
+   "gruppen": 1260,
+   "groesste_gruppe": 20,
+   "modell": "R0 LogReg binär Top-1000",
+   "macro_f1": 0.2174527716,
+   "std": 0.0101211667,
+   "eval_ueberlappung_ge50": 0.1232878329
+  },
+  {
+   "block": 20,
+   "gruppen": 1260,
+   "groesste_gruppe": 20,
+   "modell": "A-FINAL",
+   "macro_f1": 0.2643173323,
+   "std": 0.012507013,
+   "eval_ueberlappung_ge50": 0.1232878329
+  },
+  {
+   "block": 100,
+   "gruppen": 253,
+   "groesste_gruppe": 85,
+   "modell": "R0 LogReg binär Top-1000",
+   "macro_f1": 0.2058477959,
+   "std": 0.0041749531,
+   "eval_ueberlappung_ge50": 0.0508485565
+  },
+  {
+   "block": 100,
+   "gruppen": 253,
+   "groesste_gruppe": 85,
+   "modell": "A-FINAL",
+   "macro_f1": 0.2347749469,
+   "std": 0.010188386,
+   "eval_ueberlappung_ge50": 0.0508485565
+  },
+  {
+   "block": 300,
+   "gruppen": 85,
+   "groesste_gruppe": 208,
+   "modell": "R0 LogReg binär Top-1000",
+   "macro_f1": 0.2046741079,
+   "std": 0.0060912951,
+   "eval_ueberlappung_ge50": 0.0357969117
+  },
+  {
+   "block": 300,
+   "gruppen": 85,
+   "groesste_gruppe": 208,
+   "modell": "A-FINAL",
+   "macro_f1": 0.2293716895,
+   "std": 0.0075304699,
+   "eval_ueberlappung_ge50": 0.0357969117
+  }
+ ],
+ "split_vergleich": [
+  {
+   "split": "zufällig (5-fach)",
+   "macro_f1": 0.3060925140123829,
+   "accuracy": 0.5222853324423655,
+   "ueberlappung": "33,6 %"
+  },
+  {
+   "split": "gruppiert (Blöcke à 100)",
+   "macro_f1": 0.19380719827229842,
+   "accuracy": 0.46232350826335916,
+   "ueberlappung": "8,0 %"
+  }
+ ],
+ "annotation": {
+  "status": "vorbereitet, nicht durchgeführt (Vorlagen leer)",
+  "stand": {
+   "ohne_zielfall": {
+    "A1": {
+     "ausgefuellt": 0,
+     "von": 60,
+     "ungueltig": []
+    },
+    "A2": {
+     "ausgefuellt": 0,
+     "von": 60,
+     "ungueltig": []
+    },
+    "vollstaendig": false
+   },
+   "mit_zielfall": {
+    "A1": {
+     "ausgefuellt": 0,
+     "von": 60,
+     "ungueltig": []
+    },
+    "A2": {
+     "ausgefuellt": 0,
+     "von": 60,
+     "ungueltig": []
+    },
+    "vollstaendig": false
+   }
+  }
+ }
+}
